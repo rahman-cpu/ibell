@@ -152,7 +152,6 @@
       animation: spotlightGlow 2s ease-in-out infinite;
     }
 
-    /* Untuk target yang merupakan wrapper tanpa background kartu */
     .spotlight-target-clean {
       position: relative;
       z-index: 96 !important;
@@ -1251,11 +1250,8 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.25s ease;
     }
 
-    .reminder-bar:active {
-      transform: scale(0.98);
-    }
+    .reminder-bar:active { transform: scale(0.98); }
 
-    /* 4 Palet Warna Pastel Soft Berbeda per Batang */
     .reminder-bar.tone-sky {
       background: linear-gradient(145deg, #edf6ff 0%, #d2e9ff 100%);
       color: #275382;
@@ -1298,9 +1294,7 @@
       animation: popOpen 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reminder-bar.shake-lock {
-      animation: lockWobble 0.35s ease;
-    }
+    .reminder-bar.shake-lock { animation: lockWobble 0.35s ease; }
 
     @keyframes popOpen {
       0% { transform: scale(0.96); }
@@ -1447,7 +1441,31 @@
       font-weight: 600;
     }
 
-    /* ================= TABURAN BUNGA & LOVE DI MODAL SURAT ================= */
+    /* ================= MODAL PENUTUP (FINALE) ================= */
+    .finale-hero-icon {
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .finale-box {
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f3f9ff 0%, #e4f1fe 100%);
+      box-shadow:
+        inset 3px 3px 8px rgba(255, 255, 255, 0.95),
+        inset -3px -3px 8px rgba(154, 185, 224, 0.26);
+      margin: 10px 0 18px;
+    }
+
+    .finale-message {
+      font-size: 0.95rem;
+      line-height: 1.78;
+      font-weight: 700;
+      color: #2c4362;
+    }
+
+    /* ================= TABURAN BUNGA & LOVE DI MODAL ================= */
     .petal-layer {
       position: fixed;
       inset: 0;
@@ -1468,12 +1486,12 @@
 
     @keyframes petalFall {
       0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
-      12% { opacity: var(--op, 0.82); }
+      12% { opacity: var(--op, 0.84); }
       50% {
         transform: translate3d(var(--sway, 28px), 52dvh, 0) rotate(var(--rot-mid, 140deg));
-        opacity: var(--op, 0.82);
+        opacity: var(--op, 0.84);
       }
-      88% { opacity: var(--op, 0.72); }
+      88% { opacity: var(--op, 0.74); }
       100% {
         transform: translate3d(var(--sway-end, -18px), 108dvh, 0) rotate(var(--rot-end, 300deg));
         opacity: 0;
@@ -2048,6 +2066,20 @@
     </div>
   </div>
 
+  <!-- ================= MODAL 5: PENUTUP SETELAH SEMUA TAHAP SELESAI ================= -->
+  <div class="modal-backdrop" id="finaleModal">
+    <div class="petal-layer" id="finalePetals" aria-hidden="true"></div>
+    <div class="clay-card modal-sheet" style="text-align:center;">
+      <button class="clay-pill-inset modal-close" data-close aria-label="Tutup">&times;</button>
+      <div class="finale-hero-icon">💐💙🎂</div>
+      <h2 class="modal-title" style="padding-right:0;" id="finaleTitle">Untuk Ibell Tersayang</h2>
+      <div class="finale-box">
+        <p class="finale-message" id="finaleMessage"></p>
+      </div>
+      <button class="clay-blue btn-pill-action clickable" id="finaleCloseBtn" style="margin-top:0;">Tutup 💙</button>
+    </div>
+  </div>
+
   <!-- Mendukung lagu.mp3 maupun cadangan lagu.mpeg -->
   <audio id="bgAudio" loop preload="auto" playsinline>
     <source src="lagu.mp3" type="audio/mpeg" />
@@ -2081,7 +2113,6 @@
         { height: 76, text: "6. Karena jadi dirimu sendiri sudah lebih dari cukup 💙" }
       ],
 
-      // 4 Batang Birthday Reminder dengan masing-masing warna soft pastel berbeda
       reminders: [
         { tone: "tone-sky",      emoji: "💙", text: "Jangan lupa tersenyum, kamu adalah hal terindah dalam hidupku 💙." },
         { tone: "tone-blush",    emoji: "🌸", text: "Kalau lagi capek, istirahat ya. Aku selalu ada di sisimu." },
@@ -2106,7 +2137,11 @@
         { emoji: "💌", theme: "blue",  title: "Terima Kasih", text: "Terima kasih sudah selalu membuatku merasa dicintai." },
         { emoji: "☁️", theme: "white", title: "Ringan", text: "Semoga setiap langkahmu ke depan terasa ringan selembut awan biru pastel." },
         { emoji: "⭐", theme: "blue",  title: "Kebanggaanku", text: "Aku selalu bangga melihat seberapa jauh kamu sudah melangkah sejauh ini." }
-      ]
+      ],
+
+      // Pesan pop-up penutup setelah semua 7 tahap selesai
+      finaleTitle: "Pesan Terakhir Untukmu 🌸",
+      finaleMessage: "Sekali lagi aku ucapkan Selamat Ulang Tahun yaa Cantikkk 🎂✨, Semoga sehat selalu 🤍, kurangin ngevapenya 🌬️🚫, perbanyak minum air putih 💧, serta jangan lupa konsumsi sayur 🥦 dan buahnya 🍓. Love youuu sooo mochhhh ibell bandelll 💙😘"
     };
 
     /* ================= AVATAR FALLBACK ================= */
@@ -2129,6 +2164,8 @@
     document.getElementById("voucherDesc").textContent = CONFIG.voucherDesc;
     document.getElementById("voucherCode").textContent = CONFIG.voucherCode;
     document.getElementById("photoCaption").textContent = CONFIG.photoCaption;
+    document.getElementById("finaleTitle").textContent = CONFIG.finaleTitle;
+    document.getElementById("finaleMessage").textContent = CONFIG.finaleMessage;
 
     const avatarImg = document.getElementById("avatarImg");
     const photoModalImg = document.getElementById("photoModalImg");
@@ -2214,18 +2251,21 @@
       }
     }
 
-    /* ================= TABURAN BUNGA & LOVE (MODAL SURAT) ================= */
+    /* ================= TABURAN BUNGA & LOVE (MODAL SURAT & PENUTUP) ================= */
     const letterPetals = document.getElementById("letterPetals");
+    const finalePetals = document.getElementById("finalePetals");
     const PETAL_SYMBOLS = ["🌸", "💙", "💮", "🩷", "🌷", "🤍", "🌸", "💙"];
     let petalInterval = null;
+    let petalTimeouts = [];
 
-    function spawnPetal() {
+    function spawnPetalOn(layerEl) {
+      if (!layerEl) return;
       const el = document.createElement("span");
       el.className = "falling-petal";
       el.textContent = PETAL_SYMBOLS[Math.floor(Math.random() * PETAL_SYMBOLS.length)];
 
-      const size = 14 + Math.random() * 11;
-      const dur = 4.2 + Math.random() * 2.8;
+      const size = 15 + Math.random() * 11;
+      const dur = 4.0 + Math.random() * 2.8;
       const sway = (Math.random() > 0.5 ? 1 : -1) * (16 + Math.random() * 28);
       const swayEnd = -sway * (0.5 + Math.random() * 0.6);
       const rotMid = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 100);
@@ -2238,24 +2278,27 @@
       el.style.setProperty("--sway-end", `${swayEnd.toFixed(0)}px`);
       el.style.setProperty("--rot-mid", `${rotMid.toFixed(0)}deg`);
       el.style.setProperty("--rot-end", `${rotEnd.toFixed(0)}deg`);
-      el.style.setProperty("--op", (0.68 + Math.random() * 0.2).toFixed(2));
+      el.style.setProperty("--op", (0.72 + Math.random() * 0.2).toFixed(2));
 
-      letterPetals.appendChild(el);
+      layerEl.appendChild(el);
       setTimeout(() => el.remove(), dur * 1000 + 200);
     }
 
-    function startLetterPetals() {
-      stopLetterPetals();
-      for (let i = 0; i < 12; i++) {
-        setTimeout(spawnPetal, i * 110);
+    function startModalPetals(layerEl) {
+      stopAllModalPetals();
+      for (let i = 0; i < 14; i++) {
+        petalTimeouts.push(setTimeout(() => spawnPetalOn(layerEl), i * 100));
       }
-      petalInterval = setInterval(spawnPetal, 340);
+      petalInterval = setInterval(() => spawnPetalOn(layerEl), 300);
     }
 
-    function stopLetterPetals() {
+    function stopAllModalPetals() {
       clearInterval(petalInterval);
       petalInterval = null;
+      petalTimeouts.forEach(t => clearTimeout(t));
+      petalTimeouts = [];
       letterPetals.innerHTML = "";
+      finalePetals.innerHTML = "";
     }
 
     /* ================= MUSIK LATAR (BILAH KIRI & BILAH PANDUAN) ================= */
@@ -2286,17 +2329,7 @@
 
     tourMusicBtn.addEventListener("click", toggleMusic);
 
-    /* ================= SISTEM PANDUAN BERURUTAN 7 LANGKAH =================
-       Step 0: Amplop belum dibuka
-       Step 1: Tiup Lilin (Kue 3D)
-       Step 2: Lihat Foto Profil (Avatar)
-       Step 3: Baca Surat Cinta (Greeting Card)
-       Step 4: Alasan Sayang 1 -> 6 (Chart Card)
-       Step 5: Botol Little Notes (Quick Jar)
-       Step 6: Klaim Kado / Birthday Pass (Ticket Slot)
-       Step 7: Birthday Reminder 1 -> 4 (4 Batang Warna Soft)
-       Step 8: Selesai — Bebas buka semua fitur kapan saja!
-       ====================================================================== */
+    /* ================= SISTEM PANDUAN BERURUTAN 7 LANGKAH ================= */
     const phoneStage = document.getElementById("phoneStage");
     const spotlightBackdrop = document.getElementById("spotlightBackdrop");
     const tourBanner = document.getElementById("tourBanner");
@@ -2432,19 +2465,15 @@
         currentFocusEl = tipCard;
         tipCard.scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (step >= 8) {
-        // Semua langkah selesai! Bebaskan seluruh halaman
+        // Semua 7 tahap selesai -> bebaskan halaman & tampilkan pop-up penutup + hujan bunga & love
         spotlightBackdrop.classList.remove("active");
-        tourStepTag.textContent = "Selesai 💙";
-        tourMsg.textContent = "Semua kejutan sudah terbuka! Bebas buka lagi mana saja ✨";
+        tourBanner.classList.remove("visible");
+        phoneStage.classList.add("tour-done");
         launchConfetti(95);
-        setTimeout(() => {
-          tourBanner.classList.remove("visible");
-          phoneStage.classList.add("tour-done");
-        }, 4200);
+        setTimeout(() => openModal("finale"), 350);
       }
     }
 
-    // Jika mengetuk area luar/blur saat langkah sedang aktif, goyangkan lembut elemen yang disorot
     spotlightBackdrop.addEventListener("click", () => {
       if (!currentFocusEl) return;
       currentFocusEl.classList.remove("spotlight-nudge");
@@ -2465,7 +2494,6 @@
       setTimeout(() => rowStats.classList.add("shown"), 680);
       setTimeout(() => rowCake.classList.add("shown"), 1140);
 
-      // Mulai Langkah 1/7: Fokus Kue Melayang & Blur
       setTimeout(() => {
         if (currentStep === 0) setSpotlightStep(1);
       }, 1580);
@@ -2561,7 +2589,6 @@
       if (hasUnlockedBelow) return;
       hasUnlockedBelow = true;
 
-      // Lepas blur sebentar agar user menikmati kemunculan bagian bawah & kelopak menempel
       spotlightBackdrop.classList.remove("active");
       clearSpotlightStyles();
 
@@ -2581,14 +2608,12 @@
 
       spawnStickyPetalsAcrossPage();
 
-      // Setelah kelopak mulai turun dan bagian bawah tampil, lanjut otomatis ke Langkah 2/7
       setTimeout(() => {
         if (currentStep === 1) setSpotlightStep(2);
       }, 1750);
     }
 
     function toggleCandles() {
-      // Selama tur langkah 2-7 berjalan, jangan matikan/nyalakan lilin
       if (currentStep > 1 && currentStep < 8) return;
 
       candlesBlown = !candlesBlown;
@@ -2787,7 +2812,7 @@
           openedRemCount++;
           renderReminderBars();
           if (openedRemCount === CONFIG.reminders.length && currentStep === 7) {
-            setTimeout(() => setSpotlightStep(8), 750);
+            setTimeout(() => setSpotlightStep(8), 700);
           }
         }
       });
@@ -3079,7 +3104,8 @@
       letter: document.getElementById("letterModal"),
       jar: document.getElementById("jarModal"),
       ticket: document.getElementById("ticketModal"),
-      photo: document.getElementById("photoModal")
+      photo: document.getElementById("photoModal"),
+      finale: document.getElementById("finaleModal")
     };
 
     const photoDoneBtn = document.getElementById("photoDoneBtn");
@@ -3091,13 +3117,12 @@
       openModalName = null;
 
       Object.values(modals).forEach(m => m.classList.remove("open"));
-      stopLetterPetals();
+      stopAllModalPetals();
 
       if (introOverlay.classList.contains("hidden")) {
         document.body.classList.remove("no-scroll");
       }
 
-      // Lanjutkan ke langkah berikutnya sesuai modal yang baru saja diselesaikan
       if (closedName === "photo" && currentStep === 2) {
         setTimeout(() => setSpotlightStep(3), 240);
       } else if (closedName === "letter" && currentStep === 3) {
@@ -3121,7 +3146,6 @@
     function openModal(name) {
       if (!hasUnlockedBelow) return;
 
-      // Kunci urutan saat tur masih berlangsung (Langkah 2..7)
       if (currentStep < 8) {
         if (name === "photo" && currentStep !== 2) return;
         if (name === "letter" && currentStep !== 3) return;
@@ -3130,25 +3154,25 @@
       }
 
       Object.values(modals).forEach(m => m.classList.remove("open"));
-      stopLetterPetals();
+      stopAllModalPetals();
 
       if (modals[name]) {
         openModalName = name;
         modals[name].classList.add("open");
         document.body.classList.add("no-scroll");
-        markVisited(name);
+        if (name !== "finale") markVisited(name);
       }
 
-      // Atur visibilitas tombol "Lanjut" khusus saat tur aktif
       photoDoneBtn.style.display = currentStep === 2 ? "inline-block" : "none";
       letterDoneBtn.style.display = currentStep === 3 ? "inline-block" : "none";
       jarDoneBtn.style.display = (currentStep === 5 && tiles.some(t => t.opened)) ? "inline-block" : "none";
 
       if (name === "letter") {
         playLetterReveal();
-        startLetterPetals();
-      }
-      if (name === "jar") {
+        startModalPetals(letterPetals);
+      } else if (name === "finale") {
+        startModalPetals(finalePetals);
+      } else if (name === "jar") {
         initJar();
         if (tiles.some(t => !t.opened)) {
           setTimeout(shakeJar, 220);
@@ -3166,6 +3190,7 @@
     photoDoneBtn.addEventListener("click", closeAllModals);
     letterDoneBtn.addEventListener("click", closeAllModals);
     jarDoneBtn.addEventListener("click", closeAllModals);
+    document.getElementById("finaleCloseBtn").addEventListener("click", closeAllModals);
 
     greetingCard.addEventListener("click", () => openModal("letter"));
     document.getElementById("ticketBtn").addEventListener("click", () => openModal("ticket"));
