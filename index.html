@@ -534,35 +534,41 @@
       max-width: 100%;
     }
 
+    /* Api lilin terkunci tepat di titik (0,0) lokal sumbu */
     .flame {
-      transform-origin: center bottom;
+      transform-origin: 0px 0px;
       animation: flicker 0.55s ease-in-out infinite alternate;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
+    .flame-mid { animation-delay: 0.16s; }
+    .flame-right { animation-delay: 0.32s; }
+
     .flame.blown {
+      animation: none;
       opacity: 0;
       transform: scale(0);
     }
 
     .smoke {
       opacity: 0;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.45s ease;
     }
 
     .smoke.show {
       opacity: 0.85;
-      animation: riseSmoke 1.8s ease-out forwards;
+      animation: riseSmoke 1.7s ease-out forwards;
     }
 
     @keyframes flicker {
-      0% { transform: scale(1) rotate(-3deg); }
-      100% { transform: scale(1.12, 0.94) rotate(3deg); }
+      0% { transform: rotate(-4deg) scale(0.95, 1.04); }
+      50% { transform: rotate(2deg) scale(1.04, 0.96); }
+      100% { transform: rotate(4deg) scale(0.98, 1.05); }
     }
 
     @keyframes riseSmoke {
-      0% { transform: translateY(0) scale(0.7); opacity: 0.85; }
-      100% { transform: translateY(-22px) scale(1.4); opacity: 0; }
+      0% { transform: translateY(0); opacity: 0.85; }
+      100% { transform: translateY(-20px); opacity: 0; }
     }
 
     .svg-balloon { animation: floatSvgBalloon 3.4s ease-in-out infinite; }
@@ -573,28 +579,54 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* ================= BARIS 4: LOVE METER BARS & MENU CEPAT ================= */
+    /* ================= BARIS 4: ALASAN SAYANG (URUT 1-6) & MENU CEPAT ================= */
     .lower-grid {
       display: grid;
-      grid-template-columns: 1.12fr 1fr;
+      grid-template-columns: 1.2fr 0.95fr;
       gap: 11px;
       position: relative;
       z-index: 2;
     }
 
     .chart-card {
-      padding: 14px 12px 12px;
+      padding: 13px 12px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       min-width: 0;
     }
 
+    .chart-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
     .card-heading {
       font-family: 'Fredoka', sans-serif;
-      font-size: clamp(0.86rem, 3.6vw, 0.98rem);
+      font-size: clamp(0.84rem, 3.5vw, 0.96rem);
       font-weight: 600;
       color: var(--text-main);
+      margin-bottom: 0;
+    }
+
+    .progress-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      background: linear-gradient(145deg, #eef6ff, #d9e9fc);
+      box-shadow: inset 1px 1px 3px #fff, 0 2px 4px rgba(108, 141, 186, 0.16);
+      white-space: nowrap;
+    }
+
+    .chart-guide {
+      font-size: clamp(0.61rem, 2.5vw, 0.68rem);
+      font-weight: 700;
+      color: var(--text-soft);
       margin-bottom: 8px;
     }
 
@@ -602,36 +634,119 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 6px;
-      height: 88px;
-      padding: 4px 2px 0;
+      gap: 5px;
+      padding: 2px 1px 0;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 74px;
+      display: flex;
+      align-items: flex-end;
     }
 
     .clay-bar {
-      flex: 1;
+      width: 100%;
       border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
     }
 
-    .clay-bar.selected {
-      transform: translateY(-5px) scaleY(1.04);
-    }
-
-    .clay-bar.bar-soft {
-      background: linear-gradient(145deg, #dbe6f5, #bccde4);
+    /* Terkunci (belum gilirannya) */
+    .bar-col.locked .clay-bar {
+      background: linear-gradient(145deg, #e5ecf4, #cfd9e6);
+      opacity: 0.58;
       box-shadow:
-        3px 5px 8px rgba(108, 141, 186, 0.24),
-        inset -2px -2px 4px rgba(120, 148, 186, 0.38),
-        inset 2px 2px 4px rgba(255, 255, 255, 0.9);
+        2px 3px 6px rgba(108, 141, 186, 0.16),
+        inset -2px -2px 4px rgba(145, 162, 185, 0.28),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.85);
     }
 
-    .clay-bar.bar-blue {
-      background: linear-gradient(145deg, #a8d7ff, #69aef8);
+    /* Giliran berikutnya yang harus diketuk */
+    .bar-col.next-up .clay-bar {
+      background: linear-gradient(145deg, #a8d7ff, #66aaf8);
       box-shadow:
-        3px 5px 10px rgba(84, 148, 224, 0.34),
+        0 0 0 3px rgba(117, 183, 250, 0.35),
+        3px 5px 11px rgba(84, 148, 224, 0.42),
         inset -2px -2px 4px rgba(62, 120, 194, 0.38),
-        inset 2px 2px 4px rgba(226, 244, 255, 0.92);
+        inset 2px 2px 4px rgba(226, 244, 255, 0.95);
+      animation: nextPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes nextPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.03); }
+    }
+
+    /* Sudah dibuka/dibaca */
+    .bar-col.opened .clay-bar {
+      background: linear-gradient(145deg, #c7e2ff, #8ec5fc);
+      box-shadow:
+        3px 5px 9px rgba(96, 152, 220, 0.28),
+        inset -2px -2px 4px rgba(76, 134, 206, 0.3),
+        inset 2px 2px 4px rgba(235, 247, 255, 0.92);
+    }
+
+    /* Sedang dipilih/dibaca saat ini */
+    .bar-col.selected .clay-bar {
+      background: linear-gradient(145deg, #9ad0ff, #549df2);
+      transform: translateY(-5px) scaleY(1.04);
+      box-shadow:
+        4px 6px 12px rgba(72, 138, 218, 0.42),
+        inset -2px -2px 4px rgba(52, 108, 182, 0.4),
+        inset 2px 2px 4px rgba(230, 245, 255, 0.95);
+    }
+
+    /* Getar lembut jika mengetuk batang yang masih terkunci */
+    .bar-col.shake-lock {
+      animation: lockWobble 0.35s ease;
+    }
+
+    @keyframes lockWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    .bar-num {
+      font-size: 0.64rem;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #93a5be;
+      background: rgba(255, 255, 255, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    .bar-col.next-up .bar-num {
+      background: linear-gradient(145deg, var(--blue-1), var(--blue-2));
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(96, 152, 220, 0.42);
+    }
+
+    .bar-col.opened .bar-num {
+      color: var(--blue-deep);
+      background: #e1effe;
+    }
+
+    .bar-col.selected .bar-num {
+      background: var(--blue-deep);
+      color: #fff;
     }
 
     .bar-caption {
@@ -639,12 +754,46 @@
       font-size: clamp(0.65rem, 2.7vw, 0.72rem);
       font-weight: 700;
       color: var(--blue-deep);
-      min-height: 32px;
-      line-height: 1.32;
+      min-height: 36px;
+      line-height: 1.34;
+    }
+
+    .bar-caption.warn {
+      color: #d46b94;
+    }
+
+    .bar-nav-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .bar-step-btn {
+      border: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      cursor: pointer;
+    }
+
+    .bar-step-btn:disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .bar-step-next {
+      flex: 1;
+      color: #fff;
+      text-align: center;
     }
 
     .quick-card {
-      padding: 14px 11px;
+      padding: 13px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -658,7 +807,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      font-size: clamp(0.71rem, 3vw, 0.8rem);
+      font-size: clamp(0.7rem, 2.9vw, 0.78rem);
       font-weight: 800;
       color: var(--text-main);
       border: none;
@@ -807,6 +956,7 @@
       -webkit-overflow-scrolling: touch;
       padding: 24px 18px 22px;
       position: relative;
+      z-index: 122;
       transform: translateY(18px) scale(0.95);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -877,11 +1027,61 @@
       margin-top: 14px;
     }
 
-    /* Botol Little Notes dalam Modal */
+    /* ================= TABURAN BUNGA & LOVE DI MODAL SURAT ================= */
+    .petal-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 135;
+    }
+
+    .falling-petal {
+      position: absolute;
+      top: -36px;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 4px 6px rgba(95, 134, 184, 0.22));
+      animation: petalFall var(--dur, 5.2s) linear forwards;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--op, 0.82);
+      }
+      50% {
+        transform: translate3d(var(--sway, 28px), 52dvh, 0) rotate(var(--rot-mid, 140deg));
+        opacity: var(--op, 0.82);
+      }
+      88% {
+        opacity: var(--op, 0.72);
+      }
+      100% {
+        transform: translate3d(var(--sway-end, -18px), 108dvh, 0) rotate(var(--rot-end, 300deg));
+        opacity: 0;
+      }
+    }
+
+    /* ================= BOTOL LITTLE NOTES DALAM MODAL ================= */
     .jar-area {
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    .jar-counter {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #eef6ff, #dbeafb);
     }
 
     .jar-wrap {
@@ -941,6 +1141,13 @@
       font-size: 1.05rem;
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.35s ease, box-shadow 0.3s ease;
+    }
+
+    .note-tile .tile-emoji {
+      pointer-events: none;
+      transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
     .note-tile.t-blue {
@@ -953,6 +1160,29 @@
       background: linear-gradient(145deg, #ffffff, #e6f0fc);
       color: var(--blue-deep);
       box-shadow: 0 5px 10px rgba(108, 141, 186, 0.24), inset 2px 2px 5px #fff;
+    }
+
+    /* Kotak yang sudah dibuka: abu-abu pastel 3D, tetap bisa diklik ulang */
+    .note-tile.opened {
+      background: linear-gradient(145deg, #e1e6ec, #c6cfd9);
+      color: #6b7888;
+      box-shadow:
+        0 3px 7px rgba(96, 110, 128, 0.24),
+        inset -2px -2px 4px rgba(128, 142, 158, 0.35),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .note-tile.opened .tile-emoji {
+      filter: grayscale(0.75) opacity(0.72);
+    }
+
+    /* Penanda lembut kotak yang sedang dibaca saat ini */
+    .note-tile.reading {
+      box-shadow:
+        0 0 0 2.5px rgba(91, 158, 232, 0.7),
+        0 4px 10px rgba(84, 146, 220, 0.35),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.85);
+      z-index: 4;
     }
 
     .note-preview {
@@ -1024,7 +1254,6 @@
       display: block;
     }
 
-    /* Hanya tumpuk 1 kolom di layar HP ekstra kecil (< 335px) */
     @media (max-width: 334px) {
       .stats-ticket-row,
       .lower-grid {
@@ -1089,7 +1318,7 @@
       <div class="clay-card greeting-card clickable" id="greetingCard">
         <div>
           <div class="greeting-text" id="greetingText">Happy Birthday,<br>My Dear Ibell 💙</div>
-          <div class="greeting-sub" id="birthdayDateLabel">30 Desember 2026 • Selamat Ulang Tahun yaa Cantikkk</div>
+          <div class="greeting-sub" id="birthdayDateLabel">30 Desember 2026 • Selamat Ulang Tahun Cantikkk</div>
         </div>
         <div class="bell-wrap">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="#6f84a3">
@@ -1171,7 +1400,7 @@
               <stop stop-color="#FFD0E2"/>
               <stop offset="1" stop-color="#F6A2C2"/>
             </linearGradient>
-            <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="flameG" x1="0" y1="-15" x2="0" y2="0" gradientUnits="userSpaceOnUse">
               <stop stop-color="#FFF5B8"/>
               <stop offset="0.55" stop-color="#FFCA57"/>
               <stop offset="1" stop-color="#FF8E6E"/>
@@ -1231,18 +1460,32 @@
             <ellipse cx="180" cy="112" rx="30" ry="12" fill="#FFE6F0"/>
             <path d="M150 113 C150 122 158 124 162 118 C166 113 171 126 178 123 C185 120 188 114 194 122 C200 128 210 121 210 113 C210 107 197 100 180 100 C163 100 150 107 150 113 Z" fill="#FFFFFF"/>
 
+            <!-- 3 Lilin + Sumbu -->
             <rect x="163" y="88" width="6" height="22" rx="3" fill="#8EC5FC"/>
+            <line x1="166" y1="88" x2="166" y2="85" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
+
             <rect x="177" y="82" width="6" height="26" rx="3" fill="#FFFFFF" stroke="#A6D0FC" stroke-width="1.5"/>
+            <line x1="180" y1="82" x2="180" y2="79" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
+
             <rect x="191" y="88" width="6" height="22" rx="3" fill="#F8A8C6"/>
+            <line x1="194" y1="88" x2="194" y2="85" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
 
-            <path class="flame" d="M166 73 C170 79 170 86 166 87 C162 86 162 79 166 73 Z" fill="url(#flameG)"/>
-            <path class="flame" d="M180 65 C185 72 185 80 180 81 C175 80 175 72 180 65 Z" fill="url(#flameG)"/>
-            <path class="flame" d="M194 73 C198 79 198 86 194 87 C190 86 190 79 194 73 Z" fill="url(#flameG)"/>
+            <!-- 3 Api Lilin terkunci pada sumbu (0,0) lokal -->
+            <g transform="translate(166, 85)">
+              <path class="flame" d="M0 -14 C4.2 -8 4.2 -1 0 0 C-4.2 -1 -4.2 -8 0 -14 Z" fill="url(#flameG)"/>
+            </g>
+            <g transform="translate(180, 79)">
+              <path class="flame flame-mid" d="M0 -16 C4.8 -9 4.8 -1 0 0 C-4.8 -1 -4.8 -9 0 -16 Z" fill="url(#flameG)"/>
+            </g>
+            <g transform="translate(194, 85)">
+              <path class="flame flame-right" d="M0 -14 C4.2 -8 4.2 -1 0 0 C-4.2 -1 -4.2 -8 0 -14 Z" fill="url(#flameG)"/>
+            </g>
 
+            <!-- Asap lembut setelah ditiup -->
             <g class="smoke" id="candleSmoke">
-              <circle cx="166" cy="78" r="4" fill="#DCE8F8"/>
-              <circle cx="180" cy="70" r="5" fill="#DCE8F8"/>
-              <circle cx="194" cy="78" r="4" fill="#DCE8F8"/>
+              <circle cx="166" cy="78" r="3.5" fill="#DCE8F8"/>
+              <circle cx="180" cy="71" r="4.5" fill="#DCE8F8"/>
+              <circle cx="194" cy="78" r="3.5" fill="#DCE8F8"/>
             </g>
           </g>
 
@@ -1255,16 +1498,26 @@
       </div>
     </section>
 
-    <!-- BARIS 4: LOVE METER BARS & MENU CEPAT -->
+    <!-- BARIS 4: ALASAN SAYANG (URUT 1-6) & MENU CEPAT -->
     <section class="lower-grid">
       <div class="clay-card chart-card">
-        <div class="card-heading">Alasan Sayang 💙</div>
-        <div class="bars-wrap" id="barsWrap"></div>
-        <div class="bar-caption" id="barCaption">Ketuk batang di atas ✨</div>
+        <div>
+          <div class="chart-head-row">
+            <div class="card-heading">Alasan Sayang 💙</div>
+            <span class="progress-pill" id="reasonProgress">0/6</span>
+          </div>
+          <div class="chart-guide" id="reasonGuide">Buka berurutan dari 1 → 6 ya</div>
+          <div class="bars-wrap" id="barsWrap"></div>
+          <div class="bar-caption" id="barCaption">👆 Ketuk batang 1 dulu untuk mulai membaca 💙</div>
+        </div>
+        <div class="bar-nav-row">
+          <button class="clay-pill-inset bar-step-btn clickable" id="prevReasonBtn" disabled aria-label="Sebelumnya">‹</button>
+          <button class="clay-blue bar-step-btn bar-step-next clickable" id="nextReasonBtn">Buka No. 1 ›</button>
+        </div>
       </div>
 
       <div class="clay-card quick-card">
-        <div class="card-heading" style="margin-bottom:0;">Untukmu ✨</div>
+        <div class="card-heading" style="margin-bottom:2px;">Untukmu ✨</div>
         <button class="clay-pill-inset quick-item clickable" data-action="letter">
           <span class="quick-left"><span>💌</span> Surat Cinta</span>
           <span>›</span>
@@ -1284,7 +1537,7 @@
     <section class="clay-card tip-pill clickable" id="tipCard">
       <div>
         <div class="tip-title">Birthday Reminder:</div>
-        <div class="tip-desc" id="tipText">Jangan lupa tersenyum yaa cantikkk, kamu adalah hal terindah yang hadir hidupku 💙.</div>
+        <div class="tip-desc" id="tipText">Jangan lupa tersenyum, kamu adalah hal terindah dalam hidupku 💙.</div>
       </div>
       <div class="clay-blue tip-drop">💙</div>
     </section>
@@ -1307,8 +1560,9 @@
     </button>
   </nav>
 
-  <!-- ================= MODAL 1: SURAT CINTA ================= -->
+  <!-- ================= MODAL 1: SURAT CINTA + TABURAN BUNGA & LOVE ================= -->
   <div class="modal-backdrop" id="letterModal">
+    <div class="petal-layer" id="letterPetals" aria-hidden="true"></div>
     <div class="clay-card modal-sheet">
       <button class="clay-pill-inset modal-close" data-close aria-label="Tutup">&times;</button>
       <h2 class="modal-title">Surat Kecil Untukmu 💌</h2>
@@ -1325,6 +1579,7 @@
       <p class="modal-subtitle">Guncang botolnya atau ketuk kotak pesan di dalam</p>
 
       <div class="jar-area">
+        <div class="jar-counter" id="jarCounter">0/8 pesan terbuka</div>
         <div class="jar-wrap" id="jarWrap">
           <div class="clay-blue jar-cap"></div>
           <div class="jar-neck"></div>
@@ -1333,7 +1588,7 @@
 
         <div class="clay-pill-inset note-preview" id="notePreview">
           <h4>Ketuk salah satu kotak 💙</h4>
-          <p>Setiap kotak menyimpan doa & pesan kecil khusus untuk hari ulang tahunmu.</p>
+          <p>Kotak yang sudah dibuka akan jatuh diam & berubah abu-abu, tapi tetap bisa diketuk ulang.</p>
         </div>
 
         <button class="clay-blue btn-pill-action clickable" id="shakeJarBtn">Shake it! ✨</button>
@@ -1379,7 +1634,7 @@
 
   <script>
     /* =====================================================================
-       BAGIAN KUSTOMISASI — ISI PERSONAL ANDA SUDAH DIPERTAHANKAN DI SINI
+       BAGIAN KUSTOMISASI — ISI PERSONAL ANDA SUDAH DIPERTAHANKAN UTUH
        ===================================================================== */
     const CONFIG = {
       recipientName: "My Dear Ibell",
@@ -1396,12 +1651,12 @@
       voucherCode: "IBELL-BANDEL",
 
       loveReasons: [
-        { height: 52, blue: false, text: "1. Caramu tersenyum yang selalu bikin hariku tenang." },
-        { height: 78, blue: true,  text: "2. Kebaikan hatimu ke semua orang di sekitarmu." },
-        { height: 48, blue: false, text: "3. Tawa kecilmu yang selalu jadi suara favoritku." },
-        { height: 98, blue: true,  text: "4. Caramu manja & ngambek adalah favoritku 💙." },
-        { height: 68, blue: true,  text: "5. Semua obrolan random kita yang nggak pernah membosankan." },
-        { height: 76, blue: false, text: "6. Karena jadi dirimu sendiri sudah lebih dari cukup 💙" }
+        { height: 52, text: "1. Caramu tersenyum yang selalu bikin hariku tenang." },
+        { height: 78, text: "2. Kebaikan hatimu ke semua orang di sekitarmu." },
+        { height: 48, text: "3. Tawa kecilmu yang selalu jadi suara favoritku." },
+        { height: 98, text: "4. Caramu manja & ngambek adalah favoritku 💙." },
+        { height: 68, text: "5. Semua obrolan random kita yang nggak pernah membosankan." },
+        { height: 76, text: "6. Karena jadi dirimu sendiri sudah lebih dari cukup 💙" }
       ],
 
       reminders: [
@@ -1415,9 +1670,9 @@
         "Untuk kamu yang paling kusayang,",
         "Selamat ulang tahun! Terima kasih sudah lahir ke dunia dan hadir di hidupku. Sejak ada kamu, hari-hari biasa pun selalu terasa jauh lebih hangat dan berarti.",
         "Di usiamu yang baru ini, aku berdoa semoga kamu selalu diberi kesehatan, hati yang tenang, langkah yang dimudahkan, dan kebahagiaan yang nggak pernah putus.",
-        "Apa pun yang sedang kamu perjuangkan sekarang, ingat ya: kamu nggak pernah berjalan sendirian. Aku akan selalu jadi pendukung nomor satumu di setiap keputusanmu."
+        "Apa pun yang sedang kamu perjuangkan sekarang, ingat yaa cantikkk, kamu nggak pernah berjalan sendirian. Aku akan selalu jadi pendukung nomor satumu di setiap keputusanmu."
       ],
-      signature: "Dengan seluruh rasa sayang,\nOrang yang selalu bersyukur bisa mengenal kamu 💙",
+      signature: "Dengan seluruh rasa sayang,\nOrang yang selalu bersyukur bisa mengenal kamu\u00A0💙",
 
       jarNotes: [
         { emoji: "💙", theme: "blue",  title: "Selalu Ada", text: "Di hari yang berat maupun hari yang indah, tempat pulangmu selalu ada di sini." },
@@ -1519,9 +1774,13 @@
         ctx.translate(p.x, p.y);
         ctx.rotate((p.rot * Math.PI) / 180);
         ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 3);
-        ctx.fill();
+        if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 3);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
         ctx.restore();
       });
       confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < confettiCanvas.height + 30);
@@ -1530,6 +1789,50 @@
       } else {
         confettiRunning = false;
       }
+    }
+
+    /* ================= TABURAN BUNGA & LOVE (MODAL SURAT) ================= */
+    const letterPetals = document.getElementById("letterPetals");
+    const PETAL_SYMBOLS = ["🌸", "💙", "💮", "🩷", "🌷", "🤍", "🌸", "💙"];
+    let petalInterval = null;
+
+    function spawnPetal() {
+      const el = document.createElement("span");
+      el.className = "falling-petal";
+      el.textContent = PETAL_SYMBOLS[Math.floor(Math.random() * PETAL_SYMBOLS.length)];
+
+      const size = 14 + Math.random() * 11;
+      const dur = 4.2 + Math.random() * 2.8;
+      const sway = (Math.random() > 0.5 ? 1 : -1) * (16 + Math.random() * 28);
+      const swayEnd = -sway * (0.5 + Math.random() * 0.6);
+      const rotMid = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 100);
+      const rotEnd = rotMid * 1.9;
+
+      el.style.left = `${4 + Math.random() * 92}%`;
+      el.style.fontSize = `${size.toFixed(1)}px`;
+      el.style.setProperty("--dur", `${dur.toFixed(2)}s`);
+      el.style.setProperty("--sway", `${sway.toFixed(0)}px`);
+      el.style.setProperty("--sway-end", `${swayEnd.toFixed(0)}px`);
+      el.style.setProperty("--rot-mid", `${rotMid.toFixed(0)}deg`);
+      el.style.setProperty("--rot-end", `${rotEnd.toFixed(0)}deg`);
+      el.style.setProperty("--op", (0.68 + Math.random() * 0.2).toFixed(2));
+
+      letterPetals.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000 + 200);
+    }
+
+    function startLetterPetals() {
+      stopLetterPetals();
+      for (let i = 0; i < 12; i++) {
+        setTimeout(spawnPetal, i * 110);
+      }
+      petalInterval = setInterval(spawnPetal, 340);
+    }
+
+    function stopLetterPetals() {
+      clearInterval(petalInterval);
+      petalInterval = null;
+      letterPetals.innerHTML = "";
     }
 
     /* ================= MUSIK LATAR ================= */
@@ -1577,6 +1880,8 @@
       candlesBlown = !candlesBlown;
       flames.forEach(f => f.classList.toggle("blown", candlesBlown));
       if (candlesBlown) {
+        candleSmoke.classList.remove("show");
+        void candleSmoke.offsetWidth;
         candleSmoke.classList.add("show");
         candleHintText.textContent = "✨ Yeay! Semoga semua harapanmu terwujud 💙";
         launchConfetti(90);
@@ -1588,25 +1893,106 @@
     document.getElementById("cakeDiorama").addEventListener("click", toggleCandles);
     document.getElementById("blowCandleBtn").addEventListener("click", toggleCandles);
 
-    /* ================= GRAFIK BATANG 3D ================= */
+    /* ================= ALASAN SAYANG — WAJIB URUT 1 KE 6 ================= */
     const barsWrap = document.getElementById("barsWrap");
     const barCaption = document.getElementById("barCaption");
+    const reasonProgress = document.getElementById("reasonProgress");
+    const reasonGuide = document.getElementById("reasonGuide");
+    const prevReasonBtn = document.getElementById("prevReasonBtn");
+    const nextReasonBtn = document.getElementById("nextReasonBtn");
+
+    const totalReasons = CONFIG.loveReasons.length;
+    let openedReasonsCount = 0; // jumlah yang sudah dibuka (0..6)
+    let activeReasonIdx = -1;   // indeks yang sedang dibaca (-1 = belum mulai)
+    const barCols = [];
+
+    function renderReasonState() {
+      reasonProgress.textContent = `${openedReasonsCount}/${totalReasons}`;
+
+      if (openedReasonsCount === totalReasons) {
+        reasonGuide.textContent = "Semua terbaca ✨ Ketuk nomor mana saja";
+      } else {
+        reasonGuide.textContent = `Lanjut ketuk batang no. ${openedReasonsCount + 1} ya`;
+      }
+
+      barCols.forEach((col, idx) => {
+        col.classList.remove("locked", "next-up", "opened", "selected");
+        if (idx < openedReasonsCount) {
+          col.classList.add("opened");
+          if (idx === activeReasonIdx) col.classList.add("selected");
+        } else if (idx === openedReasonsCount) {
+          col.classList.add("next-up");
+        } else {
+          col.classList.add("locked");
+        }
+      });
+
+      prevReasonBtn.disabled = activeReasonIdx <= 0;
+
+      if (activeReasonIdx === -1) {
+        nextReasonBtn.textContent = "Buka No. 1 ›";
+        nextReasonBtn.disabled = false;
+      } else if (activeReasonIdx < totalReasons - 1) {
+        const nextNum = activeReasonIdx + 2;
+        nextReasonBtn.textContent = nextNum > openedReasonsCount ? `Buka No. ${nextNum} ›` : `Ke No. ${nextNum} ›`;
+        nextReasonBtn.disabled = false;
+      } else {
+        nextReasonBtn.textContent = "Lengkap 6/6 💙";
+        nextReasonBtn.disabled = true;
+      }
+    }
+
+    function openReasonByIndex(idx) {
+      barCaption.classList.remove("warn");
+
+      // Kunci wajib urut: tolak jika melompati nomor yang belum dibuka
+      if (idx > openedReasonsCount) {
+        const col = barCols[idx];
+        col.classList.remove("shake-lock");
+        void col.offsetWidth;
+        col.classList.add("shake-lock");
+        barCaption.classList.add("warn");
+        barCaption.textContent = `🔒 Buka nomor ${openedReasonsCount + 1} dulu ya cantik 💙`;
+        return;
+      }
+
+      // Jika membuka nomor berikutnya yang baru terbuka
+      if (idx === openedReasonsCount) {
+        openedReasonsCount++;
+        if (openedReasonsCount === totalReasons) {
+          launchConfetti(65);
+        }
+      }
+
+      activeReasonIdx = idx;
+      barCaption.textContent = CONFIG.loveReasons[idx].text;
+      renderReasonState();
+    }
 
     CONFIG.loveReasons.forEach((item, idx) => {
-      const bar = document.createElement("div");
-      bar.className = `clay-bar ${item.blue ? "bar-blue" : "bar-soft"}`;
-      bar.style.height = `${item.height}%`;
-      bar.addEventListener("click", () => {
-        document.querySelectorAll(".clay-bar").forEach(b => b.classList.remove("selected"));
-        bar.classList.add("selected");
-        barCaption.textContent = item.text;
-      });
-      if (idx === 3) {
-        bar.classList.add("selected");
-        barCaption.textContent = item.text;
-      }
-      barsWrap.appendChild(bar);
+      const col = document.createElement("div");
+      col.className = "bar-col";
+      col.innerHTML = `
+        <div class="bar-track">
+          <div class="clay-bar" style="height:${item.height}%"></div>
+        </div>
+        <span class="bar-num">${idx + 1}</span>
+      `;
+      col.addEventListener("click", () => openReasonByIndex(idx));
+      barsWrap.appendChild(col);
+      barCols.push(col);
     });
+
+    prevReasonBtn.addEventListener("click", () => {
+      if (activeReasonIdx > 0) openReasonByIndex(activeReasonIdx - 1);
+    });
+
+    nextReasonBtn.addEventListener("click", () => {
+      const target = activeReasonIdx === -1 ? 0 : activeReasonIdx + 1;
+      if (target < totalReasons) openReasonByIndex(target);
+    });
+
+    renderReasonState();
 
     /* ================= REMINDER ================= */
     let tipIndex = 0;
@@ -1670,12 +2056,25 @@
       wordSpans.forEach(s => s.classList.add("show"));
     });
 
-    /* ================= FISIKA BOTOL LITTLE NOTES ================= */
+    /* ================= FISIKA BOTOL LITTLE NOTES =================
+       Kotak yang dibuka -> berubah abu-abu -> jatuh ke dasar botol -> diam
+       (kebal Shake it!), namun tetap bisa diketuk ulang untuk dibaca.
+       ================================================================= */
     const jarBody = document.getElementById("jarBody");
     const jarWrap = document.getElementById("jarWrap");
     const notePreview = document.getElementById("notePreview");
+    const jarCounter = document.getElementById("jarCounter");
     const tiles = [];
     let jarInitialized = false;
+
+    function updateJarCounter() {
+      const openedCount = tiles.filter(t => t.opened).length;
+      if (openedCount === tiles.length && tiles.length > 0) {
+        jarCounter.textContent = `✨ Semua ${tiles.length}/${tiles.length} pesan sudah terbuka`;
+      } else {
+        jarCounter.textContent = `${openedCount}/${tiles.length} pesan terbuka`;
+      }
+    }
 
     function initJar() {
       if (jarInitialized) return;
@@ -1685,64 +2084,184 @@
       CONFIG.jarNotes.forEach((n, i) => {
         const el = document.createElement("div");
         el.className = `note-tile ${n.theme === "blue" ? "t-blue" : "t-white"}`;
-        el.textContent = n.emoji;
-        el.addEventListener("click", () => {
-          notePreview.innerHTML = `<h4>${n.emoji} ${n.title}</h4><p>${n.text}</p>`;
-        });
-        jarBody.appendChild(el);
+        el.innerHTML = `<span class="tile-emoji">${n.emoji}</span>`;
 
-        tiles.push({
+        const tileObj = {
           el,
+          note: n,
           x: 20 + (i % 3) * 48,
           y: 62 + Math.floor(i / 3) * 44,
           vx: (Math.random() - 0.5) * 2,
           vy: 0,
           angle: (Math.random() - 0.5) * 30,
-          va: (Math.random() - 0.5) * 2
+          va: (Math.random() - 0.5) * 2,
+          opened: false,
+          settled: false,
+          stillFrames: 0,
+          fallingFrames: 0
+        };
+
+        el.addEventListener("click", () => {
+          // Tampilkan pesan & sorot kotak yang sedang dibaca
+          tiles.forEach(t => t.el.classList.remove("reading"));
+          el.classList.add("reading");
+          notePreview.innerHTML = `<h4>${n.emoji} ${n.title}</h4><p>${n.text}</p>`;
+
+          if (!tileObj.opened) {
+            tileObj.opened = true;
+            el.classList.add("opened");
+            // Hentikan gerak ke atas agar langsung jatuh rapi ke dasar botol
+            if (tileObj.vy < 0) tileObj.vy = 0;
+            tileObj.vx *= 0.25;
+            tileObj.va *= 0.2;
+            updateJarCounter();
+          }
         });
+
+        jarBody.appendChild(el);
+        tiles.push(tileObj);
       });
 
+      updateJarCounter();
       requestAnimationFrame(stepJarPhysics);
     }
 
     function stepJarPhysics() {
       const W = 178, H = 218, SIZE = 40;
+      const FLOOR_Y = H - SIZE - 6;
+
+      // 1. Update gravitasi & gerakan
       for (const t of tiles) {
-        t.vy += 0.42;
-        t.vx *= 0.985;
-        t.va *= 0.95;
+        if (t.settled) continue;
+
+        t.supported = false;
+
+        if (t.opened) {
+          // Kotak sudah dibuka: jatuh lebih tenang ke dasar lalu diam
+          t.fallingFrames++;
+          t.vy += 0.55;
+          t.vx *= 0.86;
+          t.va *= 0.82;
+        } else {
+          // Kotak belum dibuka: fisika memantul normal
+          t.vy += 0.42;
+          t.vx *= 0.985;
+          t.va *= 0.95;
+        }
+
         t.x += t.vx;
         t.y += t.vy;
         t.angle += t.va;
 
-        if (t.x < 6) { t.x = 6; t.vx = Math.abs(t.vx) * 0.45; }
-        if (t.x > W - SIZE - 6) { t.x = W - SIZE - 6; t.vx = -Math.abs(t.vx) * 0.45; }
-        if (t.y < 10) { t.y = 10; t.vy = Math.abs(t.vy) * 0.45; }
-        if (t.y > H - SIZE - 8) {
-          t.y = H - SIZE - 8;
-          t.vy = -Math.abs(t.vy) * 0.45;
-          t.vx *= 0.9;
-          if (Math.abs(t.vy) < 0.6) t.vy = 0;
+        // Batas kiri & kanan
+        if (t.x < 6) {
+          t.x = 6;
+          t.vx = Math.abs(t.vx) * (t.opened ? 0.15 : 0.45);
+        } else if (t.x > W - SIZE - 6) {
+          t.x = W - SIZE - 6;
+          t.vx = -Math.abs(t.vx) * (t.opened ? 0.15 : 0.45);
         }
-      }
 
-      for (let i = 0; i < tiles.length; i++) {
-        for (let j = i + 1; j < tiles.length; j++) {
-          const a = tiles[i], b = tiles[j];
-          const dx = b.x - a.x, dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy) || 0.01;
-          if (dist < SIZE - 2) {
-            const ov = (SIZE - 2 - dist) / 2;
-            const nx = dx / dist, ny = dy / dist;
-            a.x -= nx * ov; a.y -= ny * ov;
-            b.x += nx * ov; b.y += ny * ov;
+        // Batas atas & dasar botol
+        if (t.y < 10) {
+          t.y = 10;
+          t.vy = Math.abs(t.vy) * 0.4;
+        } else if (t.y >= FLOOR_Y) {
+          t.y = FLOOR_Y;
+          t.supported = true;
+          if (t.opened) {
+            t.vy = 0;
+            t.vx *= 0.4;
+            t.va *= 0.4;
+          } else {
+            t.vy = -Math.abs(t.vy) * 0.45;
+            t.vx *= 0.9;
+            if (Math.abs(t.vy) < 0.6) t.vy = 0;
           }
         }
       }
 
+      // 2. Pantulan antar kotak (kotak yang sudah 'settled' tidak akan bergeser)
+      const minDist = SIZE - 2;
+      for (let i = 0; i < tiles.length; i++) {
+        for (let j = i + 1; j < tiles.length; j++) {
+          const a = tiles[i];
+          const b = tiles[j];
+          if (a.settled && b.settled) continue;
+
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 0.01;
+
+          if (dist < minDist) {
+            const ov = minDist - dist;
+            const nx = dx / dist;
+            const ny = dy / dist;
+
+            if (a.settled && !b.settled) {
+              // Hanya b yang terdorong; a tetap diam di posisinya
+              b.x += nx * ov;
+              b.y += ny * ov;
+              if (ny < -0.35 && b.vy >= 0) {
+                b.supported = true;
+                b.vy = b.opened ? 0 : -b.vy * 0.35;
+                b.vx *= b.opened ? 0.5 : 0.88;
+              }
+            } else if (!a.settled && b.settled) {
+              // Hanya a yang terdorong; b tetap diam di posisinya
+              a.x -= nx * ov;
+              a.y -= ny * ov;
+              if (ny > 0.35 && a.vy >= 0) {
+                a.supported = true;
+                a.vy = a.opened ? 0 : -a.vy * 0.35;
+                a.vx *= a.opened ? 0.5 : 0.88;
+              }
+            } else if (a.opened && !b.opened) {
+              // Kotak dibuka lebih berat agar tetap turun ke dasar menembus yang aktif
+              a.x -= nx * ov * 0.2;
+              a.y -= ny * ov * 0.2;
+              b.x += nx * ov * 0.8;
+              b.y += ny * ov * 0.8;
+            } else if (!a.opened && b.opened) {
+              a.x -= nx * ov * 0.8;
+              a.y -= ny * ov * 0.8;
+              b.x += nx * ov * 0.2;
+              b.y += ny * ov * 0.2;
+            } else {
+              a.x -= nx * (ov / 2);
+              a.y -= ny * (ov / 2);
+              b.x += nx * (ov / 2);
+              b.y += ny * (ov / 2);
+            }
+          }
+        }
+      }
+
+      // 3. Kunci kotak yang sudah dibuka begitu tenang di dasar / di atas kotak diam lain
       for (const t of tiles) {
+        if (t.opened && !t.settled) {
+          // Pastikan tetap di dalam dinding setelah resolusi tabrakan
+          t.x = Math.max(6, Math.min(W - SIZE - 6, t.x));
+          t.y = Math.max(10, Math.min(FLOOR_Y, t.y));
+
+          const speed = Math.hypot(t.vx, t.vy);
+          if ((t.supported || t.y >= FLOOR_Y - 1) && speed < 0.6) {
+            t.stillFrames++;
+          } else {
+            t.stillFrames = 0;
+          }
+
+          if (t.stillFrames >= 8 || (t.fallingFrames > 140 && t.y >= FLOOR_Y - 95)) {
+            t.settled = true;
+            t.vx = 0;
+            t.vy = 0;
+            t.va = 0;
+          }
+        }
+
         t.el.style.transform = `translate3d(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px, 0) rotate(${t.angle.toFixed(1)}deg)`;
       }
+
       requestAnimationFrame(stepJarPhysics);
     }
 
@@ -1750,10 +2269,20 @@
       jarWrap.classList.remove("shaking");
       void jarWrap.offsetWidth;
       jarWrap.classList.add("shaking");
+
+      let activeCount = 0;
       for (const t of tiles) {
-        t.vy = -(7 + Math.random() * 6.5);
-        t.vx = (Math.random() - 0.5) * 10;
-        t.va = (Math.random() - 0.5) * 15;
+        // Hanya kotak yang BELUM dibuka yang ikut berguncang
+        if (!t.opened) {
+          activeCount++;
+          t.vy = -(7 + Math.random() * 6.5);
+          t.vx = (Math.random() - 0.5) * 10;
+          t.va = (Math.random() - 0.5) * 15;
+        }
+      }
+
+      if (activeCount === 0 && tiles.length > 0) {
+        notePreview.innerHTML = `<h4>Semua Pesan Sudah Terbuka 💙</h4><p>Ketuk kotak abu-abu mana saja di dasar botol kalau mau baca lagi ya.</p>`;
       }
     }
     document.getElementById("shakeJarBtn").addEventListener("click", shakeJar);
@@ -1768,6 +2297,7 @@
 
     function closeAllModals() {
       Object.values(modals).forEach(m => m.classList.remove("open"));
+      stopLetterPetals();
       if (introOverlay.classList.contains("hidden")) {
         document.body.classList.remove("no-scroll");
       }
@@ -1779,10 +2309,16 @@
         modals[name].classList.add("open");
         document.body.classList.add("no-scroll");
       }
-      if (name === "letter") playLetterReveal();
+      if (name === "letter") {
+        playLetterReveal();
+        startLetterPetals();
+      }
       if (name === "jar") {
         initJar();
-        setTimeout(shakeJar, 220);
+        // Hanya guncang otomatis jika masih ada kotak yang belum dibuka
+        if (tiles.some(t => !t.opened)) {
+          setTimeout(shakeJar, 220);
+        }
       }
     }
 
