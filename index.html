@@ -40,6 +40,7 @@
     html {
       overflow-x: clip;
       -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -110,6 +111,145 @@
       transform: scale(0.96);
     }
 
+    /* ================= SISTEM SOROTAN (SPOTLIGHT) PER LANGKAH ================= */
+    .spotlight-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(224, 239, 253, 0.54);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .spotlight-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spotlight-parent {
+      z-index: 95 !important;
+      position: relative;
+    }
+
+    .spotlight-dim {
+      filter: blur(4px);
+      opacity: 0.35;
+      pointer-events: none !important;
+      transition: filter 0.4s ease, opacity 0.4s ease;
+    }
+
+    .spotlight-target {
+      position: relative;
+      z-index: 96 !important;
+      pointer-events: auto !important;
+      box-shadow:
+        0 0 0 4px rgba(117, 183, 250, 0.45),
+        0 18px 34px rgba(72, 126, 196, 0.34),
+        inset 3px 3px 8px rgba(255, 255, 255, 0.95) !important;
+      animation: spotlightGlow 2s ease-in-out infinite;
+    }
+
+    /* Untuk target yang merupakan wrapper tanpa background kartu */
+    .spotlight-target-clean {
+      position: relative;
+      z-index: 96 !important;
+      pointer-events: auto !important;
+    }
+
+    @keyframes spotlightGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 0 4px rgba(117, 183, 250, 0.42),
+          0 16px 32px rgba(72, 126, 196, 0.32),
+          inset 3px 3px 8px rgba(255, 255, 255, 0.95);
+      }
+      50% {
+        box-shadow:
+          0 0 0 8px rgba(117, 183, 250, 0.25),
+          0 20px 38px rgba(72, 126, 196, 0.42),
+          inset 3px 3px 8px rgba(255, 255, 255, 0.95);
+      }
+    }
+
+    .spotlight-nudge {
+      animation: nudgeShake 0.4s ease !important;
+    }
+
+    @keyframes nudgeShake {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.045); }
+      70% { transform: scale(0.985); }
+    }
+
+    /* Bilah Panduan Langkah Melayang di Atas Layar */
+    .tour-banner {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      width: calc(100% - 24px);
+      max-width: 416px;
+      z-index: 108;
+      padding: 10px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        0 12px 26px rgba(76, 124, 186, 0.28),
+        inset 2px 2px 6px #fff;
+    }
+
+    .tour-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .tour-step-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tour-msg {
+      flex: 1;
+      min-width: 0;
+      font-size: clamp(0.7rem, 2.85vw, 0.78rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.28;
+    }
+
+    .tour-music-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-deep);
+      cursor: pointer;
+    }
+
+    .tour-music-btn.playing {
+      background: linear-gradient(145deg, var(--blue-1), var(--blue-2));
+      color: #fff;
+    }
+
     /* ================= INDIKATOR ARAHAN / NOTICE ================= */
     .tap-chip {
       display: inline-flex;
@@ -164,25 +304,7 @@
 
     .reveal-block.shown {
       opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    /* ================= LAYAR BLUR FOKUS KUE ================= */
-    .cake-blur-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(226, 240, 253, 0.48);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.55s ease;
-    }
-
-    .cake-blur-backdrop.active {
-      opacity: 1;
+      transform: none;
       pointer-events: auto;
     }
 
@@ -271,12 +393,17 @@
     .phone-stage {
       width: 100%;
       max-width: 440px;
-      padding: calc(16px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));
+      padding: calc(68px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 14px;
       overflow-x: clip;
+      transition: padding-top 0.5s ease;
+    }
+
+    .phone-stage.tour-done {
+      padding-top: calc(18px + env(safe-area-inset-top));
     }
 
     /* Dekorasi manik & bintang 3D melayang */
@@ -321,9 +448,7 @@
         transform: translate3d(var(--start-x, 0px), var(--start-y, -420px), 0) rotate(var(--start-rot, -140deg)) scale(0.85);
         opacity: 0;
       }
-      12% {
-        opacity: 0.96;
-      }
+      12% { opacity: 0.96; }
       55% {
         transform: translate3d(var(--mid-x, 22px), calc(var(--start-y, -420px) * 0.42), 0) rotate(var(--mid-rot, 60deg)) scale(1.03);
         opacity: 0.96;
@@ -357,6 +482,7 @@
       justify-content: space-between;
       gap: 8px;
       position: relative;
+      transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
     .greeting-card > div:first-child {
@@ -408,9 +534,7 @@
       animation: pulseDot 1.8s infinite;
     }
 
-    .bell-dot.read {
-      display: none;
-    }
+    .bell-dot.read { display: none; }
 
     .avatar-clay {
       width: clamp(64px, 17.5vw, 74px);
@@ -422,6 +546,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
     .avatar-clay img {
@@ -484,6 +609,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       position: relative;
+      transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
     .stats-card::after {
@@ -536,6 +662,8 @@
     .ticket-slot {
       position: relative;
       display: flex;
+      border-radius: 18px;
+      transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
     .ticket-card {
@@ -622,10 +750,6 @@
       margin: 2px 0;
     }
 
-    .center-stage-row.cake-focus {
-      z-index: 95;
-    }
-
     .side-pill-nav {
       position: relative;
       padding: 10px 5px;
@@ -635,12 +759,6 @@
       align-items: center;
       gap: 8px;
       transition: filter 0.45s ease, opacity 0.45s ease;
-    }
-
-    .center-stage-row.cake-focus .side-pill-nav {
-      filter: blur(6px);
-      opacity: 0.35;
-      pointer-events: none;
     }
 
     .nav-icon-btn {
@@ -681,9 +799,7 @@
       animation: pulseDot 1.8s infinite;
     }
 
-    .nav-icon-btn .nav-dot.read {
-      display: none;
-    }
+    .nav-icon-btn .nav-dot.read { display: none; }
 
     .nav-icon-btn.active {
       background: linear-gradient(145deg, var(--blue-1), var(--blue-2));
@@ -725,7 +841,7 @@
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .center-stage-row.cake-focus .diorama-box {
+    .diorama-box.cake-floating {
       animation: cakeSpotlightFloat 2.8s ease-in-out infinite;
     }
 
@@ -743,13 +859,11 @@
       transition: transform 0.25s ease, filter 0.45s ease;
     }
 
-    .center-stage-row.cake-focus .diorama-svg {
+    .diorama-box.cake-floating .diorama-svg {
       filter: drop-shadow(0 28px 34px rgba(72, 126, 196, 0.42));
     }
 
-    .diorama-svg:active {
-      transform: scale(0.97);
-    }
+    .diorama-svg:active { transform: scale(0.97); }
 
     .diorama-hint {
       position: relative;
@@ -765,21 +879,11 @@
       transition: box-shadow 0.35s ease, transform 0.2s ease;
     }
 
-    .center-stage-row.cake-focus .diorama-hint {
+    .diorama-box.cake-floating .diorama-hint {
       box-shadow:
-        0 0 0 4px rgba(117, 183, 250, 0.36),
+        0 0 0 4px rgba(117, 183, 250, 0.38),
         8px 14px 26px rgba(84, 146, 220, 0.36),
         inset 3px 3px 8px #fff;
-    }
-
-    .diorama-hint.nudge {
-      animation: hintNudge 0.4s ease;
-    }
-
-    @keyframes hintNudge {
-      0%, 100% { transform: scale(1); }
-      40% { transform: scale(1.06); }
-      75% { transform: scale(0.98); }
     }
 
     /* Api lilin terkunci tepat di titik (0,0) lokal sumbu */
@@ -843,6 +947,7 @@
       flex-direction: column;
       justify-content: space-between;
       min-width: 0;
+      transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
     .chart-head-row {
@@ -959,9 +1064,7 @@
         inset 2px 2px 4px rgba(230, 245, 255, 0.95);
     }
 
-    .bar-col.shake-lock {
-      animation: lockWobble 0.35s ease;
-    }
+    .bar-col.shake-lock { animation: lockWobble 0.35s ease; }
 
     @keyframes lockWobble {
       0%, 100% { transform: translateX(0); }
@@ -1009,9 +1112,7 @@
       line-height: 1.34;
     }
 
-    .bar-caption.warn {
-      color: #d46b94;
-    }
+    .bar-caption.warn { color: #d46b94; }
 
     .bar-nav-row {
       margin-top: 8px;
@@ -1051,6 +1152,7 @@
       justify-content: space-between;
       gap: 7px;
       min-width: 0;
+      transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
     .quick-guide {
@@ -1075,7 +1177,7 @@
       width: 100%;
       text-align: left;
       font-family: 'Nunito', sans-serif;
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
 
     .quick-item.bar-hidden {
@@ -1101,56 +1203,138 @@
       flex-shrink: 0;
     }
 
-    /* ================= BARIS 5: REMINDER PILL ================= */
-    .tip-pill {
-      padding: 14px 16px;
+    /* ================= BARIS 5: BIRTHDAY REMINDER PER BATANG WARNA SOFT ================= */
+    .reminder-card {
+      padding: 15px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+      z-index: 2;
+      transition: filter 0.35s ease, opacity 0.35s ease;
+    }
+
+    .reminder-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      position: relative;
-      z-index: 2;
+      gap: 8px;
     }
 
-    .tip-head-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 3px;
-    }
-
-    .tip-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(0.86rem, 3.6vw, 0.94rem);
-      color: var(--text-main);
-    }
-
-    .tip-desc {
-      font-size: clamp(0.74rem, 3.1vw, 0.82rem);
+    .reminder-sub {
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--text-soft);
-      line-height: 1.38;
+      margin-top: -5px;
     }
 
-    .tip-tap-hint {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.63rem;
-      font-weight: 800;
-      color: var(--blue-deep);
-      animation: softBlink 2.4s ease-in-out infinite;
+    .reminder-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
-    .tip-drop {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+    .reminder-bar {
+      position: relative;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      text-align: left;
+      font-family: 'Nunito', sans-serif;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.25s ease;
+    }
+
+    .reminder-bar:active {
+      transform: scale(0.98);
+    }
+
+    /* 4 Palet Warna Pastel Soft Berbeda per Batang */
+    .reminder-bar.tone-sky {
+      background: linear-gradient(145deg, #edf6ff 0%, #d2e9ff 100%);
+      color: #275382;
+      box-shadow: 5px 7px 14px rgba(100, 152, 212, 0.22), inset 2px 2px 6px rgba(255, 255, 255, 0.92);
+    }
+
+    .reminder-bar.tone-blush {
+      background: linear-gradient(145deg, #fff1f6 0%, #ffd8e8 100%);
+      color: #823658;
+      box-shadow: 5px 7px 14px rgba(214, 128, 166, 0.22), inset 2px 2px 6px rgba(255, 255, 255, 0.92);
+    }
+
+    .reminder-bar.tone-lavender {
+      background: linear-gradient(145deg, #f4f1ff 0%, #e1d8ff 100%);
+      color: #4f3b85;
+      box-shadow: 5px 7px 14px rgba(146, 128, 214, 0.22), inset 2px 2px 6px rgba(255, 255, 255, 0.92);
+    }
+
+    .reminder-bar.tone-mint {
+      background: linear-gradient(145deg, #eefcf5 0%, #d1f3e3 100%);
+      color: #26634d;
+      box-shadow: 5px 7px 14px rgba(96, 178, 146, 0.22), inset 2px 2px 6px rgba(255, 255, 255, 0.92);
+    }
+
+    .reminder-bar.rem-locked {
+      opacity: 0.56;
+      filter: saturate(0.65);
+    }
+
+    .reminder-bar.rem-next {
+      box-shadow:
+        0 0 0 3px rgba(117, 183, 250, 0.36),
+        6px 9px 18px rgba(96, 146, 206, 0.28),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.95);
+      animation: softBlink 2s ease-in-out infinite;
+    }
+
+    .reminder-bar.rem-opened {
+      opacity: 1;
+      animation: popOpen 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reminder-bar.shake-lock {
+      animation: lockWobble 0.35s ease;
+    }
+
+    @keyframes popOpen {
+      0% { transform: scale(0.96); }
+      60% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .rem-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 6px rgba(80, 110, 150, 0.14);
+    }
+
+    .rem-text {
+      flex: 1;
+      min-width: 0;
+      font-size: clamp(0.73rem, 3vw, 0.81rem);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .rem-state {
+      font-size: 0.68rem;
+      font-weight: 800;
+      opacity: 0.85;
+      flex-shrink: 0;
     }
 
     /* ================= MODAL 3D CLAY ================= */
@@ -1229,9 +1413,7 @@
       cursor: pointer;
     }
 
-    .letter-body p {
-      margin-bottom: 13px;
-    }
+    .letter-body p { margin-bottom: 13px; }
 
     .letter-body .word {
       display: inline-block;
@@ -1254,6 +1436,17 @@
       margin-top: 14px;
     }
 
+    .modal-next-btn {
+      display: inline-block;
+      margin-top: 16px;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
     /* ================= TABURAN BUNGA & LOVE DI MODAL SURAT ================= */
     .petal-layer {
       position: fixed;
@@ -1274,20 +1467,13 @@
     }
 
     @keyframes petalFall {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: var(--op, 0.82);
-      }
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: var(--op, 0.82); }
       50% {
         transform: translate3d(var(--sway, 28px), 52dvh, 0) rotate(var(--rot-mid, 140deg));
         opacity: var(--op, 0.82);
       }
-      88% {
-        opacity: var(--op, 0.72);
-      }
+      88% { opacity: var(--op, 0.72); }
       100% {
         transform: translate3d(var(--sway-end, -18px), 108dvh, 0) rotate(var(--rot-end, 300deg));
         opacity: 0;
@@ -1318,9 +1504,7 @@
       transform-origin: bottom center;
     }
 
-    .jar-wrap.shaking {
-      animation: shakeJar 0.6s ease-in-out;
-    }
+    .jar-wrap.shaking { animation: shakeJar 0.6s ease-in-out; }
 
     @keyframes shakeJar {
       0%, 100% { transform: rotate(0deg); }
@@ -1398,9 +1582,7 @@
         inset 2px 2px 4px rgba(255, 255, 255, 0.8);
     }
 
-    .note-tile.opened .tile-emoji {
-      filter: grayscale(0.75) opacity(0.72);
-    }
+    .note-tile.opened .tile-emoji { filter: grayscale(0.75) opacity(0.72); }
 
     .note-tile.reading {
       box-shadow:
@@ -1494,6 +1676,15 @@
 
   <canvas id="confettiCanvas"></canvas>
 
+  <!-- ================= BILAH PANDUAN LANGKAH MELAYANG ================= -->
+  <div class="clay-card tour-banner" id="tourBanner" aria-live="polite">
+    <span class="clay-blue tour-step-tag" id="tourStepTag">Langkah 1/7</span>
+    <span class="tour-msg" id="tourMsg">Tiup lilin di kue dulu ya 🎂</span>
+    <button class="clay-pill-inset tour-music-btn clickable" id="tourMusicBtn" aria-label="Putar / Jeda Musik">
+      <span class="eq-mini" style="height:11px;"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
   <!-- ================= LAYAR PEMBUKA AMPLOP 3D ================= -->
   <div class="intro-overlay" id="introOverlay">
     <div class="clay-card intro-badge">SPECIAL BIRTHDAY EDITION 💙</div>
@@ -1527,14 +1718,14 @@
   <!-- ================= DASHBOARD 3D CLAYMORPHISM ================= -->
   <main class="phone-stage" id="phoneStage">
 
-    <!-- Lapisan blur latar saat kue melayang menunggu lilin ditiup -->
-    <div class="cake-blur-backdrop" id="cakeBlurBackdrop"></div>
+    <!-- Lapisan blur latar untuk sorotan langkah aktif -->
+    <div class="spotlight-backdrop" id="spotlightBackdrop"></div>
 
     <!-- Dekorasi bola & bintang 3D melayang -->
-    <span class="float-dot" style="width:11px;height:11px;background:#8ec5fc;top:96px;right:84px;animation-delay:0s;"></span>
-    <span class="float-dot" style="width:13px;height:13px;background:#f7a8c4;top:108px;right:58px;animation-delay:.7s;"></span>
-    <span class="float-dot" style="width:10px;height:10px;background:#c4b5fd;top:350px;left:64px;animation-delay:1.1s;"></span>
-    <svg class="float-star" style="width:22px;top:248px;right:12px;" viewBox="0 0 32 32">
+    <span class="float-dot" style="width:11px;height:11px;background:#8ec5fc;top:148px;right:84px;animation-delay:0s;"></span>
+    <span class="float-dot" style="width:13px;height:13px;background:#f7a8c4;top:160px;right:58px;animation-delay:.7s;"></span>
+    <span class="float-dot" style="width:10px;height:10px;background:#c4b5fd;top:400px;left:64px;animation-delay:1.1s;"></span>
+    <svg class="float-star" style="width:22px;top:298px;right:12px;" viewBox="0 0 32 32">
       <path d="M16 2 L20 12 L30 16 L20 20 L16 30 L12 20 L2 16 L12 12 Z" fill="#ffd479"/>
     </svg>
     <svg class="float-star" style="width:19px;bottom:48px;right:20px;animation-delay:.9s;" viewBox="0 0 32 32">
@@ -1546,7 +1737,7 @@
       <div class="clay-card greeting-card clickable" id="greetingCard">
         <div>
           <div class="greeting-text" id="greetingText">Happy Birthday,<br>My Dear Ibell 💙</div>
-          <div class="greeting-sub" id="birthdayDateLabel">30 Desember 2026 • Selamat Ulang Tahun Cantikkk</div>
+          <div class="greeting-sub" id="birthdayDateLabel">30 Desember 2026•Selamat Ulang Tahun Cantikkk</div>
           <span class="tap-chip" id="greetingHint">💌 Ketuk untuk baca surat</span>
         </div>
         <div class="bell-wrap">
@@ -1596,7 +1787,7 @@
       </div>
     </section>
 
-    <!-- BARIS 3: SIDEBAR KAPSUL KIRI (DENGAN LABEL JELAS) + DIORAMA KUE ULANG TAHUN 3D -->
+    <!-- BARIS 3: SIDEBAR KAPSUL KIRI + DIORAMA KUE ULANG TAHUN 3D -->
     <section class="center-stage-row reveal-block" id="rowCake">
       <aside class="clay-card side-pill-nav" id="sidePillNav" aria-label="Menu Samping">
         <button class="nav-icon-btn active" data-action="home" aria-label="Beranda">
@@ -1758,7 +1949,7 @@
       <div class="clay-card quick-card" id="quickCard">
         <div>
           <div class="card-heading" style="margin-bottom:2px;">Untukmu ✨</div>
-          <div class="quick-guide" id="quickGuide">Ketuk satu per satu 👇</div>
+          <div class="quick-guide" id="quickGuide">Ikuti sorotan ya 👇</div>
         </div>
         <button class="clay-pill-inset quick-item clickable bar-hidden" id="quickLetter" data-action="letter">
           <span class="quick-left"><span>💌</span> Surat Cinta</span>
@@ -1775,17 +1966,14 @@
       </div>
     </section>
 
-    <!-- BARIS 5: ROMANTIC REMINDER PILL (MUNCUL SETELAH TIUP LILIN) -->
-    <section class="clay-card tip-pill clickable reveal-block" id="tipCard">
-      <div>
-        <div class="tip-head-row">
-          <div class="tip-title">Birthday Reminder:</div>
-          <span class="progress-pill" id="tipCounter">1/4</span>
-        </div>
-        <div class="tip-desc" id="tipText">Jangan lupa tersenyum, kamu adalah hal terindah dalam hidupku 💙.</div>
-        <span class="tip-tap-hint" id="tipTapHint">👆 Ketuk kartu ini untuk pesan lainnya ↻</span>
+    <!-- BARIS 5: BIRTHDAY REMINDER — 4 BATANG BERBEDA WARNA SOFT -->
+    <section class="clay-card reminder-card reveal-block" id="tipCard">
+      <div class="reminder-head">
+        <div class="card-heading">Birthday Reminder 💌</div>
+        <span class="progress-pill" id="remProgress">0/4</span>
       </div>
-      <div class="clay-blue tip-drop">💙</div>
+      <div class="reminder-sub" id="remGuide">Ketuk tiap batang warna pastel satu per satu dari 1 → 4 ya</div>
+      <div class="reminder-bars" id="reminderBars"></div>
     </section>
   </main>
 
@@ -1797,6 +1985,9 @@
       <h2 class="modal-title">Surat Kecil Untukmu 💌</h2>
       <p class="modal-subtitle">Ketuk area teks jika ingin langsung menampilkan semuanya</p>
       <div class="letter-body" id="letterBody"></div>
+      <div style="text-align:center;">
+        <button class="clay-blue modal-next-btn clickable" id="letterDoneBtn">Selesai Baca • Lanjut ›</button>
+      </div>
     </div>
   </div>
 
@@ -1821,6 +2012,7 @@
         </div>
 
         <button class="clay-blue btn-pill-action clickable" id="shakeJarBtn">Shake it! ✨</button>
+        <button class="clay-pill-inset modal-next-btn clickable" id="jarDoneBtn" style="color:var(--blue-deep);display:none;">Lanjut ke Tiket Kado ›</button>
       </div>
     </div>
   </div>
@@ -1852,6 +2044,7 @@
       <div class="photo-frame">
         <img id="photoModalImg" alt="Foto Kenangan" />
       </div>
+      <button class="clay-blue modal-next-btn clickable" id="photoDoneBtn">Lanjut ke Surat Cinta ›</button>
     </div>
   </div>
 
@@ -1888,11 +2081,12 @@
         { height: 76, text: "6. Karena jadi dirimu sendiri sudah lebih dari cukup 💙" }
       ],
 
+      // 4 Batang Birthday Reminder dengan masing-masing warna soft pastel berbeda
       reminders: [
-        "Jangan lupa tersenyum, kamu adalah hal terindah dalam hidupku 💙.",
-        "Kalau lagi capek, istirahat ya. Aku selalu ada di sisimu.",
-        "Semoga semua doa baikmu tahun ini pelan-pelan jadi nyata.",
-        "Terima kasih sudah bertahan dan tumbuh sehebat ini sampai hari ini."
+        { tone: "tone-sky",      emoji: "💙", text: "Jangan lupa tersenyum, kamu adalah hal terindah dalam hidupku 💙." },
+        { tone: "tone-blush",    emoji: "🌸", text: "Kalau lagi capek, istirahat ya. Aku selalu ada di sisimu." },
+        { tone: "tone-lavender", emoji: "✨", text: "Semoga semua doa baikmu tahun ini pelan-pelan jadi nyata." },
+        { tone: "tone-mint",     emoji: "🌷", text: "Terima kasih sudah bertahan dan tumbuh sehebat ini sampai hari ini." }
       ],
 
       letterParagraphs: [
@@ -2064,14 +2258,16 @@
       letterPetals.innerHTML = "";
     }
 
-    /* ================= MUSIK LATAR (KONTROL DI BILAH KIRI) ================= */
+    /* ================= MUSIK LATAR (BILAH KIRI & BILAH PANDUAN) ================= */
     const bgAudio = document.getElementById("bgAudio");
     const sideMusicBtn = document.getElementById("sideMusicBtn");
+    const tourMusicBtn = document.getElementById("tourMusicBtn");
     const musicStateLabel = document.getElementById("musicStateLabel");
 
     function setMusicUI(playing) {
       sideMusicBtn.classList.toggle("playing", playing);
       sideMusicBtn.classList.toggle("active", playing);
+      tourMusicBtn.classList.toggle("playing", playing);
       musicStateLabel.textContent = playing ? "Pause" : "Play";
     }
 
@@ -2088,7 +2284,50 @@
       }
     }
 
-    /* ================= PELACAK FITUR TERBUKA (AGAR NOTICE SEMUA FITUR) ================= */
+    tourMusicBtn.addEventListener("click", toggleMusic);
+
+    /* ================= SISTEM PANDUAN BERURUTAN 7 LANGKAH =================
+       Step 0: Amplop belum dibuka
+       Step 1: Tiup Lilin (Kue 3D)
+       Step 2: Lihat Foto Profil (Avatar)
+       Step 3: Baca Surat Cinta (Greeting Card)
+       Step 4: Alasan Sayang 1 -> 6 (Chart Card)
+       Step 5: Botol Little Notes (Quick Jar)
+       Step 6: Klaim Kado / Birthday Pass (Ticket Slot)
+       Step 7: Birthday Reminder 1 -> 4 (4 Batang Warna Soft)
+       Step 8: Selesai — Bebas buka semua fitur kapan saja!
+       ====================================================================== */
+    const phoneStage = document.getElementById("phoneStage");
+    const spotlightBackdrop = document.getElementById("spotlightBackdrop");
+    const tourBanner = document.getElementById("tourBanner");
+    const tourStepTag = document.getElementById("tourStepTag");
+    const tourMsg = document.getElementById("tourMsg");
+
+    const rowTop = document.getElementById("rowTop");
+    const rowStats = document.getElementById("rowStats");
+    const rowCake = document.getElementById("rowCake");
+    const rowLower = document.getElementById("rowLower");
+    const tipCard = document.getElementById("tipCard");
+
+    const greetingCard = document.getElementById("greetingCard");
+    const avatarBtn = document.getElementById("avatarBtn");
+    const statsCard = document.getElementById("statsCard");
+    const ticketSlot = document.getElementById("ticketSlot");
+    const sidePillNav = document.getElementById("sidePillNav");
+    const dioramaBox = document.getElementById("dioramaBox");
+    const blowCandleBtn = document.getElementById("blowCandleBtn");
+    const chartCard = document.getElementById("chartCard");
+    const quickCard = document.getElementById("quickCard");
+    const quickLetter = document.getElementById("quickLetter");
+    const quickJar = document.getElementById("quickJar");
+    const quickTicket = document.getElementById("quickTicket");
+
+    let currentStep = 0;
+    let hasUnlockedBelow = false;
+    let stuckPetalsSpawned = false;
+    let voucherClaimed = false;
+    let currentFocusEl = null;
+
     const visited = { letter: false, jar: false, ticket: false, photo: false };
 
     function markVisited(feature) {
@@ -2121,46 +2360,119 @@
       }
     }
 
-    /* ================= ALUR PEMBUKAAN BERTAHAP & FOKUS KUE ================= */
-    const introOverlay = document.getElementById("introOverlay");
-    const rowTop = document.getElementById("rowTop");
-    const rowStats = document.getElementById("rowStats");
-    const rowCake = document.getElementById("rowCake");
-    const rowLower = document.getElementById("rowLower");
-    const tipCard = document.getElementById("tipCard");
-    const cakeBlurBackdrop = document.getElementById("cakeBlurBackdrop");
-    const blowCandleBtn = document.getElementById("blowCandleBtn");
+    function clearSpotlightStyles() {
+      [rowTop, rowStats, rowCake, rowLower, tipCard].forEach(el => {
+        el.classList.remove("spotlight-parent");
+      });
+      [
+        greetingCard, avatarBtn, statsCard, ticketSlot, sidePillNav,
+        dioramaBox, chartCard, quickCard, quickLetter, quickJar, quickTicket, tipCard
+      ].forEach(el => {
+        el.classList.remove("spotlight-dim", "spotlight-target", "spotlight-target-clean", "cake-floating");
+      });
+      currentFocusEl = null;
+    }
 
-    let hasUnlockedBelow = false;
-    let stuckPetalsSpawned = false;
+    function setSpotlightStep(step) {
+      currentStep = step;
+      clearSpotlightStyles();
+
+      if (step >= 1 && step <= 7) {
+        spotlightBackdrop.classList.add("active");
+        tourBanner.classList.add("visible");
+        tourStepTag.textContent = `Langkah ${step}/7`;
+      }
+
+      if (step === 1) {
+        tourMsg.textContent = "Tiup lilin di kue dulu ya! Ketuk kuenya 🎂";
+        rowCake.classList.add("spotlight-parent");
+        sidePillNav.classList.add("spotlight-dim");
+        dioramaBox.classList.add("spotlight-target-clean", "cake-floating");
+        currentFocusEl = blowCandleBtn;
+      } else if (step === 2) {
+        tourMsg.textContent = "Ketuk foto cantikmu di kanan atas 📷";
+        rowTop.classList.add("spotlight-parent");
+        greetingCard.classList.add("spotlight-dim");
+        avatarBtn.classList.add("spotlight-target");
+        currentFocusEl = avatarBtn;
+        rowTop.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (step === 3) {
+        tourMsg.textContent = "Sekarang ketuk kartu sapaan untuk baca Surat Cinta 💌";
+        rowTop.classList.add("spotlight-parent");
+        avatarBtn.classList.add("spotlight-dim");
+        greetingCard.classList.add("spotlight-target");
+        currentFocusEl = greetingCard;
+        rowTop.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (step === 4) {
+        tourMsg.textContent = "Buka Alasan Sayang berurutan dari no. 1 sampai 6 💙";
+        rowLower.classList.add("spotlight-parent");
+        quickCard.classList.add("spotlight-dim");
+        chartCard.classList.add("spotlight-target");
+        currentFocusEl = chartCard;
+        chartCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (step === 5) {
+        tourMsg.textContent = "Lanjut ketuk Little Notes untuk buka botol pesan 🫙";
+        rowLower.classList.add("spotlight-parent");
+        chartCard.classList.add("spotlight-dim");
+        quickLetter.classList.add("spotlight-dim");
+        quickTicket.classList.add("spotlight-dim");
+        quickJar.classList.add("spotlight-target");
+        currentFocusEl = quickJar;
+        quickJar.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (step === 6) {
+        tourMsg.textContent = "Ketuk tiket biru Birthday Pass untuk klaim kado 🎟️";
+        rowStats.classList.add("spotlight-parent");
+        statsCard.classList.add("spotlight-dim");
+        ticketSlot.classList.add("spotlight-target");
+        currentFocusEl = ticketSlot;
+        rowStats.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (step === 7) {
+        tourMsg.textContent = "Terakhir! Buka 4 batang Birthday Reminder dari 1 → 4 ✨";
+        tipCard.classList.add("spotlight-parent", "spotlight-target");
+        currentFocusEl = tipCard;
+        tipCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (step >= 8) {
+        // Semua langkah selesai! Bebaskan seluruh halaman
+        spotlightBackdrop.classList.remove("active");
+        tourStepTag.textContent = "Selesai 💙";
+        tourMsg.textContent = "Semua kejutan sudah terbuka! Bebas buka lagi mana saja ✨";
+        launchConfetti(95);
+        setTimeout(() => {
+          tourBanner.classList.remove("visible");
+          phoneStage.classList.add("tour-done");
+        }, 4200);
+      }
+    }
+
+    // Jika mengetuk area luar/blur saat langkah sedang aktif, goyangkan lembut elemen yang disorot
+    spotlightBackdrop.addEventListener("click", () => {
+      if (!currentFocusEl) return;
+      currentFocusEl.classList.remove("spotlight-nudge");
+      void currentFocusEl.offsetWidth;
+      currentFocusEl.classList.add("spotlight-nudge");
+    });
+
+    /* ================= ALUR PEMBUKAAN AMPLOP ================= */
+    const introOverlay = document.getElementById("introOverlay");
 
     function openExperience() {
       introOverlay.classList.add("hidden");
+      document.body.classList.remove("no-scroll");
       playMusic();
       window.scrollTo({ top: 0, behavior: "instant" });
 
-      // Muncul bertahap dari atas: Baris 1 -> Baris 2 -> Kue
       setTimeout(() => rowTop.classList.add("shown"), 220);
       setTimeout(() => rowStats.classList.add("shown"), 680);
       setTimeout(() => rowCake.classList.add("shown"), 1140);
 
-      // Masuk mode fokus kue melayang + latar blur menunggu lilin ditiup
+      // Mulai Langkah 1/7: Fokus Kue Melayang & Blur
       setTimeout(() => {
-        if (!hasUnlockedBelow) {
-          cakeBlurBackdrop.classList.add("active");
-          rowCake.classList.add("cake-focus");
-        }
-      }, 1620);
+        if (currentStep === 0) setSpotlightStep(1);
+      }, 1580);
     }
 
     document.getElementById("openGiftBtn").addEventListener("click", openExperience);
     document.getElementById("openGiftBtn2").addEventListener("click", openExperience);
-
-    cakeBlurBackdrop.addEventListener("click", () => {
-      blowCandleBtn.classList.remove("nudge");
-      void blowCandleBtn.offsetWidth;
-      blowCandleBtn.classList.add("nudge");
-    });
 
     /* ================= KELOPAK BUNGA & LOVE NEMPEL DI BAR & TULISAN ================= */
     function dropStickyPetal(parentEl, posStyle, symbol, sizePx, delayMs) {
@@ -2203,35 +2515,35 @@
       const barElements = document.querySelectorAll("#barsWrap .clay-bar");
 
       const topSpots = [
-        { el: document.getElementById("greetingCard"), pos: { left: "14px", top: "-9px" }, sym: "🌸", size: 16, delay: 120 },
-        { el: document.getElementById("greetingCard"), pos: { right: "52px", top: "7px" }, sym: "💙", size: 13, delay: 320 },
-        { el: document.getElementById("greetingCard"), pos: { right: "18px", bottom: "-7px" }, sym: "🩷", size: 14, delay: 560 },
-        { el: document.getElementById("avatarBtn"),    pos: { left: "-6px", top: "2px" }, sym: "🌸", size: 15, delay: 240 },
-        { el: document.getElementById("statsCard"),    pos: { left: "16px", top: "-8px" }, sym: "🩷", size: 14, delay: 420 },
-        { el: document.getElementById("statsCard"),    pos: { left: "48%", top: "-9px" }, sym: "💮", size: 14, delay: 680 },
-        { el: document.getElementById("statsCard"),    pos: { right: "12px", bottom: "-7px" }, sym: "💙", size: 13, delay: 840 },
-        { el: document.getElementById("ticketSlot"),   pos: { left: "12px", top: "-9px" }, sym: "🌸", size: 16, delay: 350 },
-        { el: document.getElementById("ticketSlot"),   pos: { right: "10px", bottom: "-8px" }, sym: "🤍", size: 14, delay: 750 },
-        { el: document.getElementById("sidePillNav"),  pos: { left: "18px", top: "-9px" }, sym: "🌸", size: 15, delay: 480 },
-        { el: document.getElementById("sidePillNav"),  pos: { right: "-6px", bottom: "16px" }, sym: "💙", size: 13, delay: 920 },
-        { el: document.getElementById("dioramaBox"),   pos: { left: "16px", top: "54%" }, sym: "🌸", size: 16, delay: 520 },
-        { el: document.getElementById("dioramaBox"),   pos: { right: "16px", top: "48%" }, sym: "🩷", size: 15, delay: 640 },
-        { el: document.getElementById("blowCandleBtn"),pos: { right: "12px", top: "-9px" }, sym: "💙", size: 14, delay: 780 },
-        { el: document.getElementById("blowCandleBtn"),pos: { left: "14px", bottom: "-7px" }, sym: "💮", size: 14, delay: 980 }
+        { el: greetingCard,  pos: { left: "14px", top: "-9px" }, sym: "🌸", size: 16, delay: 120 },
+        { el: greetingCard,  pos: { right: "52px", top: "7px" }, sym: "💙", size: 13, delay: 320 },
+        { el: greetingCard,  pos: { right: "18px", bottom: "-7px" }, sym: "🩷", size: 14, delay: 560 },
+        { el: avatarBtn,     pos: { left: "-6px", top: "2px" }, sym: "🌸", size: 15, delay: 240 },
+        { el: statsCard,     pos: { left: "16px", top: "-8px" }, sym: "🩷", size: 14, delay: 420 },
+        { el: statsCard,     pos: { left: "48%", top: "-9px" }, sym: "💮", size: 14, delay: 680 },
+        { el: statsCard,     pos: { right: "12px", bottom: "-7px" }, sym: "💙", size: 13, delay: 840 },
+        { el: ticketSlot,    pos: { left: "12px", top: "-9px" }, sym: "🌸", size: 16, delay: 350 },
+        { el: ticketSlot,    pos: { right: "10px", bottom: "-8px" }, sym: "🤍", size: 14, delay: 750 },
+        { el: sidePillNav,   pos: { left: "18px", top: "-9px" }, sym: "🌸", size: 15, delay: 480 },
+        { el: sidePillNav,   pos: { right: "-6px", bottom: "16px" }, sym: "💙", size: 13, delay: 920 },
+        { el: dioramaBox,    pos: { left: "16px", top: "54%" }, sym: "🌸", size: 16, delay: 520 },
+        { el: dioramaBox,    pos: { right: "16px", top: "48%" }, sym: "🩷", size: 15, delay: 640 },
+        { el: blowCandleBtn, pos: { right: "12px", top: "-9px" }, sym: "💙", size: 14, delay: 780 },
+        { el: blowCandleBtn, pos: { left: "14px", bottom: "-7px" }, sym: "💮", size: 14, delay: 980 }
       ];
 
       const lowerSpots = [
-        { el: document.getElementById("chartCard"),    pos: { left: "14px", top: "-9px" }, sym: "🌸", size: 15, delay: 1050 },
-        { el: barElements[1],                          pos: { left: "50%", top: "-10px", marginLeft: "-7px" }, sym: "🩷", size: 13, delay: 1220 },
-        { el: barElements[3],                          pos: { left: "50%", top: "-11px", marginLeft: "-8px" }, sym: "🌸", size: 15, delay: 1360 },
-        { el: barElements[5],                          pos: { left: "50%", top: "-10px", marginLeft: "-7px" }, sym: "💙", size: 13, delay: 1520 },
-        { el: document.getElementById("chartCard"),    pos: { right: "10px", bottom: "-7px" }, sym: "🌷", size: 14, delay: 1640 },
-        { el: document.getElementById("quickCard"),    pos: { right: "12px", top: "-9px" }, sym: "🌸", size: 15, delay: 1140 },
-        { el: document.getElementById("quickLetter"),  pos: { right: "24px", top: "-7px" }, sym: "🩷", size: 13, delay: 1420 },
-        { el: document.getElementById("quickTicket"),  pos: { left: "14px", bottom: "-7px" }, sym: "💙", size: 13, delay: 1680 },
-        { el: document.getElementById("tipCard"),      pos: { left: "18px", top: "-9px" }, sym: "🌸", size: 16, delay: 1480 },
-        { el: document.getElementById("tipCard"),      pos: { right: "46px", top: "-8px" }, sym: "🤍", size: 14, delay: 1740 },
-        { el: document.getElementById("tipCard"),      pos: { right: "16px", bottom: "-8px" }, sym: "💙", size: 14, delay: 1880 }
+        { el: chartCard,     pos: { left: "14px", top: "-9px" }, sym: "🌸", size: 15, delay: 1050 },
+        { el: barElements[1],pos: { left: "50%", top: "-10px", marginLeft: "-7px" }, sym: "🩷", size: 13, delay: 1220 },
+        { el: barElements[3],pos: { left: "50%", top: "-11px", marginLeft: "-8px" }, sym: "🌸", size: 15, delay: 1360 },
+        { el: barElements[5],pos: { left: "50%", top: "-10px", marginLeft: "-7px" }, sym: "💙", size: 13, delay: 1520 },
+        { el: chartCard,     pos: { right: "10px", bottom: "-7px" }, sym: "🌷", size: 14, delay: 1640 },
+        { el: quickCard,     pos: { right: "12px", top: "-9px" }, sym: "🌸", size: 15, delay: 1140 },
+        { el: quickLetter,   pos: { right: "24px", top: "-7px" }, sym: "🩷", size: 13, delay: 1420 },
+        { el: quickTicket,   pos: { left: "14px", bottom: "-7px" }, sym: "💙", size: 13, delay: 1680 },
+        { el: tipCard,       pos: { left: "18px", top: "-9px" }, sym: "🌸", size: 16, delay: 1480 },
+        { el: tipCard,       pos: { right: "46px", top: "-8px" }, sym: "🤍", size: 14, delay: 1740 },
+        { el: tipCard,       pos: { right: "16px", bottom: "-8px" }, sym: "💙", size: 14, delay: 1880 }
       ];
 
       [...topSpots, ...lowerSpots].forEach(item => {
@@ -2239,7 +2551,7 @@
       });
     }
 
-    /* ================= TIUP LILIN INTERAKTIF ================= */
+    /* ================= TIUP LILIN INTERAKTIF (LANGKAH 1) ================= */
     let candlesBlown = false;
     const flames = document.querySelectorAll(".flame");
     const candleSmoke = document.getElementById("candleSmoke");
@@ -2249,28 +2561,36 @@
       if (hasUnlockedBelow) return;
       hasUnlockedBelow = true;
 
-      cakeBlurBackdrop.classList.remove("active");
-      rowCake.classList.remove("cake-focus");
-      document.body.classList.remove("no-scroll");
+      // Lepas blur sebentar agar user menikmati kemunculan bagian bawah & kelopak menempel
+      spotlightBackdrop.classList.remove("active");
+      clearSpotlightStyles();
 
       setTimeout(() => {
         rowLower.classList.add("shown");
 
         barCols.forEach((col, idx) => {
-          setTimeout(() => col.classList.remove("bar-hidden"), 150 + idx * 110);
+          setTimeout(() => col.classList.remove("bar-hidden"), 140 + idx * 100);
         });
 
         document.querySelectorAll("#quickCard .quick-item").forEach((btn, idx) => {
-          setTimeout(() => btn.classList.remove("bar-hidden"), 200 + idx * 130);
+          setTimeout(() => btn.classList.remove("bar-hidden"), 180 + idx * 120);
         });
-      }, 320);
+      }, 280);
 
-      setTimeout(() => tipCard.classList.add("shown"), 860);
+      setTimeout(() => tipCard.classList.add("shown"), 820);
 
       spawnStickyPetalsAcrossPage();
+
+      // Setelah kelopak mulai turun dan bagian bawah tampil, lanjut otomatis ke Langkah 2/7
+      setTimeout(() => {
+        if (currentStep === 1) setSpotlightStep(2);
+      }, 1750);
     }
 
     function toggleCandles() {
+      // Selama tur langkah 2-7 berjalan, jangan matikan/nyalakan lilin
+      if (currentStep > 1 && currentStep < 8) return;
+
       candlesBlown = !candlesBlown;
       flames.forEach(f => f.classList.toggle("blown", candlesBlown));
       if (candlesBlown) {
@@ -2286,9 +2606,9 @@
       }
     }
     document.getElementById("cakeDiorama").addEventListener("click", toggleCandles);
-    document.getElementById("blowCandleBtn").addEventListener("click", toggleCandles);
+    blowCandleBtn.addEventListener("click", toggleCandles);
 
-    /* ================= ALASAN SAYANG — WAJIB URUT 1 KE 6 ================= */
+    /* ================= ALASAN SAYANG — WAJIB URUT 1 KE 6 (LANGKAH 4) ================= */
     const barsWrap = document.getElementById("barsWrap");
     const barCaption = document.getElementById("barCaption");
     const reasonProgress = document.getElementById("reasonProgress");
@@ -2305,7 +2625,9 @@
       reasonProgress.textContent = `${openedReasonsCount}/${totalReasons}`;
 
       if (openedReasonsCount === totalReasons) {
-        reasonGuide.textContent = "Semua terbaca ✨ Ketuk nomor mana saja";
+        reasonGuide.textContent = currentStep === 4
+          ? "Lengkap 6/6 ✨ Ketuk tombol Lanjut di bawah"
+          : "Semua terbaca ✨ Ketuk nomor mana saja";
       } else {
         reasonGuide.textContent = `Lanjut ketuk batang no. ${openedReasonsCount + 1} ya`;
       }
@@ -2331,6 +2653,9 @@
         const nextNum = activeReasonIdx + 2;
         nextReasonBtn.textContent = nextNum > openedReasonsCount ? `Buka No. ${nextNum} ›` : `Ke No. ${nextNum} ›`;
         nextReasonBtn.disabled = false;
+      } else if (currentStep === 4) {
+        nextReasonBtn.textContent = "Lanjut ke Notes ›";
+        nextReasonBtn.disabled = false;
       } else {
         nextReasonBtn.textContent = "Lengkap 6/6 💙";
         nextReasonBtn.disabled = true;
@@ -2338,6 +2663,7 @@
     }
 
     function openReasonByIndex(idx) {
+      if (currentStep < 4) return;
       barCaption.classList.remove("warn");
 
       if (idx > openedReasonsCount) {
@@ -2354,6 +2680,9 @@
         openedReasonsCount++;
         if (openedReasonsCount === totalReasons) {
           launchConfetti(65);
+          if (currentStep === 4) {
+            tourMsg.textContent = "Keren! Ketuk 'Lanjut ke Notes ›' kalau sudah selesai baca 💙";
+          }
         }
       }
 
@@ -2381,29 +2710,96 @@
     });
 
     nextReasonBtn.addEventListener("click", () => {
+      if (activeReasonIdx === totalReasons - 1 && currentStep === 4) {
+        setSpotlightStep(5);
+        renderReasonState();
+        return;
+      }
       const target = activeReasonIdx === -1 ? 0 : activeReasonIdx + 1;
       if (target < totalReasons) openReasonByIndex(target);
     });
 
     renderReasonState();
 
-    /* ================= REMINDER INTERAKTIF ================= */
-    let tipIndex = 0;
-    const tipText = document.getElementById("tipText");
-    const tipCounter = document.getElementById("tipCounter");
-    const tipTapHint = document.getElementById("tipTapHint");
+    /* ================= BIRTHDAY REMINDER: 4 BATANG WARNA SOFT BERBEDA (LANGKAH 7) ================= */
+    const reminderBarsWrap = document.getElementById("reminderBars");
+    const remProgress = document.getElementById("remProgress");
+    const remGuide = document.getElementById("remGuide");
 
-    document.getElementById("tipCard").addEventListener("click", () => {
-      tipIndex = (tipIndex + 1) % CONFIG.reminders.length;
-      tipText.textContent = CONFIG.reminders[tipIndex];
-      tipCounter.textContent = `${tipIndex + 1}/${CONFIG.reminders.length}`;
-      tipTapHint.textContent = tipIndex === CONFIG.reminders.length - 1
-        ? "✨ Semua pesan terbaca • Ketuk lagi untuk ulang ↻"
-        : "👆 Ketuk lagi untuk pesan berikutnya ↻";
+    let openedRemCount = 0;
+    const remBarEls = [];
+
+    function renderReminderBars() {
+      const total = CONFIG.reminders.length;
+      remProgress.textContent = `${openedRemCount}/${total}`;
+
+      if (openedRemCount === total) {
+        remGuide.textContent = "Semua pengingat sudah terbuka 💙 Simpan baik-baik ya";
+      } else {
+        remGuide.textContent = `Ketuk batang warna no. ${openedRemCount + 1} untuk membuka pesannya`;
+      }
+
+      remBarEls.forEach((btn, idx) => {
+        const item = CONFIG.reminders[idx];
+        const textEl = btn.querySelector(".rem-text");
+        const stateEl = btn.querySelector(".rem-state");
+        const badgeEl = btn.querySelector(".rem-badge");
+
+        btn.classList.remove("rem-locked", "rem-next", "rem-opened");
+
+        if (idx < openedRemCount) {
+          btn.classList.add("rem-opened");
+          badgeEl.textContent = item.emoji;
+          textEl.textContent = item.text;
+          stateEl.textContent = "✓";
+        } else if (idx === openedRemCount) {
+          btn.classList.add("rem-next");
+          badgeEl.textContent = `${idx + 1}`;
+          textEl.textContent = `Ketuk untuk membuka pengingat ke-${idx + 1} ${item.emoji}`;
+          stateEl.textContent = "Buka ›";
+        } else {
+          btn.classList.add("rem-locked");
+          badgeEl.textContent = `${idx + 1}`;
+          textEl.textContent = `Terkunci • Buka pengingat no. ${idx} dulu ya`;
+          stateEl.textContent = "🔒";
+        }
+      });
+    }
+
+    CONFIG.reminders.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `reminder-bar ${item.tone}`;
+      btn.innerHTML = `
+        <span class="rem-badge">${idx + 1}</span>
+        <span class="rem-text"></span>
+        <span class="rem-state"></span>
+      `;
+      btn.addEventListener("click", () => {
+        if (currentStep < 7) return;
+        if (idx > openedRemCount) {
+          btn.classList.remove("shake-lock");
+          void btn.offsetWidth;
+          btn.classList.add("shake-lock");
+          return;
+        }
+        if (idx === openedRemCount) {
+          openedRemCount++;
+          renderReminderBars();
+          if (openedRemCount === CONFIG.reminders.length && currentStep === 7) {
+            setTimeout(() => setSpotlightStep(8), 750);
+          }
+        }
+      });
+      reminderBarsWrap.appendChild(btn);
+      remBarEls.push(btn);
     });
 
-    /* ================= SURAT CINTA KATA PER KATA ================= */
+    renderReminderBars();
+
+    /* ================= SURAT CINTA KATA PER KATA (LANGKAH 3) ================= */
     const letterBody = document.getElementById("letterBody");
+    const letterDoneBtn = document.getElementById("letterDoneBtn");
     let wordSpans = [];
     let letterInterval = null;
 
@@ -2456,11 +2852,12 @@
       wordSpans.forEach(s => s.classList.add("show"));
     });
 
-    /* ================= FISIKA BOTOL LITTLE NOTES ================= */
+    /* ================= FISIKA BOTOL LITTLE NOTES (LANGKAH 5) ================= */
     const jarBody = document.getElementById("jarBody");
     const jarWrap = document.getElementById("jarWrap");
     const notePreview = document.getElementById("notePreview");
     const jarCounter = document.getElementById("jarCounter");
+    const jarDoneBtn = document.getElementById("jarDoneBtn");
     const tiles = [];
     let jarInitialized = false;
 
@@ -2470,6 +2867,13 @@
         jarCounter.textContent = `✨ Semua ${tiles.length}/${tiles.length} pesan sudah terbuka`;
       } else {
         jarCounter.textContent = `${openedCount}/${tiles.length} pesan terbuka`;
+      }
+
+      if (currentStep === 5 && openedCount >= 1) {
+        jarDoneBtn.style.display = "inline-block";
+        jarDoneBtn.textContent = openedCount === tiles.length
+          ? "Semua Terbuka! Lanjut ke Tiket Kado ›"
+          : `Lanjut ke Tiket Kado (${openedCount}/${tiles.length}) ›`;
       }
     }
 
@@ -2670,7 +3074,7 @@
     }
     document.getElementById("shakeJarBtn").addEventListener("click", shakeJar);
 
-    /* ================= PENGATUR MODAL & NAVIGASI ================= */
+    /* ================= PENGATUR MODAL & PROGRES LANGKAH ================= */
     const modals = {
       letter: document.getElementById("letterModal"),
       jar: document.getElementById("jarModal"),
@@ -2678,22 +3082,68 @@
       photo: document.getElementById("photoModal")
     };
 
+    const photoDoneBtn = document.getElementById("photoDoneBtn");
+    const claimVoucherBtn = document.getElementById("claimVoucherBtn");
+    let openModalName = null;
+
     function closeAllModals() {
+      const closedName = openModalName;
+      openModalName = null;
+
       Object.values(modals).forEach(m => m.classList.remove("open"));
       stopLetterPetals();
-      if (introOverlay.classList.contains("hidden") && hasUnlockedBelow) {
+
+      if (introOverlay.classList.contains("hidden")) {
         document.body.classList.remove("no-scroll");
+      }
+
+      // Lanjutkan ke langkah berikutnya sesuai modal yang baru saja diselesaikan
+      if (closedName === "photo" && currentStep === 2) {
+        setTimeout(() => setSpotlightStep(3), 240);
+      } else if (closedName === "letter" && currentStep === 3) {
+        setTimeout(() => setSpotlightStep(4), 240);
+      } else if (closedName === "jar" && currentStep === 5) {
+        const openedCount = tiles.filter(t => t.opened).length;
+        if (openedCount >= 1) {
+          setTimeout(() => setSpotlightStep(6), 240);
+        } else {
+          tourMsg.textContent = "Buka minimal 1 kotak pesan di dalam botol dulu ya 🫙";
+        }
+      } else if (closedName === "ticket" && currentStep === 6) {
+        if (voucherClaimed) {
+          setTimeout(() => setSpotlightStep(7), 240);
+        } else {
+          tourMsg.textContent = "Ketuk 'Klaim Sekarang 💙' di dalam tiket dulu ya 🎟️";
+        }
       }
     }
 
     function openModal(name) {
       if (!hasUnlockedBelow) return;
-      closeAllModals();
+
+      // Kunci urutan saat tur masih berlangsung (Langkah 2..7)
+      if (currentStep < 8) {
+        if (name === "photo" && currentStep !== 2) return;
+        if (name === "letter" && currentStep !== 3) return;
+        if (name === "jar" && currentStep !== 5) return;
+        if (name === "ticket" && currentStep !== 6) return;
+      }
+
+      Object.values(modals).forEach(m => m.classList.remove("open"));
+      stopLetterPetals();
+
       if (modals[name]) {
+        openModalName = name;
         modals[name].classList.add("open");
         document.body.classList.add("no-scroll");
         markVisited(name);
       }
+
+      // Atur visibilitas tombol "Lanjut" khusus saat tur aktif
+      photoDoneBtn.style.display = currentStep === 2 ? "inline-block" : "none";
+      letterDoneBtn.style.display = currentStep === 3 ? "inline-block" : "none";
+      jarDoneBtn.style.display = (currentStep === 5 && tiles.some(t => t.opened)) ? "inline-block" : "none";
+
       if (name === "letter") {
         playLetterReveal();
         startLetterPetals();
@@ -2713,13 +3163,24 @@
       m.addEventListener("click", e => { if (e.target === m) closeAllModals(); });
     });
 
-    document.getElementById("greetingCard").addEventListener("click", () => openModal("letter"));
-    document.getElementById("ticketBtn").addEventListener("click", () => openModal("ticket"));
-    document.getElementById("avatarBtn").addEventListener("click", () => openModal("photo"));
+    photoDoneBtn.addEventListener("click", closeAllModals);
+    letterDoneBtn.addEventListener("click", closeAllModals);
+    jarDoneBtn.addEventListener("click", closeAllModals);
 
-    document.getElementById("claimVoucherBtn").addEventListener("click", () => {
-      launchConfetti(80);
-      document.getElementById("claimVoucherBtn").textContent = "Sudah Diklaim! Screenshot ya 💙";
+    greetingCard.addEventListener("click", () => openModal("letter"));
+    document.getElementById("ticketBtn").addEventListener("click", () => openModal("ticket"));
+    avatarBtn.addEventListener("click", () => openModal("photo"));
+
+    claimVoucherBtn.addEventListener("click", () => {
+      if (!voucherClaimed) {
+        voucherClaimed = true;
+        launchConfetti(85);
+        claimVoucherBtn.textContent = currentStep === 6
+          ? "Sudah Diklaim! Lanjut ke Langkah Terakhir ›"
+          : "Sudah Diklaim! Screenshot ya 💙";
+      } else if (currentStep === 6) {
+        closeAllModals();
+      }
     });
 
     document.querySelectorAll("[data-action]").forEach(btn => {
