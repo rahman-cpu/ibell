@@ -7,7 +7,7 @@
   <title>Happy Birthday, Cantikkk 💙</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Kalam:wght@400;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Kalam:wght@400;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-top: #f2f8ff; --bg-mid: #e4f0fd; --bg-bot: #d5e6fa;
@@ -83,7 +83,6 @@
     .spotlight-nudge { animation: nudgeShake 0.4s ease !important; }
     @keyframes nudgeShake { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.045); } 70% { transform: scale(0.985); } }
 
-    /* Bilah Panduan Langkah */
     .tour-banner {
       position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%;
       transform: translateX(-50%) translateY(-20px); width: calc(100% - 24px); max-width: 416px; z-index: 108;
@@ -102,7 +101,6 @@
     .tour-music-btn { width: 32px; height: 32px; border-radius: 50%; border: none; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--blue-deep); cursor: pointer; }
     .tour-music-btn.playing { background: linear-gradient(145deg, var(--blue-1), var(--blue-2)); color: #fff; }
 
-    /* Indikator Arahan */
     .tap-chip {
       display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; padding: 3px 9px; border-radius: 999px;
       font-size: 0.63rem; font-weight: 800; color: var(--blue-deep);
@@ -416,14 +414,14 @@
     .flower-overlay.open { opacity: 1; pointer-events: auto; }
     #loveFlowerCanvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
     #loveFlowerCanvas:active { cursor: grabbing; }
-    .flower-top-bar { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 16px; right: 16px; z-index: 255; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
-    .flower-pill-hint { pointer-events: auto; padding: 6px 13px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; color: rgba(255,224,238,0.92); background: rgba(24,6,14,0.72); border: 1px solid rgba(255,130,182,0.32); }
-    .flower-icon-btn { pointer-events: auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,145,192,0.40); background: rgba(24,6,14,0.72); color: #ffd3e5; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .flower-bottom-bar { position: fixed; left: 16px; right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 255; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; }
-    .flower-caption { text-align: center; font-family: 'Playfair Display', serif; font-size: clamp(0.88rem, 3.6vw, 1.06rem); color: #ffa6c8; text-shadow: 0 0 18px rgba(255,82,148,0.72); line-height: 1.4; max-width: 340px; opacity: 0; transform: translateY(8px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .flower-top-bar { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; right: 14px; z-index: 255; display: flex; align-items: center; justify-content: space-between; pointer-events: none; gap: 8px; }
+    .flower-pill-hint { pointer-events: auto; padding: 6px 12px; border-radius: 999px; font-size: 0.66rem; font-weight: 700; color: rgba(255,224,238,0.92); background: rgba(24,6,14,0.72); border: 1px solid rgba(255,130,182,0.32); }
+    .flower-icon-btn { pointer-events: auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,145,192,0.40); background: rgba(24,6,14,0.72); color: #ffd3e5; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .flower-bottom-bar { position: fixed; left: 14px; right: 14px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 255; display: flex; flex-direction: column; align-items: center; gap: 9px; pointer-events: none; }
+    .flower-caption { text-align: center; font-family: 'Playfair Display', serif; font-size: clamp(0.84rem, 3.4vw, 1.02rem); color: #ffa6c8; text-shadow: 0 0 18px rgba(255,82,148,0.72); line-height: 1.38; max-width: 330px; opacity: 0; transform: translateY(8px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .flower-caption.show { opacity: 1; transform: translateY(0); }
-    .flower-actions { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
-    .flower-btn { border: 1px solid rgba(255,150,196,0.36); border-radius: 999px; padding: 9px 18px; font-family: 'Fredoka', sans-serif; font-size: 0.84rem; font-weight: 600; color: #ffe3ef; background: rgba(28,8,18,0.82); cursor: pointer; transition: transform 0.18s ease, background 0.2s ease; }
+    .flower-actions { display: flex; align-items: center; gap: 9px; pointer-events: auto; }
+    .flower-btn { border: 1px solid rgba(255,150,196,0.36); border-radius: 999px; padding: 9px 17px; font-family: 'Fredoka', sans-serif; font-size: 0.82rem; font-weight: 600; color: #ffe3ef; background: rgba(28,8,18,0.82); cursor: pointer; transition: transform 0.18s ease, background 0.2s ease; }
     .flower-btn.primary { background: linear-gradient(145deg, #ff85b8, #e64988); border-color: rgba(255,210,228,0.55); color: #fff; box-shadow: 0 8px 22px rgba(235,72,138,0.45); }
     .flower-btn:active { transform: scale(0.95); }
 
@@ -936,7 +934,7 @@
   <div class="flower-overlay" id="flowerOverlay">
     <canvas id="loveFlowerCanvas"></canvas>
     <div class="flower-top-bar">
-      <span class="flower-pill-hint">👆 Geser layar untuk memutar mawar 3D</span>
+      <span class="flower-pill-hint">👆 Geser putar • Cubit layar zoom</span>
       <button class="flower-icon-btn clickable" id="flowerMusicBtn" aria-label="Putar / Jeda Musik">
         <span class="eq-mini" style="height:12px;"><span></span><span></span><span></span></span>
       </button>
@@ -1952,7 +1950,7 @@
     renderFeedbackList();
 
     /* =====================================================================
-       WEBGL 3D LOVE FLOWER (117+ BAHASA "I LOVE YOU" — NATURAL LACE ROSE)
+       WEBGL 3D GARDEN ROSE (117+ BAHASA "I LOVE YOU" — FIT HP & PINCH ZOOM)
        ===================================================================== */
     const LOVE_PHRASES = [
       "I Love You", "मैं तुमसे प्यार करता हूँ", "আমি তোমাকে ভালোবাসি", "Je t'aime",
@@ -1996,7 +1994,15 @@
     const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
     const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-    // Utilitas matriks 4x4 column-major untuk WebGL1
+    // Hitung jarak kamera agar kotak batas 3D pas di layar portrait HP maupun landscape desktop
+    function fitDist(halfW, halfH, fovy, aspect, fillW, fillH) {
+      const tanHalfY = Math.tan(fovy * 0.5);
+      const tanHalfX = tanHalfY * aspect;
+      const distY = halfH / Math.max(0.05, fillH * tanHalfY);
+      const distX = halfW / Math.max(0.05, fillW * tanHalfX);
+      return Math.max(distY, distX);
+    }
+
     function mat4Perspective(fovy, aspect, near, far) {
       const f = 1 / Math.tan(fovy * 0.5);
       const nf = 1 / (near - far);
@@ -2046,7 +2052,7 @@
       return out;
     }
 
-    // Pembuatan tekstur renda transparan 1024x1024 (117 bahasa — serif tajam + aksen es-cyan)
+    // Tekstur renda teks transparan tipis (117+ bahasa serif halus + aksen cyan/silver)
     function buildLaceTextTexture(size, lineStep, fontMin, fontMax, palette, trackWords = false) {
       const c = document.createElement("canvas");
       c.width = size;
@@ -2059,26 +2065,25 @@
       const wordBoxes = [];
       let ptr = Math.floor(Math.random() * LOVE_PHRASES.length);
       for (let y = lineStep * 0.52; y < size; y += lineStep) {
-        let x = trackWords ? 6 : -Math.random() * 80;
-        while (x < size - (trackWords ? 36 : -40)) {
+        let x = trackWords ? 8 : -Math.random() * 80;
+        while (x < size - (trackWords ? 40 : -40)) {
           const phrase = LOVE_PHRASES[(ptr++) % LOVE_PHRASES.length];
           const fs = fontMin + Math.random() * (fontMax - fontMin);
-          const wt = Math.random() > 0.35 ? "600" : "500";
+          const wt = Math.random() > 0.45 ? "600" : "500";
           g.font = `${wt} ${fs.toFixed(1)}px 'Playfair Display', Georgia, 'Times New Roman', serif`;
           const w = g.measureText(phrase).width;
-          if (trackWords && x + w > size - 6) break;
+          if (trackWords && x + w > size - 8) break;
 
           g.fillStyle = palette[Math.floor(Math.random() * palette.length)];
-          const yPos = y + (Math.random() - 0.5) * 0.9;
+          const yPos = y + (Math.random() - 0.5) * 0.8;
           g.fillText(phrase, x, yPos);
 
-          if (trackWords && wordBoxes.length < 280 && x >= 0 && yPos > 8 && yPos < size - 8) {
+          if (trackWords && wordBoxes.length < 300 && x >= 0 && yPos > 8 && yPos < size - 8) {
             wordBoxes.push({
               u0: x / size,
               v0: (yPos - fs * 0.65) / size,
               u1: (x + w) / size,
-              v1: (yPos + fs * 0.65) / size,
-              aspect: w / Math.max(8, fs * 1.3)
+              v1: (yPos + fs * 0.65) / size
             });
           }
           x += w + (trackWords ? 10 : (5 + Math.random() * 4));
@@ -2149,107 +2154,52 @@
       return tex;
     }
 
-    // Membangun mesh 1 kelopak datar grid (10x12) yang dilengkungkan mulus di Vertex Shader
     function makePetalGridData(segU, segV) {
       const verts = [], idx = [];
       for (let j = 0; j <= segV; j++) {
         const v = j / segV;
-        for (let i = 0; i <= segU; i++) {
-          const u = i / segU;
-          verts.push(u, v);
-        }
+        for (let i = 0; i <= segU; i++) verts.push(i / segU, v);
       }
       for (let j = 0; j < segV; j++) {
         for (let i = 0; i < segU; i++) {
-          const a = j * (segU + 1) + i;
-          const b = a + 1;
-          const c = a + (segU + 1);
-          const d = c + 1;
+          const a = j * (segU + 1) + i, b = a + 1, c = a + (segU + 1), d = c + 1;
           idx.push(a, b, c, b, d, c);
         }
       }
       return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
     }
 
-    // Titik kurva tangkai utama (halus sedikit melengkung seperti 00:28–00:30)
+    // Kurva tangkai ramping melengkung halus (panjang ~2.09 ≈ 1.06x diameter bunga mekar)
     function stemSpine(t) {
-      const y = lerp(-2.35, -0.02, t);
-      const x = -0.14 * Math.sin(t * Math.PI * 1.15) - (1 - t) * 0.08;
-      const z = 0.08 * Math.sin(t * Math.PI);
+      const y = lerp(-2.05, 0.04, t);
+      const x = -0.10 * Math.sin(t * Math.PI * 1.1) - (1 - t) * 0.06;
+      const z = 0.05 * Math.sin(t * Math.PI);
       return [x, y, z];
     }
 
-    // Membangun mesh 3D tangkai + receptacle hijau menggembung di bawah kepala mawar
     function makeStemMeshData() {
       const rings = 18, segs = 12;
       const verts = [], idx = [];
       for (let r = 0; r <= rings; r++) {
         const t = r / rings;
         const p = stemSpine(t);
-        // Radius ramping di bawah, menggembung membentuk calyx tepat di bawah kelopak
-        const calyx = Math.exp(-Math.pow((t - 0.94) / 0.10, 2)) * 0.12;
-        const rad = lerp(0.030, 0.056, t) + calyx;
+        // Dudukan hijau (calyx/receptacle) membulat halus tepat di bawah kelopak
+        const calyx = Math.exp(-Math.pow((t - 0.93) / 0.11, 2)) * 0.16;
+        const rad = lerp(0.026, 0.052, t) + calyx;
         for (let s = 0; s <= segs; s++) {
           const ang = (s / segs) * Math.PI * 2;
-          const vx = p[0] + Math.cos(ang) * rad;
-          const vz = p[2] + Math.sin(ang) * rad;
-          verts.push(vx, p[1], vz, s / segs, t * 2.2);
+          verts.push(p[0] + Math.cos(ang) * rad, p[1], p[2] + Math.sin(ang) * rad, s / segs, t * 2.2);
         }
       }
       for (let r = 0; r < rings; r++) {
         for (let s = 0; s < segs; s++) {
-          const a = r * (segs + 1) + s;
-          const b = a + 1;
-          const c = a + (segs + 1);
-          const d = c + 1;
+          const a = r * (segs + 1) + s, b = a + 1, c = a + (segs + 1), d = c + 1;
           idx.push(a, c, b, b, c, d);
         }
       }
       return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
     }
 
-    // Membangun 1 helai daun mawar / sepal runcing melengkung dalam 3D
-    function makeCurvedLeafData(origin, dir, sideVec, length, maxWidth, arch, droop, segU, segV, texScale) {
-      const verts = [], idx = [];
-      const up = [
-        dir[1] * sideVec[2] - dir[2] * sideVec[1],
-        dir[2] * sideVec[0] - dir[0] * sideVec[2],
-        dir[0] * sideVec[1] - dir[1] * sideVec[0]
-      ];
-      const uLen = Math.hypot(up[0], up[1], up[2]) || 1;
-      up[0] /= uLen; up[1] /= uLen; up[2] /= uLen;
-
-      for (let j = 0; j <= segV; j++) {
-        const v = j / segV;
-        // Profil runcing lembut dengan sedikit tepi bergelombang alami
-        const serrate = 1.0 + 0.06 * Math.sin(v * Math.PI * 9.0) * Math.sin(v * Math.PI);
-        const wFactor = Math.sin(Math.pow(v, 0.72) * Math.PI) * serrate;
-        const bend = arch * Math.sin(v * Math.PI) - droop * v * v;
-        for (let i = 0; i <= segU; i++) {
-          const u = i / segU;
-          const s = (u - 0.5) * 2.0;
-          const lat = s * maxWidth * wFactor;
-          // Tulang tengah daun sedikit cekung berbentuk V
-          const fold = Math.abs(s) * maxWidth * 0.16 * Math.sin(v * Math.PI);
-          const vx = origin[0] + dir[0] * (v * length) + sideVec[0] * lat + up[0] * (bend + fold);
-          const vy = origin[1] + dir[1] * (v * length) + sideVec[1] * lat + up[1] * (bend + fold);
-          const vz = origin[2] + dir[2] * (v * length) + sideVec[2] * lat + up[2] * (bend + fold);
-          verts.push(vx, vy, vz, v * texScale, u * texScale * 0.45);
-        }
-      }
-      for (let j = 0; j < segV; j++) {
-        for (let i = 0; i < segU; i++) {
-          const a = j * (segU + 1) + i;
-          const b = a + 1;
-          const c = a + (segU + 1);
-          const d = c + 1;
-          idx.push(a, b, c, b, d, c);
-        }
-      }
-      return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
-    }
-
-    // Helper normalisasi vektor 3D
     function norm3(v) {
       const l = Math.hypot(v[0], v[1], v[2]) || 1;
       return [v[0] / l, v[1] / l, v[2] / l];
@@ -2259,7 +2209,37 @@
       return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
     }
 
-    // Membuat daun tangkai tipis (petiole) dari stem ke pangkal anak daun
+    function makeCurvedLeafData(origin, dir, sideVec, length, maxWidth, arch, droop, segU, segV, texScale) {
+      const verts = [], idx = [];
+      const up = norm3(cross3(dir, sideVec));
+      for (let j = 0; j <= segV; j++) {
+        const v = j / segV;
+        const serrate = 1.0 + 0.055 * Math.sin(v * Math.PI * 9.0) * Math.sin(v * Math.PI);
+        const wFactor = Math.sin(Math.pow(Math.max(v, 0.001), 0.72) * Math.PI) * serrate;
+        const bend = arch * Math.sin(v * Math.PI) - droop * v * v;
+        for (let i = 0; i <= segU; i++) {
+          const u = i / segU;
+          const s = (u - 0.5) * 2.0;
+          const lat = s * maxWidth * wFactor;
+          const fold = Math.abs(s) * maxWidth * 0.16 * Math.sin(v * Math.PI);
+          verts.push(
+            origin[0] + dir[0] * (v * length) + sideVec[0] * lat + up[0] * (bend + fold),
+            origin[1] + dir[1] * (v * length) + sideVec[1] * lat + up[1] * (bend + fold),
+            origin[2] + dir[2] * (v * length) + sideVec[2] * lat + up[2] * (bend + fold),
+            v * texScale,
+            u * texScale * 0.45
+          );
+        }
+      }
+      for (let j = 0; j < segV; j++) {
+        for (let i = 0; i < segU; i++) {
+          const a = j * (segU + 1) + i, b = a + 1, c = a + (segU + 1), d = c + 1;
+          idx.push(a, b, c, b, d, c);
+        }
+      }
+      return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
+    }
+
     function makeThinStalkData(p0, p1, r0, r1) {
       const verts = [], idx = [];
       const dir = norm3([p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]]);
@@ -2268,12 +2248,10 @@
       const v = norm3(cross3(dir, u));
       const rings = 4, segs = 6;
       for (let r = 0; r <= rings; r++) {
-        const t = r / rings;
-        const rad = lerp(r0, r1, t);
+        const t = r / rings, rad = lerp(r0, r1, t);
         const cx = lerp(p0[0], p1[0], t), cy = lerp(p0[1], p1[1], t), cz = lerp(p0[2], p1[2], t);
         for (let s = 0; s <= segs; s++) {
-          const a = (s / segs) * Math.PI * 2;
-          const ca = Math.cos(a), sa = Math.sin(a);
+          const a = (s / segs) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
           verts.push(cx + (u[0] * ca + v[0] * sa) * rad, cy + (u[1] * ca + v[1] * sa) * rad, cz + (u[2] * ca + v[2] * sa) * rad, s / segs, t);
         }
       }
@@ -2292,10 +2270,7 @@
 
       const gl = flowerCanvas.getContext("webgl", { alpha: false, antialias: true, powerPreference: "high-performance" }) ||
                  flowerCanvas.getContext("experimental-webgl");
-      if (!gl) {
-        roseGL.fallback = true;
-        return false;
-      }
+      if (!gl) { roseGL.fallback = true; return false; }
       roseGL.gl = gl;
 
       flowerCanvas.addEventListener("webglcontextlost", (e) => {
@@ -2305,19 +2280,20 @@
 
       const P_PREC = `#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n`;
 
-      // -------- Shader 1: 64 Kelopak Mawar 3D Berombak Spiral --------
+      // -------- Shader 1: 84 Kelopak Garden Rose Berombak Padat (Dome Cushion) --------
       const petalVS = `
         attribute vec2 aUV;
         uniform mat4 uMVP;
         uniform float uBloom;
         uniform float uTime;
         uniform float uHeadScale;
-        uniform vec4 uP1; // p(0..1), theta, rBase, yBase
-        uniform vec4 uP2; // length, width, seed, curlBias
-        uniform vec4 uTexOff; // ox, oy, sx, sy
+        uniform vec4 uP1;    // p(0..1), theta, rBase, yBase
+        uniform vec4 uP2;    // len, wid, seed, curlBias
+        uniform vec4 uP3;    // tiltBud, tiltOpen, droopAmt, layerKind
+        uniform vec4 uTexOff;// ox, oy, sx, sy
         varying vec2 vCoord;
         varying vec2 vUV;
-        varying float vCupShade;
+        varying float vShade;
 
         void main() {
           float p = uP1.x;
@@ -2328,49 +2304,48 @@
           float pWid = uP2.y;
           float seed = uP2.z;
           float curlBias = uP2.w;
+          float tiltBud = uP3.x;
+          float tiltOpen = uP3.y;
+          float droopAmt = uP3.z;
 
           float v = aUV.y;
           float s = (aUV.x - 0.5) * 2.0;
 
-          // Kelopak luar mulai membuka sedikit lebih awal secara bergelombang
-          float locB = clamp(uBloom * 1.32 - (1.0 - p) * 0.34, 0.0, 1.0);
+          // Kelopak luar terbuka lebih awal mengikuti ombak mekar alami
+          float locB = clamp(uBloom * 1.30 - (1.0 - p) * 0.30, 0.0, 1.0);
           locB = locB * locB * (3.0 - 2.0 * locB);
 
-          // Profil kelopak mawar taman: ramping di dasar, lebar membulat, sedikit lekuk hati di ujung
-          float wShape = 0.22 + 0.78 * sin(pow(max(v, 0.001), 0.62) * 2.74);
-          float spreadScale = mix(0.46, 1.0, locB);
-          float halfW = pWid * wShape * mix(spreadScale, 1.0, p * 0.28);
+          // Profil kelopak garden rose: bulat lebar di atas agar kubah tampak penuh & rapat
+          float vp = max(v, 0.001);
+          float wShape = 0.28 + 0.72 * sin(pow(vp, 0.54) * 2.52);
+          float spreadScale = mix(0.54, 1.0, locB);
+          float halfW = pWid * wShape * mix(spreadScale, 1.0, p * 0.24);
 
-          // Sudut buka dari kuncup tegak -> mekar lebar/menjuntai
-          float tiltBud = 0.06 + p * 0.26;
-          float tiltOpen = 0.16 + pow(max(p, 0.0), 0.86) * 1.48;
+          // Sudut buka dari kuncup oval -> mangkuk kubah mekar lebar
           float tilt = mix(tiltBud, tiltOpen, locB);
+          tilt += sin(uTime * 0.8 + seed * 4.2) * 0.018 * (0.25 + 0.75 * locB) * v;
 
-          // Gerakan bernapas halus terkena angin lembut
-          float breeze = sin(uTime * 0.85 + seed * 3.1) * 0.025 * (0.25 + 0.75 * locB) * v;
-          tilt += breeze;
+          // Kerutan tepi renda (ruffle) khas garden rose/ranunculus-rose
+          float edgeZone = smoothstep(0.42, 1.0, v);
+          float wave = sin(s * 4.8 + seed * 6.283) + 0.42 * sin(s * 9.0 + seed * 10.4);
+          float ruffle = wave * edgeZone * mix(0.010, 0.048, locB) * (0.45 + 0.55 * p);
 
-          float edgeZone = smoothstep(0.36, 1.0, v);
-          float edgeWave = sin(s * 4.3 + seed * 6.0) + 0.45 * sin(s * 8.2 + seed * 9.5);
-          float ruffle = edgeWave * edgeZone * mix(0.015, 0.075, locB) * (0.45 + 0.55 * p);
+          // Saat kuncup: ujung menekuk masuk membentuk oval rapi; saat mekar: menggulung lembut keluar
+          float budCupIn = -0.18 * v * v * (1.0 - locB) * (0.45 + 0.55 * p);
+          float openLipCurl = (0.05 + curlBias * 0.14) * pow(max(0.0, v - 0.54) / 0.46, 1.8) * locB;
+          float droop = pow(max(0.0, v - 0.62) / 0.38, 2.0) * droopAmt * locB;
 
-          // Kuncup menekuk masuk di ujung; saat mekar tepi kelopak menggulung lembut keluar
-          float budInCurl = -0.22 * v * v * (1.0 - locB) * (0.55 + 0.45 * p);
-          float openOutCurl = (0.14 + curlBias * 0.36) * pow(max(0.0, v - 0.32) / 0.68, 1.85) * locB;
-          float droop = pow(max(0.0, v - 0.50) / 0.50, 2.0) * (0.10 + 0.38 * p * p) * locB;
-
-          // Lekukan mangkuk kelopak mengelilingi pusat mawar
-          float cupAmt = (0.13 + 0.12 * p) * mix(1.0, 0.56, locB) * sin(v * 2.86);
+          // Cekungan mangkuk melingkari sumbu mawar
+          float cupAmt = (0.11 + 0.10 * p) * mix(1.0, 0.64, locB) * sin(vp * 2.75);
           float cup = -(s * s) * cupAmt;
 
-          // Cekungan hati halus di tengah ujung kelopak
-          float notch = -0.042 * exp(-s * s * 10.0) * smoothstep(0.75, 1.0, v) * locB;
+          // Cekung hati halus di ujung tengah kelopak
+          float notch = -0.028 * exp(-s * s * 11.0) * smoothstep(0.76, 1.0, v) * locB;
 
           float L = pLen * v * (1.0 + notch);
-          float r = rBase + L * sin(tilt) + budInCurl + openOutCurl + cup + ruffle * 0.45;
-          float y = yBase + L * cos(tilt) - droop + ruffle * 0.72;
+          float r = rBase + L * sin(tilt) + budCupIn + openLipCurl + cup + ruffle * 0.36;
+          float y = yBase + L * cos(tilt) - droop + ruffle * 0.52;
 
-          // Geseran tangen melengkung agar pangkal tidak saling menembus tajam
           float lat = s * halfW;
           float ct = cos(theta), st = sin(theta);
           vec3 pos = vec3(
@@ -2379,13 +2354,12 @@
             (r * st + lat * ct) * uHeadScale
           );
 
-          // Goyang halus keseluruhan kepala mawar
-          float swayX = sin(uTime * 0.58) * 0.035;
-          pos.x += swayX * max(0.0, pos.y + 0.15);
+          pos.x += sin(uTime * 0.56) * 0.026 * max(0.0, pos.y + 0.10);
 
           vCoord = aUV;
           vUV = aUV * uTexOff.zw + uTexOff.xy;
-          vCupShade = mix(0.55, 1.0, (1.0 - s * s) * 0.35 + 0.65 * v);
+          // Gelapkan dasar kelopak & sela dalam untuk efek depth seperti 00:17
+          vShade = mix(0.42, 1.0, smoothstep(0.0, 0.72, v)) * (1.0 - 0.20 * s * s) * (0.76 + 0.24 * p);
           gl_Position = uMVP * vec4(pos, 1.0);
         }
       `;
@@ -2397,52 +2371,48 @@
         uniform float uMacro;
         varying vec2 vCoord;
         varying vec2 vUV;
-        varying float vCupShade;
+        varying float vShade;
 
         void main() {
           float v = vCoord.y;
           float s = (vCoord.x - 0.5) * 2.0;
 
           vec4 tx = texture2D(uTex, vUV);
-          // Angkat ketebalan renda dari jauh agar halus, dan tajamkan kembali saat macro dive
-          float textA = clamp(pow(max(tx.a, 0.0), mix(0.58, 0.84, uMacro)) * mix(1.62, 1.24, uMacro), 0.0, 1.0);
-          vec3 cleanTx = tx.rgb / max(tx.a, 0.04);
+          float rawA = max(tx.a, 0.0001);
+          float textA = clamp(pow(rawA, mix(0.60, 0.85, uMacro)) * mix(1.52, 1.18, uMacro), 0.0, 1.0);
 
-          // Palet warna mawar pink menyala sesuai video (marun dalam -> rose-pink -> tepi putih-pink)
-          vec3 deepCol  = vec3(0.24, 0.03, 0.11);
-          vec3 midCol   = mix(vec3(0.92, 0.36, 0.56), vec3(0.84, 0.27, 0.50), uP);
-          vec3 rimCol   = vec3(1.00, 0.89, 0.94);
+          // Palet dusty rose garden-rose sesuai video: marun gelap -> pink lembut -> putih-pink tepi
+          vec3 deepMaroon = vec3(0.14, 0.02, 0.07);
+          vec3 dustyRose  = mix(vec3(0.88, 0.36, 0.56), vec3(0.80, 0.29, 0.50), uP);
+          vec3 frostRim   = vec3(1.00, 0.90, 0.95);
 
-          vec3 petalCol = mix(deepCol, midCol, smoothstep(0.02, 0.50, v));
-          petalCol = mix(petalCol, rimCol, smoothstep(0.68, 1.0, v) * (0.62 + 0.38 * uP));
-          petalCol *= vCupShade;
+          vec3 baseCol = mix(deepMaroon, dustyRose, smoothstep(0.04, 0.56, v));
+          baseCol = mix(baseCol, frostRim, smoothstep(0.70, 1.0, v) * (0.58 + 0.42 * uP));
+          baseCol *= vShade;
 
-          // Sisi belakang kelopak sedikit lebih gelap agar kontras 3D kuat
-          if (!gl_FrontFacing) petalCol *= 0.80;
+          if (!gl_FrontFacing) baseCol *= 0.82;
 
-          // Kilau tepi luar seperti renda terkena cahaya panggung
-          float edgeRim = smoothstep(0.76, 1.0, v) + smoothstep(0.80, 1.0, abs(s)) * 0.42 * v;
-          petalCol += rimCol * edgeRim * 0.16;
+          // Kilau renda halus di bibir atas kelopak
+          float rimGlow = smoothstep(0.78, 1.0, v) * 0.20 + smoothstep(0.84, 1.0, abs(s)) * v * 0.08;
+          baseCol += frostRim * rimGlow;
 
-          // Saat kamera menyelam masuk (macro), pertahankan warna huruf asli (putih/pink/cyan-es)
-          vec3 wordCol = mix(petalCol * 1.12, cleanTx * mix(vec3(1.0), petalCol * 1.35, 0.25), mix(0.28, 0.94, uMacro));
+          // Tanpa dibagi alpha agar antialiasing huruf tetap lembut & tidak bergerigi
+          vec3 wordCol = mix(baseCol * 1.10, tx.rgb * mix(vec3(1.0), baseCol * 1.30, 0.20), mix(0.24, 0.95, uMacro));
 
-          // Latar beludru tipis di bagian pangkal-tengah kelopak agar sela terlihat dalam
-          float innerVelvet = smoothstep(0.0, 0.14, v) * (1.0 - smoothstep(0.72, 0.98, v)) * (1.0 - smoothstep(0.76, 0.99, abs(s)));
-          float velvetA = innerVelvet * mix(0.26, 0.03, uMacro) * (0.5 + 0.5 * (1.0 - v));
+          // Lapisan beludru tipis di bagian pangkal-tengah agar pusat mawar tampak dalam & gelap
+          float velvetMask = smoothstep(0.0, 0.16, v) * (1.0 - smoothstep(0.66, 0.96, v)) * (1.0 - smoothstep(0.76, 0.99, abs(s)));
+          float velvetA = velvetMask * mix(0.22, 0.02, uMacro) * (0.55 + 0.45 * (1.0 - v));
 
-          // Pembulatan lembut sudut bawah & ujung luar kelopak
-          float edgeSoft = smoothstep(0.0, 0.06, v) * (1.0 - smoothstep(0.92, 1.0, abs(s)));
-          float outA = max(textA * mix(0.94, 0.98, uMacro), velvetA) * edgeSoft * uFade;
-          if (outA < 0.018) discard;
+          float edgeSoft = smoothstep(0.0, 0.05, v) * (1.0 - smoothstep(0.92, 1.0, abs(s)));
+          float outA = max(textA * mix(0.92, 0.98, uMacro), velvetA) * edgeSoft * uFade;
+          if (outA < 0.02) discard;
 
           float mixW = clamp((textA * 0.96) / max(outA, 0.001), 0.0, 1.0);
-          vec3 finalCol = mix(deepCol * 0.72, wordCol, mixW);
-          gl_FragColor = vec4(finalCol, outA);
+          gl_FragColor = vec4(mix(deepMaroon * 0.72, wordCol, mixW), outA);
         }
       `;
 
-      // -------- Shader 2: Tangkai, Calyx, Sepal & Daun Hijau Berteks --------
+      // -------- Shader 2: Tangkai, Calyx Membulat, Sepal & Daun Majemuk Hijau --------
       const solidVS = `
         attribute vec3 aPos;
         attribute vec2 aUV;
@@ -2454,7 +2424,7 @@
         varying float vH;
         void main() {
           vec3 pos = uAnchor + (aPos - uAnchor) * uGrow;
-          pos.x += sin(uTime * 0.58) * 0.035 * max(0.0, pos.y + 1.8) * 0.55;
+          pos.x += sin(uTime * 0.56) * 0.026 * max(0.0, pos.y + 1.65) * 0.52;
           vUV = aUV;
           vH = aPos.y;
           gl_Position = uMVP * vec4(pos, 1.0);
@@ -2469,28 +2439,29 @@
         varying float vH;
         void main() {
           vec4 tx = texture2D(uTex, vUV);
-          float textA = clamp(pow(max(tx.a, 0.0), 0.62) * 1.65, 0.0, 1.0);
-          vec3 darkG  = vec3(0.05, 0.16, 0.10);
-          vec3 midG   = vec3(0.24, 0.66, 0.37);
-          vec3 edgeG  = vec3(0.66, 0.95, 0.74);
+          float rawA = max(tx.a, 0.0001);
+          float textA = clamp(pow(rawA, 0.62) * 1.62, 0.0, 1.0);
 
-          float gMix = clamp((vH + 2.3) / 2.4, 0.0, 1.0);
-          vec3 gCol = mix(darkG, midG, 0.45 + gMix * 0.55);
+          vec3 darkG = vec3(0.05, 0.16, 0.10);
+          vec3 midG  = vec3(0.24, 0.64, 0.36);
+          vec3 edgeG = vec3(0.68, 0.96, 0.76);
+
+          float gMix = clamp((vH + 2.05) / 2.1, 0.0, 1.0);
+          vec3 gCol = mix(darkG, midG, 0.44 + gMix * 0.56);
           if (!gl_FrontFacing) gCol *= 0.76;
 
-          vec3 textCol = mix(gCol * 1.15, edgeG, 0.32 + gMix * 0.25);
+          vec3 textCol = mix(gCol * 1.12, edgeG, 0.30 + gMix * 0.24);
           float outA = max(textA * 0.96, uCoreFill) * uFade;
           if (outA < 0.03) discard;
 
-          vec3 col = mix(darkG * 0.8, textCol, clamp(textA / max(outA, 0.001), 0.0, 1.0));
-          gl_FragColor = vec4(col, outA);
+          gl_FragColor = vec4(mix(darkG * 0.8, textCol, clamp(textA / max(outA, 0.001), 0.0, 1.0)), outA);
         }
       `;
 
-      // -------- Shader 3: Kata-Kata Melayang & Berkumpul (00:00–00:07) --------
+      // -------- Shader 3: Kata-Kata Melayang & Mengalir ke Kuncup (00:00–00:06) --------
       const partVS = `
-        attribute vec3 aCorner; // x, y, phase
-        attribute vec4 aBox;    // u0, v0, u1, v1
+        attribute vec3 aCorner;
+        attribute vec4 aBox;
         attribute vec3 aStart;
         attribute vec3 aTarget;
         uniform mat4 uMVP;
@@ -2502,16 +2473,15 @@
         varying vec2 vUV;
         varying float vTint;
         void main() {
-          float delay = aCorner.z * 0.38;
-          float pr = clamp((uGather - delay) / 0.62, 0.0, 1.0);
-          pr = 1.0 - pow(1.0 - pr, 3.0);
+          float delay = aCorner.z * 0.36;
+          float pr = clamp((uGather - delay) / 0.64, 0.0, 1.0);
+          pr = 1.0 - pow(max(1.0 - pr, 0.0001), 3.0);
 
           vec3 center = mix(aStart, aTarget, pr);
-          // Aliran melengkung sedikit ke tengah seperti di 00:02–00:06
-          center.y += sin(uTime * 0.9 + aCorner.z * 12.0) * 0.08 * (1.0 - pr);
-          center.x += sin(pr * 3.14159) * (aStart.x > 0.0 ? 0.15 : -0.15) * (1.0 - pr);
+          center.y += sin(uTime * 0.9 + aCorner.z * 11.0) * 0.07 * (1.0 - pr);
+          center.x += sin(pr * 3.14159) * (aStart.x > 0.0 ? 0.14 : -0.14) * (1.0 - pr);
 
-          float h = uScaleW * (0.048 + 0.032 * fract(aCorner.z * 7.13));
+          float h = uScaleW * (0.046 + 0.028 * fract(aCorner.z * 7.13));
           float ratio = max(1.8, (aBox.z - aBox.x) / max(0.005, (aBox.w - aBox.y)));
           float w = h * ratio;
 
@@ -2532,13 +2502,13 @@
           vec4 tx = texture2D(uTex, vUV);
           float a = tx.a * uFade;
           if (a < 0.06) discard;
-          vec3 greyCol = vec3(0.86, 0.84, 0.88);
-          vec3 pinkCol = mix(vec3(0.95, 0.34, 0.56), vec3(1.0, 0.82, 0.90), vTint * 0.65);
+          vec3 greyCol = vec3(0.86, 0.85, 0.90);
+          vec3 pinkCol = mix(vec3(0.95, 0.34, 0.56), vec3(1.0, 0.85, 0.92), vTint * 0.68);
           gl_FragColor = vec4(mix(greyCol, pinkCol, uPinkMix), a * 0.92);
         }
       `;
 
-      // -------- Shader 4: Pendar Cahaya Pink Halus di Belakang Kepala Bunga --------
+      // -------- Shader 4: Halo Cahaya Pink Tipis di Belakang Kepala Mawar --------
       const glowVS = `
         attribute vec2 aPos;
         uniform mat4 uMVP;
@@ -2558,8 +2528,8 @@
         varying vec2 vCoord;
         void main() {
           float r = length(vCoord);
-          float g = exp(-r * r * 2.8) * (1.0 - smoothstep(0.65, 1.0, r));
-          gl_FragColor = vec4(vec3(0.92, 0.24, 0.50), g * uAlpha);
+          float g = exp(-r * r * 2.8) * (1.0 - smoothstep(0.62, 1.0, r));
+          gl_FragColor = vec4(vec3(0.92, 0.28, 0.52), g * uAlpha);
         }
       `;
 
@@ -2572,9 +2542,8 @@
         return false;
       }
 
-      // 1. Tekstur renda 117 bahasa (pink/putih/es-cyan & hijau untuk tangkai/daun)
-      const pinkAtlas = buildLaceTextTexture(1024, 15.5, 10.5, 14.5, [
-        "#fff5f9", "#ffe2ee", "#ff8fc0", "#ff5c9e", "#d6f2ff", "#ffffff", "#ffadc9"
+      const pinkAtlas = buildLaceTextTexture(1024, 15.0, 10.0, 14.2, [
+        "#fff6fa", "#ffdbe9", "#ff8fbe", "#f25e98", "#d0eefc", "#ffffff", "#ffc1da"
       ], true);
       const greenAtlas = buildLaceTextTexture(512, 14.5, 9.5, 13.0, [
         "#e8fff2", "#c4ffde", "#9df5c2", "#ffffff"
@@ -2582,8 +2551,8 @@
       roseGL.pinkTex = createGLTexture(gl, pinkAtlas.canvas);
       roseGL.greenTex = createGLTexture(gl, greenAtlas.canvas);
 
-      // 2. Buffer grid 1 kelopak
-      const pg = makePetalGridData(10, 12);
+      // Grid kelopak lebih halus (12x14) agar tepi scallop membulat natural
+      const pg = makePetalGridData(12, 14);
       roseGL.petalBuf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.petalBuf);
       gl.bufferData(gl.ARRAY_BUFFER, pg.verts, gl.STATIC_DRAW);
@@ -2592,31 +2561,63 @@
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, pg.idx, gl.STATIC_DRAW);
       roseGL.petalIdxCount = pg.idx.length;
 
-      // 3. Susun 64 kelopak spiral phyllotaxis (golden angle 137.508°)
+      // 84 Kelopak Garden Rose (24 inti kuncup, 34 mangkuk tengah, 26 luar bulat lebar)
       const GOLDEN = 2.399963229728653;
-      const COUNT = 64;
+      const COUNT = 84;
       roseGL.petals = [];
       for (let i = 0; i < COUNT; i++) {
         const p = i / (COUNT - 1);
         const theta = i * GOLDEN;
         const seed = (i * 0.6180339887) % 1.0;
+
+        let rBase, yBase, len, wid, tiltBud, tiltOpen, droopAmt, layerKind;
+        if (i < 24) {
+          // 24 kelopak inti kuncup rapat membentuk pusaran gelap tengah
+          const t = i / 23;
+          layerKind = 0;
+          rBase = lerp(0.025, 0.075, t);
+          yBase = lerp(0.14, 0.09, t);
+          len = lerp(0.38, 0.50, t) + Math.sin(i * 1.9) * 0.02;
+          wid = lerp(0.20, 0.30, t) + Math.cos(i * 2.1) * 0.015;
+          tiltBud = lerp(0.05, 0.14, t);
+          tiltOpen = lerp(0.16, 0.50, t);
+          droopAmt = 0.01;
+        } else if (i < 58) {
+          // 34 kelopak mangkuk tengah membentuk kubah cushion penuh
+          const t = (i - 24) / 33;
+          layerKind = 1;
+          rBase = lerp(0.075, 0.15, t);
+          yBase = lerp(0.09, 0.04, t);
+          len = lerp(0.50, 0.64, t) + Math.sin(i * 2.3) * 0.025;
+          wid = lerp(0.30, 0.44, t) + Math.cos(i * 1.7) * 0.02;
+          tiltBud = lerp(0.14, 0.22, t);
+          tiltOpen = lerp(0.50, 1.08, t);
+          droopAmt = lerp(0.02, 0.06, t);
+        } else {
+          // 26 kelopak luar bulat lebar & berkerut halus membentuk payung renda (00:17 & 00:25)
+          const t = (i - 58) / 25;
+          layerKind = 2;
+          rBase = lerp(0.15, 0.21, t);
+          yBase = lerp(0.04, 0.00, t);
+          len = lerp(0.64, 0.74, t) + Math.sin(i * 1.8) * 0.025;
+          wid = lerp(0.42, 0.52, t) + Math.cos(i * 2.5) * 0.02;
+          tiltBud = lerp(0.22, 0.27, t);
+          tiltOpen = lerp(1.08, 1.50, t);
+          droopAmt = lerp(0.06, 0.11, t);
+        }
+
         roseGL.petals.push({
-          p,
-          theta,
-          rBase: 0.035 + Math.pow(p, 1.08) * 0.24,
-          yBase: 0.16 - p * 0.22,
-          len: 0.56 + Math.pow(p, 0.72) * 0.78 + Math.sin(i * 1.9) * 0.04,
-          wid: 0.24 + Math.pow(p, 0.76) * 0.50 + Math.cos(i * 2.3) * 0.03,
-          seed,
-          curlBias: 0.55 + Math.sin(i * 1.7) * 0.45,
+          p, theta, rBase, yBase, len, wid, seed,
+          curlBias: 0.45 + Math.sin(i * 1.7) * 0.45,
+          tiltBud, tiltOpen, droopAmt, layerKind,
           ox: (i * 0.29) % 1.0,
           oy: (i * 0.41) % 1.0,
-          sx: 0.24 + (i % 3) * 0.04,
-          sy: 0.22 + ((i + 1) % 3) * 0.04
+          sx: 0.22 + (i % 3) * 0.04,
+          sy: 0.20 + ((i + 1) % 3) * 0.04
         });
       }
 
-      // 4. Buffer tangkai + receptacle
+      // Tangkai ramping + dudukan calyx membulat
       const sm = makeStemMeshData();
       roseGL.solidBuf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.solidBuf);
@@ -2626,45 +2627,41 @@
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, sm.idx, gl.STATIC_DRAW);
       roseGL.stemIdxCount = sm.idx.length;
 
-      // 5. Sepal hijau (6 lembar melingkar di bawah kepala mawar seperti frame 00:26)
+      // 6 Sepal tipis meruncing di bawah kubah kelopak (00:25)
       roseGL.sepals = [];
       for (let i = 0; i < 6; i++) {
-        const ang = (i / 6) * Math.PI * 2 + 0.25;
-        const dir = norm3([Math.cos(ang) * 0.85, -0.45 - (i % 2) * 0.12, Math.sin(ang) * 0.85]);
+        const ang = (i / 6) * Math.PI * 2 + 0.22;
+        const dir = norm3([Math.cos(ang) * 0.88, -0.34 - (i % 2) * 0.10, Math.sin(ang) * 0.88]);
         const side = norm3([-Math.sin(ang), 0, Math.cos(ang)]);
-        const orig = [Math.cos(ang) * 0.10, -0.04, Math.sin(ang) * 0.10];
-        const m = makeCurvedLeafData(orig, dir, side, 0.72 + (i % 2) * 0.10, 0.13, 0.11, 0.26, 6, 10, 1.35);
+        const orig = [Math.cos(ang) * 0.11, -0.02, Math.sin(ang) * 0.11];
+        const m = makeCurvedLeafData(orig, dir, side, 0.56 + (i % 2) * 0.08, 0.10, 0.08, 0.18, 6, 10, 1.25);
         const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, m.verts, gl.STATIC_DRAW);
         const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
-        roseGL.sepals.push({ vb, ib, count: m.idx.length, anchor: orig, coreFill: 0.18 });
+        roseGL.sepals.push({ vb, ib, count: m.idx.length, anchor: orig, coreFill: 0.16 });
       }
 
-      // 6. Daun majemuk kiri (1 terminal + 2 side leaflets + tangkai daun) & 1 daun kanan (00:28)
+      // Daun majemuk kiri (terminal + 2 anak daun + petiole) & daun kanan ramping (00:28)
       roseGL.leafMeshes = [];
-      const addStaticGreen = (m, anchor, coreFill = 0.20) => {
+      const addStaticGreen = (m, anchor, coreFill = 0.18) => {
         const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, m.verts, gl.STATIC_DRAW);
         const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
         roseGL.leafMeshes.push({ vb, ib, count: m.idx.length, anchor, coreFill });
       };
 
-      const leftNode = stemSpine(0.46);
-      const leftElbow = [leftNode[0] - 0.56, leftNode[1] - 0.30, leftNode[2] + 0.12];
-      addStaticGreen(makeThinStalkData(leftNode, leftElbow, 0.022, 0.014), leftNode, 0.85);
-      // Terminal leaflet kiri bawah
-      addStaticGreen(makeCurvedLeafData(leftElbow, norm3([-0.78, -0.58, 0.22]), norm3([0.30, -0.15, 0.94]), 0.82, 0.28, 0.08, 0.14, 7, 11, 1.5), leftNode, 0.16);
-      // Side leaflet atas-kiri
-      const lSideA = [leftNode[0] - 0.34, leftNode[1] - 0.18, leftNode[2] + 0.08];
-      addStaticGreen(makeCurvedLeafData(lSideA, norm3([-0.42, 0.72, 0.55]), norm3([0.84, 0.32, 0.44]), 0.56, 0.21, 0.05, 0.10, 6, 9, 1.25), leftNode, 0.16);
-      // Side leaflet bawah-kiri
-      addStaticGreen(makeCurvedLeafData(lSideA, norm3([-0.24, -0.84, 0.48]), norm3([0.92, -0.16, 0.36]), 0.52, 0.18, 0.04, 0.09, 6, 9, 1.2), leftNode, 0.16);
+      const leftNode = stemSpine(0.44);
+      const leftElbow = [leftNode[0] - 0.52, leftNode[1] - 0.24, leftNode[2] + 0.08];
+      addStaticGreen(makeThinStalkData(leftNode, leftElbow, 0.020, 0.012), leftNode, 0.85);
+      addStaticGreen(makeCurvedLeafData(leftElbow, norm3([-0.78, -0.58, 0.20]), norm3([0.30, -0.15, 0.94]), 0.68, 0.24, 0.07, 0.12, 7, 11, 1.4), leftNode, 0.16);
+      const lSideA = [leftNode[0] - 0.30, leftNode[1] - 0.14, leftNode[2] + 0.06];
+      addStaticGreen(makeCurvedLeafData(lSideA, norm3([-0.40, 0.72, 0.55]), norm3([0.84, 0.32, 0.44]), 0.46, 0.18, 0.04, 0.08, 6, 9, 1.2), leftNode, 0.16);
+      addStaticGreen(makeCurvedLeafData(lSideA, norm3([-0.24, -0.84, 0.48]), norm3([0.92, -0.16, 0.36]), 0.42, 0.16, 0.04, 0.08, 6, 9, 1.15), leftNode, 0.16);
 
-      // Daun kanan kecil
       const rightNode = stemSpine(0.62);
-      const rightTipBase = [rightNode[0] + 0.26, rightNode[1] - 0.08, rightNode[2] - 0.08];
-      addStaticGreen(makeThinStalkData(rightNode, rightTipBase, 0.019, 0.012), rightNode, 0.82);
-      addStaticGreen(makeCurvedLeafData(rightTipBase, norm3([0.84, -0.34, -0.42]), norm3([0.36, 0.02, 0.93]), 0.64, 0.23, 0.06, 0.12, 6, 10, 1.35), rightNode, 0.16);
+      const rightTipBase = [rightNode[0] + 0.24, rightNode[1] - 0.07, rightNode[2] - 0.06];
+      addStaticGreen(makeThinStalkData(rightNode, rightTipBase, 0.018, 0.011), rightNode, 0.82);
+      addStaticGreen(makeCurvedLeafData(rightTipBase, norm3([0.86, -0.36, -0.34]), norm3([0.36, 0.02, 0.93]), 0.56, 0.20, 0.05, 0.10, 6, 10, 1.3), rightNode, 0.16);
 
-      // 7. Partikel teks melayang & berkumpul (260 frase riil dari atlas 117 bahasa)
+      // Partikel kata melayang & mengalir berkumpul (00:00–00:06)
       const boxes = pinkAtlas.wordBoxes;
       const pCount = Math.min(260, boxes.length > 0 ? Math.max(180, boxes.length) : 0);
       const pCorners = [], pBoxes = [], pStarts = [], pTargets = [], pIdx = [];
@@ -2672,15 +2669,13 @@
       for (let i = 0; i < pCount; i++) {
         const bx = boxes[i % boxes.length];
         const phase = Math.random();
-        // Sebar awal di layar lebar (frame 00:00–00:02)
-        const sx = (Math.random() - 0.5) * 6.8;
-        const sy = (Math.random() - 0.5) * 5.2 + 0.1;
-        const sz = (Math.random() - 0.5) * 2.8;
-        // Target membentuk siluet kuncup & kelopak depan
+        const sx = (Math.random() - 0.5) * 4.4;
+        const sy = (Math.random() - 0.5) * 4.6;
+        const sz = (Math.random() - 0.5) * 2.2;
         const ang = Math.random() * Math.PI * 2;
-        const rad = 0.05 + Math.pow(Math.random(), 0.7) * 0.52;
-        const ty = lerp(-0.22, 0.98, Math.random());
-        const env = Math.sin(clamp01((ty + 0.25) / 1.25) * Math.PI);
+        const rad = 0.04 + Math.pow(Math.random(), 0.72) * 0.42;
+        const ty = lerp(-0.18, 0.86, Math.random());
+        const env = Math.sin(clamp01((ty + 0.22) / 1.12) * Math.PI);
         const tx = Math.cos(ang) * rad * (0.45 + 0.65 * env);
         const tz = Math.sin(ang) * rad * (0.45 + 0.65 * env);
 
@@ -2694,8 +2689,7 @@
         pIdx.push(baseV, baseV + 1, baseV + 2, baseV + 1, baseV + 3, baseV + 2);
       }
 
-      roseGL.partBuf = gl.createBuffer();
-      const stridePart = 13; // 3+4+3+3 floats per vertex
+      const stridePart = 13;
       const inter = new Float32Array(pCount * 4 * stridePart);
       for (let k = 0; k < pCount * 4; k++) {
         inter[k * stridePart + 0] = pCorners[k * 3];
@@ -2712,6 +2706,7 @@
         inter[k * stridePart + 11] = pTargets[k * 3 + 1];
         inter[k * stridePart + 12] = pTargets[k * 3 + 2];
       }
+      roseGL.partBuf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.partBuf);
       gl.bufferData(gl.ARRAY_BUFFER, inter, gl.STATIC_DRAW);
       roseGL.partIdxBuf = gl.createBuffer();
@@ -2719,7 +2714,6 @@
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(pIdx), gl.STATIC_DRAW);
       roseGL.partIdxCount = pIdx.length;
 
-      // 8. Quad pendar cahaya pink di belakang kepala mawar
       roseGL.glowBuf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.glowBuf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5]), gl.STATIC_DRAW);
@@ -2729,8 +2723,9 @@
     }
 
     let flowerAnimId = null, flowerStartTime = 0;
-    let flowerDragging = false, flowerLastX = 0, flowerLastY = 0;
-    let userYaw = 0, userPitch = 0;
+    let userYaw = 0, userPitch = 0, userZoom = 1.0;
+    const activePointers = new Map();
+    let prevPinchDist = 0;
 
     function resizeFlowerCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2749,68 +2744,77 @@
 
       const t = (now - flowerStartTime) / 1000;
       const w = window.innerWidth, h = window.innerHeight;
-      const aspect = Math.max(0.45, w / Math.max(1, h));
-      const baseDist = aspect < 0.70 ? 5.9 : (aspect < 1.0 ? 5.15 : 4.35);
+      const aspect = Math.max(0.42, w / Math.max(1, h));
+      const fovy = 0.66;
 
-      // ==== ALUR SINEMATIK MIRIP VIDEO (00:00 – 00:31) ====
-      // 0.0 - 2.0s  : Kata putih melayang di layar hitam (00:00)
-      // 2.0 - 6.2s  : Arus kata pink berkumpul membentuk kuncup + tangkai (00:02–00:06)
-      // 6.2 - 9.8s  : Kuncup mawar berdiri tegak (00:08–00:12)
-      // 9.8 - 15.2s : Kelopak 3D spiral mekar penuh (00:13–00:18)
-      // 15.2 - 20.6s: Macro dive ke dalam kelopak (00:20–00:24)
-      // 20.6 - 23.6s: Sudut bawah melihat sepal & tangkai (00:26–00:27)
-      // 23.6s+      : Tarik mundur ke hero 3/4 mawar utuh + putar halus (00:28–00:30)
-      const gatherProg = clamp01((t - 1.2) / 4.8);
-      const pinkMix    = smoothstep(1.2, 3.0, t);
-      const partFade   = smoothstep(0.0, 0.8, t) * (1.0 - smoothstep(5.4, 7.6, t));
+      // Timeline sinematik selaras video (00:00–00:31):
+      const gatherProg = clamp01((t - 1.0) / 4.8);
+      const pinkMix    = smoothstep(1.0, 2.8, t);
+      const partFade   = smoothstep(0.0, 0.7, t) * (1.0 - smoothstep(5.4, 7.6, t));
       const budFade    = smoothstep(2.6, 5.2, t);
       const stemGrow   = easeOutCubic(clamp01((t - 2.6) / 3.2));
-      const bloom      = easeInOutCubic(clamp01((t - 8.6) / 5.4));
+      const bloom      = easeInOutCubic(clamp01((t - 8.8) / 5.4));
 
-      // Bobot transisi macro & sudut bawah
-      const macroW = smoothstep(14.8, 16.4, t) * (1.0 - smoothstep(19.6, 21.0, t));
-      const underW = smoothstep(20.4, 21.8, t) * (1.0 - smoothstep(23.0, 24.4, t));
-      const heroW  = smoothstep(23.2, 25.0, t);
+      const bloomW = smoothstep(9.0, 14.2, t);
+      const macroW = smoothstep(15.0, 16.6, t) * (1.0 - smoothstep(19.6, 21.0, t));
+      const underW = smoothstep(20.6, 22.0, t) * (1.0 - smoothstep(23.2, 24.6, t));
+      const heroW  = smoothstep(23.4, 25.4, t);
 
-      if (t > 6.5) flowerCaption.classList.add("show");
+      if (t > 6.2) flowerCaption.classList.add("show");
 
-      // Sudut kamera otomatis (yaw, pitch, dist, targetY)
-      let yaw = t * 0.24;
-      let pitch = 0.14;
-      let dist = baseDist * 0.78;
-      let target = [0.0, 0.26, 0.0];
+      // Jarak presisi sesuai ukuran layar HP & desktop via fitDist()
+      const distGather = fitDist(1.15, 1.30, fovy, aspect, 0.84, 0.62);
+      const distBud    = fitDist(0.54, 0.96, fovy, aspect, 0.49, 0.54);
+      const distBloom  = fitDist(1.04, 0.88, fovy, aspect, 0.80, 0.58);
+      const distMacro1 = fitDist(0.62, 0.50, fovy, aspect, 0.92, 0.66);
+      const distMacro2 = fitDist(0.38, 0.34, fovy, aspect, 0.96, 0.70);
+      const distUnder  = fitDist(1.06, 0.78, fovy, aspect, 0.80, 0.58);
+      const distHero   = fitDist(1.14, 1.52, fovy, aspect, 0.66, 0.56);
 
-      // Naikkan sedikit saat mekar penuh (00:14–00:18)
-      const bloomElev = smoothstep(8.8, 13.8, t) * (1.0 - macroW);
-      pitch = lerp(pitch, 0.62, bloomElev);
-      dist = lerp(dist, baseDist * 0.66, bloomElev);
-      target[1] = lerp(target[1], 0.36, bloomElev);
+      // Mulai dari awan teks -> kuncup berdiri tegak
+      let yaw = t * 0.22;
+      let pitch = lerp(0.08, 0.14, smoothstep(0.0, 6.0, t));
+      let dist = lerp(distGather, distBud, smoothstep(2.4, 6.6, t));
+      let target = [0.0, lerp(0.18, 0.04, smoothstep(2.4, 6.6, t)), 0.0];
 
-      // Macro dive tajam ke kelopak atas (00:20–00:24)
+      // Mekar penuh garden rose (~80% lebar layar HP, pandangan atas-samping 00:14–00:18)
+      if (bloomW > 0.001) {
+        pitch = lerp(pitch, 0.72, bloomW);
+        dist = lerp(dist, distBloom, bloomW);
+        target[1] = lerp(target[1], 0.16, bloomW);
+      }
+
+      // Macro dive membaca tulisan 117+ bahasa berlapis (00:20–00:22)
       if (macroW > 0.001) {
-        yaw = lerp(yaw, t * 0.18 + 0.4, macroW);
-        pitch = lerp(pitch, 0.78, macroW);
-        dist = lerp(dist, 1.48, macroW);
-        target = [lerp(target[0], 0.08, macroW), lerp(target[1], 0.48, macroW), lerp(target[2], 0.12, macroW)];
+        const diveDeep = smoothstep(16.6, 18.8, t);
+        yaw = lerp(yaw, t * 0.16 + 0.35, macroW);
+        pitch = lerp(pitch, 0.80, macroW);
+        dist = lerp(dist, lerp(distMacro1, distMacro2, diveDeep), macroW);
+        target = [
+          lerp(target[0], 0.06, macroW),
+          lerp(target[1], 0.32, macroW),
+          lerp(target[2], 0.08, macroW)
+        ];
       }
 
-      // Mengintip dari bawah ke sepal hijau & tangkai (00:26)
+      // Sudut bawah mengintip sepal hijau & payung kelopak (00:25)
       if (underW > 0.001) {
-        pitch = lerp(pitch, -0.46, underW);
-        dist = lerp(dist, baseDist * 0.68, underW);
-        target = [lerp(target[0], 0.0, underW), lerp(target[1], -0.18, underW), lerp(target[2], 0.0, underW)];
+        pitch = lerp(pitch, -0.50, underW);
+        dist = lerp(dist, distUnder, underW);
+        target = [lerp(target[0], 0.0, underW), lerp(target[1], -0.22, underW), lerp(target[2], 0.0, underW)];
       }
 
-      // Tarik mundur ke tampilan utuh mawar + tangkai + daun (00:28–00:30)
+      // Hero shot 3/4 mawar utuh + tangkai + daun (~65% lebar layar HP, 00:28–00:31)
       if (heroW > 0.001) {
-        yaw = lerp(yaw, 0.35 + (t - 23.2) * 0.22, heroW);
-        pitch = lerp(pitch, 0.34, heroW);
-        dist = lerp(dist, baseDist * 1.04, heroW);
-        target = [lerp(target[0], -0.08, heroW), lerp(target[1], -0.34, heroW), lerp(target[2], 0.0, heroW)];
+        yaw = lerp(yaw, 0.30 + (t - 23.4) * 0.20, heroW);
+        pitch = lerp(pitch, 0.28, heroW);
+        dist = lerp(dist, distHero, heroW);
+        target = [lerp(target[0], -0.05, heroW), lerp(target[1], -0.58, heroW), lerp(target[2], 0.0, heroW)];
       }
 
       yaw += userYaw;
-      pitch = Math.max(-0.85, Math.min(1.25, pitch + userPitch));
+      pitch = Math.max(-0.90, Math.min(1.28, pitch + userPitch));
+      dist = Math.max(0.85, Math.min(22.0, dist / userZoom));
 
       const eye = [
         target[0] + Math.sin(yaw) * Math.cos(pitch) * dist,
@@ -2819,10 +2823,8 @@
       ];
 
       const view = mat4LookAt(eye, target, [0, 1, 0]);
-      const proj = mat4Perspective(0.68, aspect, 0.12, 30.0);
+      const proj = mat4Perspective(fovy, aspect, 0.12, 42.0);
       const mvp = mat4Mul(proj, view);
-
-      // Vektor right & up kamera dari baris matriks view (untuk billboard partikel & glow)
       const camRight = [view[0], view[4], view[8]];
       const camUp    = [view[1], view[5], view[9]];
 
@@ -2831,7 +2833,7 @@
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
 
-      // ---------- PASS A: Pendar cahaya lembut di belakang kepala bunga ----------
+      // PASS A: Halo cahaya pink lembut di belakang kepala mawar
       if (budFade > 0.01) {
         gl.useProgram(roseGL.glowProg);
         gl.depthMask(false);
@@ -2845,15 +2847,15 @@
         gl.uniformMatrix4fv(gl.getUniformLocation(roseGL.glowProg, "uMVP"), false, mvp);
         gl.uniform3fv(gl.getUniformLocation(roseGL.glowProg, "uCamRight"), camRight);
         gl.uniform3fv(gl.getUniformLocation(roseGL.glowProg, "uCamUp"), camUp);
-        gl.uniform3fv(gl.getUniformLocation(roseGL.glowProg, "uCenter"), [0.0, 0.42, 0.0]);
-        gl.uniform1f(gl.getUniformLocation(roseGL.glowProg, "uSize"), 2.4 + bloom * 1.15);
-        gl.uniform1f(gl.getUniformLocation(roseGL.glowProg, "uAlpha"), budFade * (0.20 + 0.12 * bloom) * (1.0 - macroW * 0.55));
+        gl.uniform3fv(gl.getUniformLocation(roseGL.glowProg, "uCenter"), [0.0, 0.30, 0.0]);
+        gl.uniform1f(gl.getUniformLocation(roseGL.glowProg, "uSize"), 2.1 + bloom * 1.15);
+        gl.uniform1f(gl.getUniformLocation(roseGL.glowProg, "uAlpha"), budFade * (0.18 + 0.11 * bloom) * (1.0 - macroW * 0.6));
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-      // ---------- PASS B: Tangkai, Receptacle, Sepal & Daun Hijau (Depth Write ON) ----------
+      // PASS B: Tangkai, Calyx, 6 Sepal & Daun Majemuk Hijau (Depth Write ON)
       if (stemGrow > 0.01) {
         gl.useProgram(roseGL.solidProg);
         gl.depthMask(true);
@@ -2879,9 +2881,7 @@
           gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
         };
 
-        // Tangkai utama tumbuh dari pangkal ke atas
-        drawSolid(roseGL.solidBuf, roseGL.solidIdxBuf, roseGL.stemIdxCount, [0.0, -2.35, 0.0], stemGrow, 0.72);
-        // 6 Sepal di bawah bunga
+        drawSolid(roseGL.solidBuf, roseGL.solidIdxBuf, roseGL.stemIdxCount, [0.0, -2.05, 0.0], stemGrow, 0.72);
         const sepalGrow = easeOutCubic(clamp01((t - 4.0) / 2.2));
         if (sepalGrow > 0.02) {
           for (let i = 0; i < roseGL.sepals.length; i++) {
@@ -2889,17 +2889,16 @@
             drawSolid(sp.vb, sp.ib, sp.count, sp.anchor, sepalGrow, sp.coreFill);
           }
         }
-        // Daun majemuk kiri & daun kanan
         const leafGrow = easeOutCubic(clamp01((t - 4.5) / 2.8));
         if (leafGrow > 0.02) {
           for (let i = 0; i < roseGL.leafMeshes.length; i++) {
             const lf = roseGL.leafMeshes[i];
-            drawStaticOrLeaf: drawSolid(lf.vb, lf.ib, lf.count, lf.anchor, leafGrow, lf.coreFill);
+            drawSolid(lf.vb, lf.ib, lf.count, lf.anchor, leafGrow, lf.coreFill);
           }
         }
       }
 
-      // ---------- PASS C: 64 Kelopak Mawar Renda (diurutkan back-to-front terhadap kamera) ----------
+      // PASS C: 84 Kelopak Renda Garden Rose (back-to-front terhadap kamera)
       if (budFade > 0.01) {
         gl.useProgram(roseGL.petalProg);
         gl.depthMask(false);
@@ -2914,6 +2913,7 @@
         const uMacro = gl.getUniformLocation(roseGL.petalProg, "uMacro");
         const uP1 = gl.getUniformLocation(roseGL.petalProg, "uP1");
         const uP2 = gl.getUniformLocation(roseGL.petalProg, "uP2");
+        const uP3 = gl.getUniformLocation(roseGL.petalProg, "uP3");
         const uTexOff = gl.getUniformLocation(roseGL.petalProg, "uTexOff");
         const uP = gl.getUniformLocation(roseGL.petalProg, "uP");
 
@@ -2921,7 +2921,7 @@
         gl.uniformMatrix4fv(uMVP, false, mvp);
         gl.uniform1f(uBloom, bloom);
         gl.uniform1f(uTime, t);
-        gl.uniform1f(uHeadScale, lerp(0.55, 1.0, budFade));
+        gl.uniform1f(uHeadScale, lerp(0.58, 1.0, budFade));
         gl.uniform1f(uFade, budFade);
         gl.uniform1f(uMacro, macroW);
 
@@ -2933,13 +2933,12 @@
         gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, roseGL.petalIdxBuf);
 
-        // Hitung jarak tiap kelopak terhadap kamera untuk urutan transparansi renda yang akurat
         const cx = eye[0], cy = eye[1], cz = eye[2];
         const sorted = roseGL.petals.slice().sort((a, b) => {
-          const ra = a.rBase + a.len * (0.35 + 0.55 * bloom);
-          const rb = b.rBase + b.len * (0.35 + 0.55 * bloom);
-          const ax = Math.cos(a.theta) * ra - cx, az = Math.sin(a.theta) * ra - cz, ay = a.yBase + 0.35 - cy;
-          const bx = Math.cos(b.theta) * rb - cx, bz = Math.sin(b.theta) * rb - cz, by = b.yBase + 0.35 - cy;
+          const ra = a.rBase + a.len * (0.30 + 0.55 * bloom);
+          const rb = b.rBase + b.len * (0.30 + 0.55 * bloom);
+          const ax = Math.cos(a.theta) * ra - cx, az = Math.sin(a.theta) * ra - cz, ay = a.yBase + 0.25 - cy;
+          const bx = Math.cos(b.theta) * rb - cx, bz = Math.sin(b.theta) * rb - cz, by = b.yBase + 0.25 - cy;
           return (bx * bx + by * by + bz * bz) - (ax * ax + ay * ay + az * az);
         });
 
@@ -2947,13 +2946,14 @@
           const pt = sorted[i];
           gl.uniform4f(uP1, pt.p, pt.theta, pt.rBase, pt.yBase);
           gl.uniform4f(uP2, pt.len, pt.wid, pt.seed, pt.curlBias);
+          gl.uniform4f(uP3, pt.tiltBud, pt.tiltOpen, pt.droopAmt, pt.layerKind);
           gl.uniform4f(uTexOff, pt.ox, pt.oy, pt.sx, pt.sy);
           gl.uniform1f(uP, pt.p);
           gl.drawElements(gl.TRIANGLES, roseGL.petalIdxCount, gl.UNSIGNED_SHORT, 0);
         }
       }
 
-      // ---------- PASS D: Kata-kata Melayang & Berkumpul (00:00–00:07) ----------
+      // PASS D: Kata-kata Melayang & Mengalir ke Kuncup (00:00–00:07)
       if (partFade > 0.01) {
         gl.useProgram(roseGL.partProg);
         gl.depthMask(false);
@@ -2988,8 +2988,8 @@
       flowerCaption.classList.remove("show");
       flowerOverlay.classList.add("open");
       document.body.classList.add("no-scroll");
-      userYaw = 0;
-      userPitch = 0;
+      userYaw = 0; userPitch = 0; userZoom = 1.0;
+      activePointers.clear(); prevPinchDist = 0;
 
       const ok = initRoseWebGL();
       resizeFlowerCanvas();
@@ -3006,6 +3006,7 @@
 
     function closeLoveFlower() {
       flowerOverlay.classList.remove("open");
+      activePointers.clear(); prevPinchDist = 0;
       if (flowerAnimId) { cancelAnimationFrame(flowerAnimId); flowerAnimId = null; }
       document.body.classList.remove("no-scroll");
       if (!feedbackPromptShown) {
@@ -3014,25 +3015,49 @@
       }
     }
 
+    // Gesture geser 1 jari untuk putar & cubit 2 jari (pinch-to-zoom) untuk HP
+    function getPinchDistance() {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    }
+
     flowerCanvas.addEventListener("pointerdown", e => {
-      flowerDragging = true;
-      flowerLastX = e.clientX;
-      flowerLastY = e.clientY;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2) prevPinchDist = getPinchDistance();
     });
     window.addEventListener("pointermove", e => {
-      if (!flowerDragging) return;
-      userYaw += (e.clientX - flowerLastX) * -0.0085;
-      userPitch += (e.clientY - flowerLastY) * 0.0065;
-      flowerLastX = e.clientX;
-      flowerLastY = e.clientY;
+      if (!activePointers.has(e.pointerId)) return;
+      const prev = activePointers.get(e.pointerId);
+      const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 1) {
+        userYaw += dx * -0.0085;
+        userPitch += dy * 0.0065;
+      } else if (activePointers.size >= 2) {
+        const d = getPinchDistance();
+        if (prevPinchDist > 10 && d > 10) {
+          userZoom = Math.max(0.45, Math.min(2.4, userZoom * (d / prevPinchDist)));
+        }
+        prevPinchDist = d;
+      }
     });
-    const endFlowerDrag = () => { flowerDragging = false; };
-    window.addEventListener("pointerup", endFlowerDrag);
-    window.addEventListener("pointercancel", endFlowerDrag);
+    const endFlowerPtr = e => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) prevPinchDist = 0;
+    };
+    window.addEventListener("pointerup", endFlowerPtr);
+    window.addEventListener("pointercancel", endFlowerPtr);
+    flowerCanvas.addEventListener("wheel", e => {
+      if (!flowerOverlay.classList.contains("open")) return;
+      e.preventDefault();
+      userZoom = Math.max(0.45, Math.min(2.4, userZoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+    }, { passive: false });
     window.addEventListener("resize", () => { if (flowerOverlay.classList.contains("open")) resizeFlowerCanvas(); });
 
     document.getElementById("replayFlowerBtn").addEventListener("click", () => {
-      userYaw = 0; userPitch = 0;
+      userYaw = 0; userPitch = 0; userZoom = 1.0;
       flowerStartTime = performance.now();
       flowerCaption.classList.remove("show");
     });
