@@ -7,7 +7,7 @@
   <title>Happy Birthday, Cantikkk 💙</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Kalam:wght@400;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-top: #f2f8ff;
@@ -65,7 +65,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 220;
+      z-index: 280;
     }
 
     /* ================= GAYA 3D CLAYMORPHISM ================= */
@@ -87,6 +87,16 @@
         -4px -4px 12px rgba(255, 255, 255, 0.78),
         inset -3px -4px 8px rgba(67, 124, 196, 0.34),
         inset 3px 3px 8px rgba(220, 240, 255, 0.85);
+    }
+
+    .clay-pink {
+      background: linear-gradient(145deg, #ff99c2 0%, #f05a94 100%);
+      color: #fff;
+      box-shadow:
+        8px 12px 24px rgba(240, 90, 148, 0.38),
+        -4px -4px 12px rgba(255, 255, 255, 0.75),
+        inset -3px -4px 8px rgba(186, 48, 102, 0.34),
+        inset 3px 3px 8px rgba(255, 224, 238, 0.82);
     }
 
     .clay-pill-inset {
@@ -111,22 +121,29 @@
       transform: scale(0.96);
     }
 
-    /* ================= SISTEM SOROTAN (SPOTLIGHT) PER LANGKAH ================= */
+    /* ================= SISTEM SOROTAN & MODE RUANG GELAP (LANGKAH 1) ================= */
     .spotlight-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(224, 239, 253, 0.54);
+      background: rgba(224, 239, 253, 0.56);
       backdrop-filter: blur(7px);
       -webkit-backdrop-filter: blur(7px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.6s ease, background 0.75s ease;
     }
 
     .spotlight-backdrop.active {
       opacity: 1;
       pointer-events: auto;
+    }
+
+    /* Mode gelap saat lilin menyala sebelum ditiup */
+    .spotlight-backdrop.dark-room {
+      background: radial-gradient(circle at 50% 42%, rgba(28, 22, 18, 0.78) 0%, rgba(7, 10, 22, 0.92) 60%, rgba(3, 5, 12, 0.96) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .spotlight-parent {
@@ -136,9 +153,9 @@
 
     .spotlight-dim {
       filter: blur(4px);
-      opacity: 0.35;
+      opacity: 0.25;
       pointer-events: none !important;
-      transition: filter 0.4s ease, opacity 0.4s ease;
+      transition: filter 0.45s ease, opacity 0.45s ease;
     }
 
     .spotlight-target {
@@ -183,7 +200,7 @@
       70% { transform: scale(0.985); }
     }
 
-    /* Bilah Panduan Langkah Melayang di Atas Layar */
+    /* Bilah Panduan Langkah Melayang */
     .tour-banner {
       position: fixed;
       top: max(10px, env(safe-area-inset-top));
@@ -200,7 +217,7 @@
       gap: 9px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.4s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.55s ease, color 0.55s ease;
       box-shadow:
         0 12px 26px rgba(76, 124, 186, 0.28),
         inset 2px 2px 6px #fff;
@@ -210,6 +227,28 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
       pointer-events: auto;
+    }
+
+    .tour-banner.dark-mode {
+      background: linear-gradient(145deg, rgba(30, 34, 52, 0.94), rgba(18, 20, 34, 0.94));
+      border: 1px solid rgba(255, 210, 125, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 196, 98, 0.16);
+    }
+
+    .tour-banner.dark-mode .tour-msg {
+      color: #fff6e5;
+    }
+
+    .tour-banner.dark-mode .tour-step-tag {
+      background: linear-gradient(145deg, #ffd479, #f5a64b);
+      color: #2c1c07;
+      box-shadow: 0 4px 12px rgba(255, 184, 72, 0.38);
+    }
+
+    .tour-banner.dark-mode .tour-music-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffe3ab;
+      box-shadow: none;
     }
 
     .tour-step-tag {
@@ -405,7 +444,6 @@
       padding-top: calc(18px + env(safe-area-inset-top));
     }
 
-    /* Dekorasi manik & bintang 3D melayang */
     .float-dot {
       position: absolute;
       border-radius: 50%;
@@ -429,7 +467,7 @@
       50% { transform: translateY(-6px) scale(1.06); }
     }
 
-    /* ================= KELOPAK BUNGA & LOVE YANG NEMPEL PERMANEN ================= */
+    /* ================= KELOPAK BUNGA & LOVE NEMPEL PERMANEN ================= */
     .stuck-petal {
       position: absolute;
       pointer-events: none;
@@ -484,9 +522,7 @@
       transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
-    .greeting-card > div:first-child {
-      min-width: 0;
-    }
+    .greeting-card > div:first-child { min-width: 0; }
 
     .greeting-text {
       font-family: 'Fredoka', sans-serif;
@@ -592,7 +628,7 @@
       box-shadow: 0 2px 5px rgba(108, 141, 186, 0.2);
     }
 
-    /* ================= BARIS 2: STATS & TIKET BIRTHDAY PASS ================= */
+    /* ================= BARIS 2: STATISTIK HIDUP (HEARTBEAT + UNLIMITED) & TIKET ================= */
     .stats-ticket-row {
       display: grid;
       grid-template-columns: 1.28fr 1fr;
@@ -640,7 +676,7 @@
     .stat-val-row {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .stat-num {
@@ -649,6 +685,88 @@
       font-weight: 700;
       color: var(--text-main);
       line-height: 1;
+      display: inline-block;
+    }
+
+    /* Animasi angka BPM ikut berdenyut tipis */
+    .bpm-num {
+      animation: bpmPulse 1.05s ease-in-out infinite;
+    }
+
+    @keyframes bpmPulse {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.07); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.045); }
+      60% { transform: scale(1); }
+    }
+
+    /* Animasi lub-dub realistis + aura cahaya pink */
+    .heart-live {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      animation: heartLubDub 1.05s ease-in-out infinite;
+    }
+
+    .heart-live::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 166, 0.45) 0%, rgba(244, 114, 166, 0) 70%);
+      animation: heartAura 1.05s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes heartLubDub {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.32); }
+      28% { transform: scale(1.02); }
+      42% { transform: scale(1.22); }
+      62%, 100% { transform: scale(1); }
+    }
+
+    @keyframes heartAura {
+      0% { transform: scale(0.75); opacity: 0.7; }
+      42% { transform: scale(1.65); opacity: 0.25; }
+      100% { transform: scale(2.0); opacity: 0; }
+    }
+
+    /* Simbol ∞ bergerak melayang + shimmer pastel biru-pink */
+    .infinity-live {
+      font-size: clamp(1.32rem, 5.2vw, 1.56rem);
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(90deg, #4384cf, #86c5ff, #f58cb4, #a78bfa, #4384cf);
+      background-size: 260% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: infinityFlow 3.2s linear infinite, infinityFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes infinityFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 260% 50%; }
+    }
+
+    @keyframes infinityFloat {
+      0%, 100% { transform: translateY(0) scale(1) rotate(-3deg); }
+      50% { transform: translateY(-3px) scale(1.12) rotate(3deg); }
+    }
+
+    .sparkle-live {
+      display: inline-block;
+      font-size: 0.95rem;
+      animation: sparkleSpin 2.6s ease-in-out infinite;
+    }
+
+    @keyframes sparkleSpin {
+      0%, 100% { transform: scale(0.9) rotate(0deg); opacity: 0.8; }
+      50% { transform: scale(1.22) rotate(22deg); opacity: 1; }
     }
 
     .stat-unit {
@@ -738,7 +856,7 @@
       color: #6b84a6;
     }
 
-    /* ================= BARIS 3: SIDEBAR KAPSUL KIRI + DIORAMA 3D TENGAH ================= */
+    /* ================= BARIS 3: SIDEBAR KAPSUL KIRI + DIORAMA KUE 3D ================= */
     .center-stage-row {
       display: grid;
       grid-template-columns: 56px 1fr;
@@ -751,20 +869,20 @@
 
     .side-pill-nav {
       position: relative;
-      padding: 10px 5px;
-      border-radius: 28px;
+      padding: 8px 4px;
+      border-radius: 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       transition: filter 0.45s ease, opacity 0.45s ease;
     }
 
     .nav-icon-btn {
       position: relative;
       width: 46px;
-      padding: 7px 2px 6px;
-      border-radius: 15px;
+      padding: 5px 2px 4px;
+      border-radius: 13px;
       border: none;
       background: transparent;
       color: #7c92b2;
@@ -772,15 +890,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
       font-family: 'Nunito', sans-serif;
       transition: all 0.2s ease;
       touch-action: manipulation;
     }
 
+    .nav-icon-btn.hidden-btn { display: none; }
+    .nav-icon-btn.rose-btn { color: #e0528c; }
+    .nav-icon-btn.pesan-btn { color: #5b82c9; }
+    .nav-icon-btn.kesan-btn { color: #6e63c9; }
+
     .nav-label {
-      font-size: 0.56rem;
+      font-size: 0.52rem;
       font-weight: 800;
       line-height: 1;
       letter-spacing: 0.1px;
@@ -788,7 +911,7 @@
 
     .nav-icon-btn .nav-dot {
       position: absolute;
-      top: 5px;
+      top: 3px;
       right: 6px;
       width: 7px;
       height: 7px;
@@ -813,11 +936,11 @@
       display: inline-flex;
       align-items: flex-end;
       gap: 2px;
-      height: 14px;
+      height: 12px;
     }
     .eq-mini span {
       width: 2.5px;
-      height: 5px;
+      height: 4px;
       border-radius: 2px;
       background: currentColor;
     }
@@ -826,7 +949,7 @@
     .playing .eq-mini span:nth-child(3) { animation: eq 0.75s infinite 0.25s; }
     @keyframes eq {
       0%, 100% { height: 4px; }
-      50% { height: 14px; }
+      50% { height: 12px; }
     }
 
     /* Panggung Diorama Kue 3D */
@@ -855,11 +978,41 @@
       height: auto;
       cursor: pointer;
       filter: drop-shadow(0 16px 22px rgba(92, 134, 188, 0.28));
-      transition: transform 0.25s ease, filter 0.45s ease;
+      transition: transform 0.25s ease, filter 0.6s ease;
     }
 
     .diorama-box.cake-floating .diorama-svg {
-      filter: drop-shadow(0 28px 34px rgba(72, 126, 196, 0.42));
+      filter: drop-shadow(0 20px 36px rgba(255, 190, 96, 0.24));
+    }
+
+    /* Meredupkan badan kue, kado & balon saat ruang gelap agar cahaya api lilin menyala menonjol */
+    #cakeSceneDim {
+      transition: filter 0.7s ease, opacity 0.7s ease;
+    }
+
+    .diorama-box.cake-floating #cakeSceneDim {
+      filter: brightness(0.42) contrast(1.08) saturate(0.85);
+    }
+
+    .candle-glow-orb {
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      transform-origin: 0px -8px;
+      animation: glowPulse 0.75s ease-in-out infinite alternate;
+    }
+
+    .diorama-box.cake-floating .candle-glow-orb {
+      opacity: 1;
+    }
+
+    .candle-glow-orb.blown {
+      opacity: 0 !important;
+      animation: none;
+    }
+
+    @keyframes glowPulse {
+      0% { transform: scale(0.92); }
+      100% { transform: scale(1.12); }
     }
 
     .diorama-svg:active { transform: scale(0.97); }
@@ -875,14 +1028,16 @@
       text-align: center;
       line-height: 1.35;
       max-width: 100%;
-      transition: box-shadow 0.35s ease, transform 0.2s ease;
+      transition: box-shadow 0.45s ease, background 0.55s ease, color 0.55s ease, border 0.45s ease;
     }
 
     .diorama-box.cake-floating .diorama-hint {
+      background: linear-gradient(145deg, rgba(36, 28, 22, 0.94), rgba(20, 18, 28, 0.94));
+      color: #ffe3a8;
+      border: 1px solid rgba(255, 212, 121, 0.48);
       box-shadow:
-        0 0 0 4px rgba(117, 183, 250, 0.38),
-        8px 14px 26px rgba(84, 146, 220, 0.36),
-        inset 3px 3px 8px #fff;
+        0 0 22px rgba(255, 192, 88, 0.34),
+        0 10px 24px rgba(0, 0, 0, 0.5);
     }
 
     /* Api lilin terkunci tepat di titik (0,0) lokal sumbu */
@@ -930,7 +1085,7 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* ================= BARIS 4: ALASAN SAYANG (URUT 1-6) & MENU CEPAT ================= */
+    /* ================= BARIS 4: ALASAN SAYANG & MENU CEPAT ================= */
     .lower-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.95fr;
@@ -1202,7 +1357,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= BARIS 5: BIRTHDAY REMINDER PER BATANG WARNA SOFT ================= */
+    /* ================= BARIS 5: BIRTHDAY REMINDER 4 BATANG WARNA SOFT ================= */
     .reminder-card {
       padding: 15px 14px 14px;
       display: flex;
@@ -1356,7 +1511,7 @@
     .modal-sheet {
       width: 100%;
       max-width: 390px;
-      max-height: 82dvh;
+      max-height: 84dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 24px 18px 22px;
@@ -1386,9 +1541,13 @@
       cursor: pointer;
     }
 
+    .modal-close.hidden-close {
+      display: none !important;
+    }
+
     .modal-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.42rem;
+      font-size: 1.4rem;
       color: var(--text-main);
       margin-bottom: 5px;
       padding-right: 34px;
@@ -1397,9 +1556,10 @@
     .modal-subtitle {
       font-size: 0.8rem;
       color: var(--text-soft);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
+    /* ================= MODAL 1: SURAT CINTA ================= */
     .letter-body {
       font-size: 0.92rem;
       line-height: 1.75;
@@ -1441,31 +1601,554 @@
       font-weight: 600;
     }
 
-    /* ================= MODAL PENUTUP (FINALE) ================= */
+    /* ================= MODAL 4: FOTO PIXEL + KERLIPAN + NOTE IG ================= */
+    .photo-caption-typing {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      min-height: 40px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .photo-caption-typing .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 0.95em;
+      background: var(--blue-deep);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blinkCur 0.75s step-end infinite;
+    }
+
+    @keyframes blinkCur {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .photo-frame-wrap {
+      position: relative;
+      padding: 8px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #ffffff, #edf5fe);
+      box-shadow:
+        8px 12px 24px rgba(100, 138, 188, 0.25),
+        inset 2px 2px 6px #fff;
+    }
+
+    .photo-frame {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #dcebfa;
+    }
+
+    .photo-frame canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .photo-frame img.fallback-photo {
+      width: 100%;
+      max-height: 48dvh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sparkle-layer {
+      position: absolute;
+      inset: -12px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 6;
+    }
+
+    .twinkle-star {
+      position: absolute;
+      line-height: 1;
+      opacity: 0;
+      filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.85));
+      animation: twinkleAnim var(--tdur, 1.9s) ease-in-out var(--tdelay, 0s) infinite;
+    }
+
+    @keyframes twinkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0.35) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.18) rotate(22deg); }
+    }
+
+    .photo-note-ig {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-style: italic;
+      color: #c25582;
+      background: linear-gradient(145deg, #fff4f8, #ffe4ee);
+      box-shadow: 0 4px 10px rgba(214, 128, 166, 0.2), inset 1px 1px 4px #fff;
+      transform: rotate(-1.5deg);
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-note-ig.show {
+      opacity: 1;
+      transform: rotate(-1.2deg) translateY(0);
+    }
+
+    /* ================= MODAL 5: PESAN TERAKHIR — TULISAN TANGAN NATURAL ================= */
     .finale-hero-icon {
-      font-size: 2.3rem;
-      margin-bottom: 8px;
+      font-size: 2.2rem;
+      margin-bottom: 6px;
       line-height: 1.1;
     }
 
-    .finale-box {
-      padding: 18px 16px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #f3f9ff 0%, #e4f1fe 100%);
-      box-shadow:
-        inset 3px 3px 8px rgba(255, 255, 255, 0.95),
-        inset -3px -3px 8px rgba(154, 185, 224, 0.26);
+    .finale-paper {
+      position: relative;
+      padding: 18px 16px 18px 24px;
+      border-radius: 18px;
       margin: 10px 0 18px;
+      text-align: left;
+      transform: rotate(-0.7deg);
+      cursor: pointer;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 31px,
+          rgba(130, 174, 224, 0.22) 32px
+        ),
+        linear-gradient(180deg, #fffdf8 0%, #f5faff 100%);
+      box-shadow:
+        0 10px 22px rgba(108, 141, 186, 0.22),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(196, 218, 244, 0.65);
+    }
+
+    .finale-paper::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 14px;
+      width: 2px;
+      border-radius: 2px;
+      background: rgba(244, 154, 188, 0.45);
     }
 
     .finale-message {
-      font-size: 0.95rem;
-      line-height: 1.78;
-      font-weight: 700;
-      color: #2c4362;
+      font-family: 'Kalam', 'Caveat', cursive;
+      font-size: clamp(1.06rem, 4.3vw, 1.2rem);
+      line-height: 32px;
+      font-weight: 400;
+      color: #284166;
+      letter-spacing: 0.2px;
     }
 
-    /* ================= TABURAN BUNGA & LOVE DI MODAL ================= */
+    .finale-message .hw-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(3px) rotate(-1deg);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+      margin-right: 0.24em;
+    }
+
+    .finale-message .hw-word.show {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+
+    /* ================= MODAL 6: ARAHAN BUNGA MAWAR ================= */
+    .rose-prompt-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #d64580;
+      background: linear-gradient(145deg, #fff0f6, #ffd7e8);
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .rose-prompt-orb {
+      width: 92px;
+      height: 92px;
+      margin: 4px auto 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.7rem;
+      background: radial-gradient(circle at 30% 30%, #ffbdd8, #f05a94);
+      box-shadow:
+        0 0 0 8px rgba(247, 134, 180, 0.25),
+        0 14px 28px rgba(235, 82, 142, 0.38);
+      animation: roseOrbPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes roseOrbPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px rgba(247, 134, 180, 0.25), 0 14px 28px rgba(235, 82, 142, 0.38); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(247, 134, 180, 0.14), 0 18px 34px rgba(235, 82, 142, 0.48); }
+    }
+
+    /* ================= MODAL 7: PESAN & KESAN (WAJIB ISI + SANDI 365521) ================= */
+    .mandatory-pill {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #c24b7f;
+      background: linear-gradient(145deg, #fff1f6, #ffd9e8);
+      box-shadow: 0 3px 8px rgba(214, 128, 166, 0.22);
+    }
+
+    .fb-label {
+      display: block;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 5px;
+      margin-top: 8px;
+    }
+
+    .fb-input,
+    .fb-textarea {
+      width: 100%;
+      border: 1.5px solid rgba(154, 186, 226, 0.45);
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: linear-gradient(145deg, #f8fbff, #eef5fd);
+      box-shadow: inset 2px 3px 6px rgba(132, 164, 206, 0.18);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fb-input:focus,
+    .fb-textarea:focus {
+      border-color: var(--blue-2);
+      box-shadow: 0 0 0 3px rgba(117, 183, 250, 0.28), inset 2px 3px 6px rgba(132, 164, 206, 0.14);
+    }
+
+    .fb-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.48;
+    }
+
+    .fb-error {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #d64f82;
+      min-height: 18px;
+    }
+
+    .fb-sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0 8px;
+      padding-top: 12px;
+      border-top: 1.5px dashed rgba(146, 178, 220, 0.35);
+    }
+
+    .fb-sync-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      background: #eaf3fe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .fb-lock-btn {
+      border: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+
+    .fb-lock-btn.unlocked {
+      color: #fff;
+      background: linear-gradient(145deg, #ff96bd, #ec5f94);
+    }
+
+    .admin-pin-box {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 15px;
+      background: #f2f7fe;
+      border: 1px solid rgba(140, 174, 218, 0.38);
+      text-align: left;
+    }
+
+    .admin-pin-box.open { display: block; }
+
+    .pin-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .pin-row input {
+      flex: 1;
+      border: 1.5px solid rgba(146, 180, 222, 0.5);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .pin-row button {
+      border: none;
+      border-radius: 11px;
+      padding: 7px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .fb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      margin-top: 4px;
+    }
+
+    .fb-item {
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #ffffff, #eef5fe);
+      box-shadow: 3px 5px 10px rgba(114, 146, 190, 0.16), inset 1px 1px 4px #fff;
+    }
+
+    .fb-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .fb-item-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+    }
+
+    .fb-item-time {
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: #8498b5;
+    }
+
+    .fb-item-text {
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .fb-item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .fb-mini-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .fb-mini-btn.edit { background: #dceeff; color: #2b6cb0; }
+    .fb-mini-btn.del { background: #ffe0ec; color: #c0396f; }
+
+    .fb-locked-note {
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      font-weight: 700;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* ================= MODAL 8: POP-UP ROMANTIS SETELAH KIRIM PESAN ================= */
+    .after-send-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      animation: heartLubDub 1.15s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    .after-send-msg {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.22rem, 5vw, 1.45rem);
+      line-height: 1.45;
+      color: #c73f79;
+      margin: 6px 0 10px;
+    }
+
+    /* ================= OVERLAY FULLSCREEN: LOVE FLOWER 3D PINK MENYALA ================= */
+    .flower-overlay {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+      z-index: 250;
+      background: radial-gradient(circle at 50% 42%, #190812 0%, #090408 55%, #030204 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .flower-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #loveFlowerCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #loveFlowerCanvas:active { cursor: grabbing; }
+
+    .flower-top-bar {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 16px;
+      right: 16px;
+      z-index: 255;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .flower-pill-hint {
+      pointer-events: auto;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255, 214, 232, 0.9);
+      background: rgba(255, 110, 168, 0.14);
+      border: 1px solid rgba(255, 130, 182, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .flower-icon-btn {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 145, 192, 0.34);
+      background: rgba(255, 110, 168, 0.16);
+      color: #ffd3e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .flower-bottom-bar {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      z-index: 255;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .flower-caption {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.92rem, 3.8vw, 1.12rem);
+      color: #ff9ec4;
+      text-shadow: 0 0 18px rgba(255, 92, 158, 0.65);
+      line-height: 1.4;
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .flower-caption.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .flower-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .flower-btn {
+      border: 1px solid rgba(255, 150, 196, 0.38);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #ffe3ef;
+      background: rgba(255, 102, 164, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .flower-btn.primary {
+      background: linear-gradient(145deg, #ff85b8, #e64988);
+      border-color: rgba(255, 210, 228, 0.55);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(235, 72, 138, 0.45);
+    }
+
+    .flower-btn:active { transform: scale(0.95); }
+
+    /* ================= TABURAN BUNGA, LOVE, KISS, BINTANG DI MODAL ================= */
     .petal-layer {
       position: fixed;
       inset: 0;
@@ -1476,22 +2159,22 @@
 
     .falling-petal {
       position: absolute;
-      top: -36px;
+      top: -38px;
       user-select: none;
       pointer-events: none;
       will-change: transform, opacity;
-      filter: drop-shadow(0 4px 6px rgba(95, 134, 184, 0.22));
+      filter: drop-shadow(0 4px 6px rgba(95, 134, 184, 0.24));
       animation: petalFall var(--dur, 5.2s) linear forwards;
     }
 
     @keyframes petalFall {
       0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
-      12% { opacity: var(--op, 0.84); }
+      12% { opacity: var(--op, 0.88); }
       50% {
         transform: translate3d(var(--sway, 28px), 52dvh, 0) rotate(var(--rot-mid, 140deg));
-        opacity: var(--op, 0.84);
+        opacity: var(--op, 0.88);
       }
-      88% { opacity: var(--op, 0.74); }
+      88% { opacity: var(--op, 0.78); }
       100% {
         transform: translate3d(var(--sway-end, -18px), 108dvh, 0) rotate(var(--rot-end, 300deg));
         opacity: 0;
@@ -1664,21 +2347,6 @@
       letter-spacing: 1px;
     }
 
-    /* Foto Polaroid Modal */
-    .photo-frame {
-      width: 100%;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 10px 22px rgba(100, 138, 188, 0.25);
-    }
-
-    .photo-frame img {
-      width: 100%;
-      max-height: 52dvh;
-      object-fit: cover;
-      display: block;
-    }
-
     @media (max-width: 334px) {
       .stats-ticket-row,
       .lower-grid {
@@ -1736,7 +2404,6 @@
   <!-- ================= DASHBOARD 3D CLAYMORPHISM ================= -->
   <main class="phone-stage" id="phoneStage">
 
-    <!-- Lapisan blur latar untuk sorotan langkah aktif -->
     <div class="spotlight-backdrop" id="spotlightBackdrop"></div>
 
     <!-- Dekorasi bola & bintang 3D melayang -->
@@ -1755,7 +2422,7 @@
       <div class="clay-card greeting-card clickable" id="greetingCard">
         <div>
           <div class="greeting-text" id="greetingText">Happy Birthday,<br>My Dear Ibell 💙</div>
-          <div class="greeting-sub" id="birthdayDateLabel">30 Desember 2026•Selamat Ulang Tahun Cantikkk</div>
+          <div class="greeting-sub" id="birthdayDateLabel">30 Desember 2026 • Selamat Ulang Tahun yaa Cantikkk</div>
           <span class="tap-chip" id="greetingHint">💌 Ketuk untuk baca surat</span>
         </div>
         <div class="bell-wrap">
@@ -1773,22 +2440,22 @@
       </div>
     </section>
 
-    <!-- BARIS 2: STATISTIK ROMANTIS & TIKET BIRTHDAY PASS -->
+    <!-- BARIS 2: STATISTIK HIDUP & TIKET BIRTHDAY PASS -->
     <section class="stats-ticket-row reveal-block" id="rowStats">
       <div class="clay-card stats-card" id="statsCard">
         <div class="stat-col">
           <span class="stat-label">Detak Jantung</span>
           <div class="stat-val-row">
-            <span class="stat-num" id="statBpm">128</span>
-            <span style="font-size:1rem;">💗</span>
+            <span class="stat-num bpm-num" id="statBpm">128</span>
+            <span class="heart-live" aria-hidden="true">💗</span>
           </div>
           <span class="stat-unit">tiap lihat kamu</span>
         </div>
         <div class="stat-col">
           <span class="stat-label">Rasa Sayang</span>
           <div class="stat-val-row">
-            <span class="stat-num" id="statLove">∞</span>
-            <span style="font-size:0.95rem;">✨</span>
+            <span class="stat-num infinity-live" id="statLove">∞</span>
+            <span class="sparkle-live" aria-hidden="true">✨</span>
           </div>
           <span class="stat-unit">selalu bertambah</span>
         </div>
@@ -1805,22 +2472,34 @@
       </div>
     </section>
 
-    <!-- BARIS 3: SIDEBAR KAPSUL KIRI + DIORAMA KUE ULANG TAHUN 3D -->
+    <!-- BARIS 3: SIDEBAR KAPSUL KIRI (TANPA BAR BAWAH) + DIORAMA KUE 3D -->
     <section class="center-stage-row reveal-block" id="rowCake">
       <aside class="clay-card side-pill-nav" id="sidePillNav" aria-label="Menu Samping">
         <button class="nav-icon-btn active" data-action="home" aria-label="Beranda">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
           <span class="nav-label">Home</span>
         </button>
         <button class="nav-icon-btn" data-action="letter" aria-label="Surat Cinta">
           <span class="nav-dot" id="sideLetterDot"></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
           <span class="nav-label">Surat</span>
         </button>
         <button class="nav-icon-btn" data-action="jar" aria-label="Botol Little Notes">
           <span class="nav-dot" id="sideJarDot"></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span class="nav-label">Notes</span>
+        </button>
+        <button class="nav-icon-btn pesan-btn hidden-btn" id="sideFinaleBtn" data-action="finale" aria-label="Pesan Terakhir">
+          <span style="font-size:14px;line-height:1;">🌸</span>
+          <span class="nav-label">Pesan</span>
+        </button>
+        <button class="nav-icon-btn rose-btn hidden-btn" id="sideRoseBtn" data-action="flower" aria-label="Bunga Love 100 Bahasa">
+          <span style="font-size:14px;line-height:1;">🌹</span>
+          <span class="nav-label">Bunga</span>
+        </button>
+        <button class="nav-icon-btn kesan-btn hidden-btn" id="sideFeedbackBtn" data-action="feedback" aria-label="Pesan dan Kesan">
+          <span style="font-size:14px;line-height:1;">✍️</span>
+          <span class="nav-label">Kesan</span>
         </button>
         <button class="nav-icon-btn" id="sideMusicBtn" data-action="music" aria-label="Putar / Jeda Musik">
           <span class="eq-mini"><span></span><span></span><span></span></span>
@@ -1849,95 +2528,103 @@
               <stop offset="1" stop-color="#F6A2C2"/>
             </linearGradient>
             <linearGradient id="flameG" x1="0" y1="-15" x2="0" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#FFF5B8"/>
-              <stop offset="0.55" stop-color="#FFCA57"/>
-              <stop offset="1" stop-color="#FF8E6E"/>
+              <stop stop-color="#FFFDE0"/>
+              <stop offset="0.45" stop-color="#FFD45C"/>
+              <stop offset="1" stop-color="#FF8759"/>
             </linearGradient>
+            <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF0B0" stop-opacity="0.9"/>
+              <stop offset="38%" stop-color="#FFC45E" stop-opacity="0.48"/>
+              <stop offset="100%" stop-color="#FF944D" stop-opacity="0"/>
+            </radialGradient>
           </defs>
 
-          <ellipse cx="180" cy="246" rx="132" ry="26" fill="#7CA7DC" opacity="0.22"/>
-          <path d="M40 165 C28 158 28 145 40 138 L162 72 C173 66 187 66 198 72 L320 138 C332 145 332 158 320 165 L320 182 C320 190 315 196 306 201 L198 258 C187 264 173 264 162 258 L54 201 C45 196 40 190 40 182 Z" fill="url(#platEdge)"/>
-          <path d="M46 154 C35 148 35 137 46 131 L162 70 C173 64 187 64 198 70 L314 131 C325 137 325 148 314 154 L198 216 C187 222 173 222 162 216 Z" fill="url(#platTop)" stroke="#FFFFFF" stroke-width="3"/>
-          <ellipse cx="180" cy="156" rx="76" ry="40" fill="#DCECFB"/>
+          <!-- Seluruh badan kue, panggung, kado & balon dipisah agar ikut meredup saat ruang gelap -->
+          <g id="cakeSceneDim">
+            <ellipse cx="180" cy="246" rx="132" ry="26" fill="#7CA7DC" opacity="0.22"/>
+            <path d="M40 165 C28 158 28 145 40 138 L162 72 C173 66 187 66 198 72 L320 138 C332 145 332 158 320 165 L320 182 C320 190 315 196 306 201 L198 258 C187 264 173 264 162 258 L54 201 C45 196 40 190 40 182 Z" fill="url(#platEdge)"/>
+            <path d="M46 154 C35 148 35 137 46 131 L162 70 C173 64 187 64 198 70 L314 131 C325 137 325 148 314 154 L198 216 C187 222 173 222 162 216 Z" fill="url(#platTop)" stroke="#FFFFFF" stroke-width="3"/>
+            <ellipse cx="180" cy="156" rx="76" ry="40" fill="#DCECFB"/>
 
-          <!-- Kotak Kado -->
-          <g transform="translate(86, 136)">
-            <ellipse cx="22" cy="36" rx="22" ry="10" fill="#9BB9DE" opacity="0.32"/>
-            <rect x="4" y="8" width="34" height="28" rx="7" fill="#F8B4CE"/>
-            <rect x="17" y="8" width="8" height="28" fill="#FFF"/>
-            <rect x="1" y="4" width="40" height="10" rx="5" fill="#F69BBF"/>
-            <path d="M21 4 C14 -4 8 2 16 6 M21 4 C28 -4 34 2 26 6" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+            <g transform="translate(86, 136)">
+              <ellipse cx="22" cy="36" rx="22" ry="10" fill="#9BB9DE" opacity="0.32"/>
+              <rect x="4" y="8" width="34" height="28" rx="7" fill="#F8B4CE"/>
+              <rect x="17" y="8" width="8" height="28" fill="#FFF"/>
+              <rect x="1" y="4" width="40" height="10" rx="5" fill="#F69BBF"/>
+              <path d="M21 4 C14 -4 8 2 16 6 M21 4 C28 -4 34 2 26 6" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(232, 152)">
+              <ellipse cx="18" cy="30" rx="18" ry="8" fill="#9BB9DE" opacity="0.3"/>
+              <rect x="4" y="6" width="28" height="24" rx="6" fill="#C7B9FF"/>
+              <rect x="15" y="6" width="6" height="24" fill="#FFF"/>
+              <rect x="2" y="2" width="32" height="9" rx="4.5" fill="#B5A3FB"/>
+            </g>
+
+            <g class="svg-balloon">
+              <path d="M98 128 Q94 104 98 84" stroke="#A6BEDC" stroke-width="2" fill="none"/>
+              <ellipse cx="96" cy="64" rx="20" ry="24" fill="#8DC6FF"/>
+              <ellipse cx="89" cy="55" rx="5" ry="9" fill="#FFFFFF" opacity="0.48" transform="rotate(-18 89 55)"/>
+            </g>
+            <g class="svg-balloon-2">
+              <path d="M120 120 Q124 98 119 78" stroke="#A6BEDC" stroke-width="2" fill="none"/>
+              <ellipse cx="120" cy="56" rx="16" ry="20" fill="#F8B4CE"/>
+              <ellipse cx="115" cy="49" rx="4" ry="7" fill="#FFFFFF" opacity="0.48" transform="rotate(-15 115 49)"/>
+            </g>
+            <g class="svg-balloon-2">
+              <path d="M266 136 Q272 110 266 86" stroke="#A6BEDC" stroke-width="2" fill="none"/>
+              <ellipse cx="268" cy="66" rx="20" ry="24" fill="#9FD2FF"/>
+              <ellipse cx="261" cy="57" rx="5" ry="9" fill="#FFFFFF" opacity="0.5" transform="rotate(-18 261 57)"/>
+            </g>
+            <g class="svg-balloon">
+              <path d="M244 126 Q240 106 244 88" stroke="#A6BEDC" stroke-width="2" fill="none"/>
+              <ellipse cx="244" cy="70" rx="15" ry="18" fill="#FFFFFF" stroke="#DCEBFA" stroke-width="2"/>
+              <ellipse cx="239" cy="64" rx="3.5" ry="6" fill="#B4D9FF" opacity="0.45"/>
+            </g>
+
+            <g id="cakeGroup">
+              <ellipse cx="180" cy="176" rx="56" ry="22" fill="#FFFFFF" stroke="#D3E4F8" stroke-width="3"/>
+              <path d="M134 142 V170 C134 182 155 190 180 190 C205 190 226 182 226 170 V142 Z" fill="url(#cakeBody1)"/>
+              <ellipse cx="180" cy="142" rx="46" ry="17" fill="#CBE6FF"/>
+              <path d="M134 143 C134 156 144 158 148 150 C152 142 158 162 166 158 C174 154 176 145 184 156 C192 164 198 150 205 154 C212 158 226 154 226 143 C226 135 205 126 180 126 C155 126 134 135 134 143 Z" fill="#FFFFFF"/>
+
+              <path d="M150 112 V138 C150 146 163 152 180 152 C197 152 210 146 210 138 V112 Z" fill="url(#cakeBody2)"/>
+              <ellipse cx="180" cy="112" rx="30" ry="12" fill="#FFE6F0"/>
+              <path d="M150 113 C150 122 158 124 162 118 C166 113 171 126 178 123 C185 120 188 114 194 122 C200 128 210 121 210 113 C210 107 197 100 180 100 C163 100 150 107 150 113 Z" fill="#FFFFFF"/>
+
+              <rect x="163" y="88" width="6" height="22" rx="3" fill="#8EC5FC"/>
+              <line x1="166" y1="88" x2="166" y2="85" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
+
+              <rect x="177" y="82" width="6" height="26" rx="3" fill="#FFFFFF" stroke="#A6D0FC" stroke-width="1.5"/>
+              <line x1="180" y1="82" x2="180" y2="79" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
+
+              <rect x="191" y="88" width="6" height="22" rx="3" fill="#F8A8C6"/>
+              <line x1="194" y1="88" x2="194" y2="85" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
+            </g>
+
+            <path d="M180 205 C180 205 169 198 169 191.5 C169 188 171.8 185.5 175 185.5 C177.2 185.5 179 186.8 180 188.6 C181 186.8 182.8 185.5 185 185.5 C188.2 185.5 191 188 191 191.5 C191 198 180 205 180 205 Z" fill="#F691B6"/>
           </g>
-          <g transform="translate(232, 152)">
-            <ellipse cx="18" cy="30" rx="18" ry="8" fill="#9BB9DE" opacity="0.3"/>
-            <rect x="4" y="6" width="28" height="24" rx="6" fill="#C7B9FF"/>
-            <rect x="15" y="6" width="6" height="24" fill="#FFF"/>
-            <rect x="2" y="2" width="32" height="9" rx="4.5" fill="#B5A3FB"/>
-          </g>
 
-          <!-- Balon Pastel -->
-          <g class="svg-balloon">
-            <path d="M98 128 Q94 104 98 84" stroke="#A6BEDC" stroke-width="2" fill="none"/>
-            <ellipse cx="96" cy="64" rx="20" ry="24" fill="#8DC6FF"/>
-            <ellipse cx="89" cy="55" rx="5" ry="9" fill="#FFFFFF" opacity="0.48" transform="rotate(-18 89 55)"/>
-          </g>
-          <g class="svg-balloon-2">
-            <path d="M120 120 Q124 98 119 78" stroke="#A6BEDC" stroke-width="2" fill="none"/>
-            <ellipse cx="120" cy="56" rx="16" ry="20" fill="#F8B4CE"/>
-            <ellipse cx="115" cy="49" rx="4" ry="7" fill="#FFFFFF" opacity="0.48" transform="rotate(-15 115 49)"/>
-          </g>
-          <g class="svg-balloon-2">
-            <path d="M266 136 Q272 110 266 86" stroke="#A6BEDC" stroke-width="2" fill="none"/>
-            <ellipse cx="268" cy="66" rx="20" ry="24" fill="#9FD2FF"/>
-            <ellipse cx="261" cy="57" rx="5" ry="9" fill="#FFFFFF" opacity="0.5" transform="rotate(-18 261 57)"/>
-          </g>
-          <g class="svg-balloon">
-            <path d="M244 126 Q240 106 244 88" stroke="#A6BEDC" stroke-width="2" fill="none"/>
-            <ellipse cx="244" cy="70" rx="15" ry="18" fill="#FFFFFF" stroke="#DCEBFA" stroke-width="2"/>
-            <ellipse cx="239" cy="64" rx="3.5" ry="6" fill="#B4D9FF" opacity="0.45"/>
-          </g>
-
-          <!-- Kue 2 Tingkat -->
-          <g id="cakeGroup">
-            <ellipse cx="180" cy="176" rx="56" ry="22" fill="#FFFFFF" stroke="#D3E4F8" stroke-width="3"/>
-            <path d="M134 142 V170 C134 182 155 190 180 190 C205 190 226 182 226 170 V142 Z" fill="url(#cakeBody1)"/>
-            <ellipse cx="180" cy="142" rx="46" ry="17" fill="#CBE6FF"/>
-            <path d="M134 143 C134 156 144 158 148 150 C152 142 158 162 166 158 C174 154 176 145 184 156 C192 164 198 150 205 154 C212 158 226 154 226 143 C226 135 205 126 180 126 C155 126 134 135 134 143 Z" fill="#FFFFFF"/>
-
-            <path d="M150 112 V138 C150 146 163 152 180 152 C197 152 210 146 210 138 V112 Z" fill="url(#cakeBody2)"/>
-            <ellipse cx="180" cy="112" rx="30" ry="12" fill="#FFE6F0"/>
-            <path d="M150 113 C150 122 158 124 162 118 C166 113 171 126 178 123 C185 120 188 114 194 122 C200 128 210 121 210 113 C210 107 197 100 180 100 C163 100 150 107 150 113 Z" fill="#FFFFFF"/>
-
-            <!-- 3 Lilin + Sumbu -->
-            <rect x="163" y="88" width="6" height="22" rx="3" fill="#8EC5FC"/>
-            <line x1="166" y1="88" x2="166" y2="85" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
-
-            <rect x="177" y="82" width="6" height="26" rx="3" fill="#FFFFFF" stroke="#A6D0FC" stroke-width="1.5"/>
-            <line x1="180" y1="82" x2="180" y2="79" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
-
-            <rect x="191" y="88" width="6" height="22" rx="3" fill="#F8A8C6"/>
-            <line x1="194" y1="88" x2="194" y2="85" stroke="#6F84A3" stroke-width="1.4" stroke-linecap="round"/>
-
-            <!-- 3 Api Lilin terkunci pada sumbu (0,0) lokal -->
+          <!-- Layer Api & Cahaya Pendar Lilin (tetap menyala terang saat ruangan gelap) -->
+          <g id="flamesLayer">
             <g transform="translate(166, 85)">
+              <circle class="candle-glow-orb" cx="0" cy="-7" r="28" fill="url(#warmGlow)"/>
               <path class="flame" d="M0 -14 C4.2 -8 4.2 -1 0 0 C-4.2 -1 -4.2 -8 0 -14 Z" fill="url(#flameG)"/>
             </g>
             <g transform="translate(180, 79)">
+              <circle class="candle-glow-orb" cx="0" cy="-8" r="34" fill="url(#warmGlow)"/>
               <path class="flame flame-mid" d="M0 -16 C4.8 -9 4.8 -1 0 0 C-4.8 -1 -4.8 -9 0 -16 Z" fill="url(#flameG)"/>
             </g>
             <g transform="translate(194, 85)">
+              <circle class="candle-glow-orb" cx="0" cy="-7" r="28" fill="url(#warmGlow)"/>
               <path class="flame flame-right" d="M0 -14 C4.2 -8 4.2 -1 0 0 C-4.2 -1 -4.2 -8 0 -14 Z" fill="url(#flameG)"/>
             </g>
 
-            <!-- Asap lembut setelah ditiup -->
             <g class="smoke" id="candleSmoke">
               <circle cx="166" cy="78" r="3.5" fill="#DCE8F8"/>
               <circle cx="180" cy="71" r="4.5" fill="#DCE8F8"/>
               <circle cx="194" cy="78" r="3.5" fill="#DCE8F8"/>
             </g>
           </g>
-
-          <path d="M180 205 C180 205 169 198 169 191.5 C169 188 171.8 185.5 175 185.5 C177.2 185.5 179 186.8 180 188.6 C181 186.8 182.8 185.5 185 185.5 C188.2 185.5 191 188 191 191.5 C191 198 180 205 180 205 Z" fill="#F691B6"/>
         </svg>
 
         <div class="clay-card diorama-hint clickable" id="blowCandleBtn">
@@ -1946,7 +2633,7 @@
       </div>
     </section>
 
-    <!-- BARIS 4: ALASAN SAYANG (URUT 1-6) & MENU CEPAT (MUNCUL SETELAH TIUP LILIN) -->
+    <!-- BARIS 4: ALASAN SAYANG (URUT 1-6) & MENU CEPAT -->
     <section class="lower-grid reveal-block" id="rowLower">
       <div class="clay-card chart-card" id="chartCard">
         <div>
@@ -2053,30 +2740,126 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 4: FOTO SPESIAL ================= -->
+  <!-- ================= MODAL 4: FOTO KESAYANGANKU (PIXEL + SPARKLE + NOTE IG) ================= -->
   <div class="modal-backdrop" id="photoModal">
     <div class="clay-card modal-sheet" style="text-align:center;">
       <button class="clay-pill-inset modal-close" data-close aria-label="Tutup">&times;</button>
-      <h2 class="modal-title" style="padding-right:0;" id="photoModalTitle">Kesayanganku 💙</h2>
-      <p class="modal-subtitle" id="photoCaption"></p>
-      <div class="photo-frame">
-        <img id="photoModalImg" alt="Foto Kenangan" />
+      <h2 class="modal-title" style="padding-right:0;">Kesayanganku 💙</h2>
+      <p class="photo-caption-typing" id="photoCaptionTyping" title="Ketuk untuk tampilkan semua huruf"></p>
+
+      <div class="photo-frame-wrap">
+        <div class="sparkle-layer" id="photoSparkles" aria-hidden="true"></div>
+        <div class="photo-frame" id="photoFrame">
+          <canvas id="photoPixelCanvas"></canvas>
+          <img id="photoModalImg" class="fallback-photo" alt="Foto Kenangan" style="display:none;" />
+        </div>
       </div>
+
+      <div>
+        <span class="photo-note-ig" id="photoNoteIg">Maaf yaah cantikkk, fotonya hasil nyolong di IG 🤭</span>
+      </div>
+
       <button class="clay-blue modal-next-btn clickable" id="photoDoneBtn">Lanjut ke Surat Cinta ›</button>
     </div>
   </div>
 
-  <!-- ================= MODAL 5: PENUTUP SETELAH SEMUA TAHAP SELESAI ================= -->
+  <!-- ================= MODAL 5: PESAN TERAKHIR (TULISAN TANGAN NATURAL) ================= -->
   <div class="modal-backdrop" id="finaleModal">
     <div class="petal-layer" id="finalePetals" aria-hidden="true"></div>
     <div class="clay-card modal-sheet" style="text-align:center;">
       <button class="clay-pill-inset modal-close" data-close aria-label="Tutup">&times;</button>
       <div class="finale-hero-icon">💐💙🎂</div>
-      <h2 class="modal-title" style="padding-right:0;" id="finaleTitle">Untuk Ibell Tersayang</h2>
-      <div class="finale-box">
+      <h2 class="modal-title" style="padding-right:0;" id="finaleTitle">Pesan Terakhir Untukmu 🌸</h2>
+      <div class="finale-paper" id="finalePaper" title="Ketuk untuk langsung menampilkan seluruh tulisan">
         <p class="finale-message" id="finaleMessage"></p>
       </div>
       <button class="clay-blue btn-pill-action clickable" id="finaleCloseBtn" style="margin-top:0;">Tutup 💙</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 6: ARAHAN KEJUTAN LOVE FLOWER ================= -->
+  <div class="modal-backdrop" id="flowerPromptModal">
+    <div class="clay-card modal-sheet" style="text-align:center;">
+      <span class="rose-prompt-badge">✨ KEJUTAN TERAKHIR ✨</span>
+      <div class="rose-prompt-orb clickable" id="rosePromptOrb">🌹</div>
+      <h2 class="modal-title" style="padding-right:0;">Tunggu Sebentar...</h2>
+      <p class="modal-subtitle" style="margin-bottom:18px;line-height:1.5;">
+        Masih ada 1 bunga mawar spesial dari tulisan <b>"I Love You"</b> dalam 100+ bahasa khusus untukmu. Ketuk tombol di bawah ya!
+      </p>
+      <button class="clay-pink btn-pill-action clickable" id="launchFlowerBtn" style="margin-top:0;">Buka Bunga Mawar 🌹</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 7: PESAN & KESAN (WAJIB ISI + SANDI 365521) ================= -->
+  <div class="modal-backdrop" id="feedbackModal">
+    <div class="clay-card modal-sheet" style="text-align:center;">
+      <button class="clay-pill-inset modal-close hidden-close" id="feedbackCloseBtn" data-close aria-label="Tutup">&times;</button>
+      <h2 class="modal-title" style="padding-right:0;">Pesan & Kesan 👑💌</h2>
+      <span class="mandatory-pill" id="feedbackMandatoryBadge">Wajib di isi yaa bandelll 🤭</span>
+
+      <form id="feedbackForm" novalidate>
+        <label class="fb-label" for="feedbackName">Tulis namanya yaah cantikkk ✨🥰</label>
+        <input type="text" id="feedbackName" class="fb-input" placeholder="Misal: Ibell yang manis & bandel 😘" maxlength="60" />
+
+        <label class="fb-label" for="feedbackText">Dan tolong yaah pesan dan kesannya yaah kanjeng ratu 👑💙</label>
+        <textarea id="feedbackText" class="fb-textarea" placeholder="Tulis doa, pesan, kesan, atau cerita seru hari ini yaa... 🌸" maxlength="800"></textarea>
+
+        <div class="fb-error" id="feedbackError"></div>
+
+        <button type="submit" class="clay-blue btn-pill-action clickable" id="feedbackSubmitBtn" style="margin-top:4px;">Kirim Pesan 💙✨</button>
+      </form>
+
+      <div class="fb-sync-row">
+        <span class="fb-sync-badge" id="feedbackSyncBadge">Memuat...</span>
+        <button type="button" class="clay-pill-inset fb-lock-btn clickable" id="feedbackLockBtn">🔒 Edit / Hapus</button>
+      </div>
+
+      <div class="admin-pin-box" id="adminPinBox">
+        <div style="font-size:0.74rem;font-weight:800;color:var(--text-main);">Masukkan sandi untuk edit / hapus pesan:</div>
+        <div class="pin-row">
+          <input type="password" inputmode="numeric" id="adminPinInput" placeholder="Masukkan sandi..." maxlength="10" />
+          <button type="button" class="clay-blue" id="adminPinSubmitBtn">Buka</button>
+        </div>
+        <div class="fb-error" id="adminPinError" style="min-height:14px;margin-top:4px;"></div>
+      </div>
+
+      <div class="fb-list" id="feedbackList"></div>
+      <div class="fb-locked-note" id="fbLockedNote">🔒 Pesan yang sudah terkirim tidak bisa diedit (hanya bisa tambah pesan baru)</div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 8: POP-UP ROMANTIS SETELAH KIRIM PESAN ================= -->
+  <div class="modal-backdrop" id="afterSendModal">
+    <div class="petal-layer" id="afterSendPetals" aria-hidden="true"></div>
+    <div class="clay-card modal-sheet" style="text-align:center;">
+      <div class="after-send-icon">😘💐</div>
+      <h2 class="after-send-msg" id="afterSendMsg">Sehat-sehat selalu yaah Ibell cantikkk 🥰</h2>
+      <p class="modal-subtitle" style="line-height:1.5;margin-bottom:18px;">
+        Terima kasih sudah menulis pesan & kesannya ya kanjeng ratu 👑💙 Pesanmu sudah tersimpan aman ✨
+      </p>
+      <button class="clay-pink btn-pill-action clickable" id="afterSendCloseBtn" style="margin-top:0;">Tutup & Peluk Jauh 💙💋</button>
+    </div>
+  </div>
+
+  <!-- ================= OVERLAY FULLSCREEN: LOVE FLOWER 3D PINK MENYALA ================= -->
+  <div class="flower-overlay" id="flowerOverlay">
+    <canvas id="loveFlowerCanvas"></canvas>
+
+    <div class="flower-top-bar">
+      <span class="flower-pill-hint">👆 Geser layar untuk memutar bunga</span>
+      <button class="flower-icon-btn clickable" id="flowerMusicBtn" aria-label="Putar / Jeda Musik">
+        <span class="eq-mini" style="height:12px;"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+
+    <div class="flower-bottom-bar">
+      <div class="flower-caption" id="flowerCaption">
+        Bunga mawar dari kata “I Love You” dalam 100+ bahasa — hanya untukmu, Ibell 🌹
+      </div>
+      <div class="flower-actions">
+        <button class="flower-btn clickable" id="replayFlowerBtn">Putar Ulang ↺</button>
+        <button class="flower-btn primary clickable" id="closeFlowerBtn">Kembali ke Beranda 💙</button>
+      </div>
     </div>
   </div>
 
@@ -2086,9 +2869,10 @@
     <source src="lagu.mpeg" type="audio/mpeg" />
   </audio>
 
+  <!-- LANJUT KE PART 2 (<script> ... </html>) -->
   <script>
     /* =====================================================================
-       BAGIAN KUSTOMISASI — ISI PERSONAL ANDA SUDAH DIPERTAHANKAN UTUH
+       BAGIAN KUSTOMISASI & KONEKSI GOOGLE SHEETS
        ===================================================================== */
     const CONFIG = {
       recipientName: "My Dear Ibell",
@@ -2096,13 +2880,21 @@
 
       photoUrl: "foto.jpeg",
       photoCaption: "Terima kasih sudah selalu jadi rumah paling hangat untukku.",
+      photoNoteIg: "Maaf yaah cantikkk, fotonya hasil nyolong di IG 🤭",
 
-      statBpm: "128",
+      statBpmBase: 128,
       statLove: "∞",
 
       voucherHeadline: "Dicium + Pelukan Sepuasnya",
       voucherDesc: "Tunjukkan tiket ini kapan saja untuk menukarkan hadiah spesialnya",
       voucherCode: "IBELL-BANDEL",
+
+      // Kunci sandi untuk membuka tombol Edit & Hapus di Pesan & Kesan
+      adminPin: "365521",
+
+      // Tempel URL Web App (/exec) hasil Deploy Code.gs di bawah ini
+      // Jika dikosongkan, pesan tetap tersimpan lokal di browser HP (localStorage)
+      feedbackApiUrl: "https://script.google.com/macros/s/AKfycby1Ss32aaBrnaMeQ-c-xQWPt_S1ZLSqyxVSKDRzozud2tOuoMIUmjkcsFuOSsK_tlHe/exec",
 
       loveReasons: [
         { height: 52, text: "1. Caramu tersenyum yang selalu bikin hariku tenang." },
@@ -2139,7 +2931,6 @@
         { emoji: "⭐", theme: "blue",  title: "Kebanggaanku", text: "Aku selalu bangga melihat seberapa jauh kamu sudah melangkah sejauh ini." }
       ],
 
-      // Pesan pop-up penutup setelah semua 7 tahap selesai
       finaleTitle: "Pesan Terakhir Untukmu 🌸",
       finaleMessage: "Sekali lagi aku ucapkan Selamat Ulang Tahun yaa Cantikkk 🎂✨, Semoga sehat selalu 🤍, kurangin ngevapenya 🌬️🚫, perbanyak minum air putih 💧, serta jangan lupa konsumsi sayur 🥦 dan buahnya 🍓. Love youuu sooo mochhhh ibell bandelll 💙😘"
     };
@@ -2158,32 +2949,49 @@
     /* ================= INISIALISASI KONTEN ================= */
     document.getElementById("greetingText").innerHTML = `Happy Birthday,<br>${CONFIG.recipientName} 💙`;
     document.getElementById("birthdayDateLabel").textContent = CONFIG.birthdayDateLabel;
-    document.getElementById("statBpm").textContent = CONFIG.statBpm;
+    document.getElementById("statBpm").textContent = CONFIG.statBpmBase;
     document.getElementById("statLove").textContent = CONFIG.statLove;
     document.getElementById("voucherHeadline").textContent = CONFIG.voucherHeadline;
     document.getElementById("voucherDesc").textContent = CONFIG.voucherDesc;
     document.getElementById("voucherCode").textContent = CONFIG.voucherCode;
-    document.getElementById("photoCaption").textContent = CONFIG.photoCaption;
     document.getElementById("finaleTitle").textContent = CONFIG.finaleTitle;
-    document.getElementById("finaleMessage").textContent = CONFIG.finaleMessage;
+    document.getElementById("photoNoteIg").textContent = CONFIG.photoNoteIg;
 
+    /* ================= STATISTIK HIDUP: DETAK JANTUNG DINAMIS (124–134) ================= */
+    const statBpmEl = document.getElementById("statBpm");
+    setInterval(() => {
+      const bpm = 124 + Math.floor(Math.random() * 11);
+      statBpmEl.textContent = bpm;
+    }, 1050);
+
+    /* ================= PEMUATAN FOTO (MENDUKUNG foto.jpeg -> foto.jpg -> FALLBACK) ================= */
     const avatarImg = document.getElementById("avatarImg");
     const photoModalImg = document.getElementById("photoModalImg");
-    let triedJpgFallback = false;
+    const photoPixelCanvas = document.getElementById("photoPixelCanvas");
+    const photoCaptionTyping = document.getElementById("photoCaptionTyping");
+    const photoSparkles = document.getElementById("photoSparkles");
+    const photoNoteIgEl = document.getElementById("photoNoteIg");
 
-    function setPhotoSrc(src) {
+    let activePhotoSrc = CONFIG.photoUrl || fallbackAvatar;
+    let triedJpgFallback = false;
+    const pixelImgObj = new Image();
+
+    function applyPhotoSrc(src) {
+      activePhotoSrc = src;
       avatarImg.src = src;
       photoModalImg.src = src;
+      pixelImgObj.src = src;
     }
+
     avatarImg.onerror = () => {
       if (!triedJpgFallback && CONFIG.photoUrl === "foto.jpeg") {
         triedJpgFallback = true;
-        setPhotoSrc("foto.jpg");
+        applyPhotoSrc("foto.jpg");
       } else {
-        setPhotoSrc(fallbackAvatar);
+        applyPhotoSrc(fallbackAvatar);
       }
     };
-    setPhotoSrc(CONFIG.photoUrl || fallbackAvatar);
+    applyPhotoSrc(activePhotoSrc);
 
     /* ================= KONFETI CANVAS ================= */
     const confettiCanvas = document.getElementById("confettiCanvas");
@@ -2251,45 +3059,49 @@
       }
     }
 
-    /* ================= TABURAN BUNGA & LOVE (MODAL SURAT & PENUTUP) ================= */
+    /* ================= HUJAN BUNGA, LOVE, KISS & BINTANG DI MODAL ================= */
     const letterPetals = document.getElementById("letterPetals");
     const finalePetals = document.getElementById("finalePetals");
-    const PETAL_SYMBOLS = ["🌸", "💙", "💮", "🩷", "🌷", "🤍", "🌸", "💙"];
+    const afterSendPetals = document.getElementById("afterSendPetals");
+
+    const SOFT_PETALS = ["🌸", "💙", "💮", "🩷", "🌷", "🤍", "🌸", "💙"];
+    const ROMANTIC_RAIN = ["😘", "💋", "🥰", "💙", "🩷", "❤️", "💖", "🌸", "🌹", "💐", "⭐", "✨", "🌷", "💗"];
+
     let petalInterval = null;
     let petalTimeouts = [];
 
-    function spawnPetalOn(layerEl) {
+    function spawnPetalOn(layerEl, symbols) {
       if (!layerEl) return;
       const el = document.createElement("span");
       el.className = "falling-petal";
-      el.textContent = PETAL_SYMBOLS[Math.floor(Math.random() * PETAL_SYMBOLS.length)];
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
 
-      const size = 15 + Math.random() * 11;
-      const dur = 4.0 + Math.random() * 2.8;
-      const sway = (Math.random() > 0.5 ? 1 : -1) * (16 + Math.random() * 28);
+      const size = 16 + Math.random() * 13;
+      const dur = 3.8 + Math.random() * 2.8;
+      const sway = (Math.random() > 0.5 ? 1 : -1) * (16 + Math.random() * 30);
       const swayEnd = -sway * (0.5 + Math.random() * 0.6);
-      const rotMid = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 100);
+      const rotMid = (Math.random() > 0.5 ? 1 : -1) * (70 + Math.random() * 110);
       const rotEnd = rotMid * 1.9;
 
-      el.style.left = `${4 + Math.random() * 92}%`;
+      el.style.left = `${3 + Math.random() * 94}%`;
       el.style.fontSize = `${size.toFixed(1)}px`;
       el.style.setProperty("--dur", `${dur.toFixed(2)}s`);
       el.style.setProperty("--sway", `${sway.toFixed(0)}px`);
       el.style.setProperty("--sway-end", `${swayEnd.toFixed(0)}px`);
       el.style.setProperty("--rot-mid", `${rotMid.toFixed(0)}deg`);
       el.style.setProperty("--rot-end", `${rotEnd.toFixed(0)}deg`);
-      el.style.setProperty("--op", (0.72 + Math.random() * 0.2).toFixed(2));
+      el.style.setProperty("--op", (0.76 + Math.random() * 0.22).toFixed(2));
 
       layerEl.appendChild(el);
       setTimeout(() => el.remove(), dur * 1000 + 200);
     }
 
-    function startModalPetals(layerEl) {
+    function startModalPetals(layerEl, symbols = SOFT_PETALS, burst = 14, gapMs = 280) {
       stopAllModalPetals();
-      for (let i = 0; i < 14; i++) {
-        petalTimeouts.push(setTimeout(() => spawnPetalOn(layerEl), i * 100));
+      for (let i = 0; i < burst; i++) {
+        petalTimeouts.push(setTimeout(() => spawnPetalOn(layerEl, symbols), i * 85));
       }
-      petalInterval = setInterval(() => spawnPetalOn(layerEl), 300);
+      petalInterval = setInterval(() => spawnPetalOn(layerEl, symbols), gapMs);
     }
 
     function stopAllModalPetals() {
@@ -2299,18 +3111,21 @@
       petalTimeouts = [];
       letterPetals.innerHTML = "";
       finalePetals.innerHTML = "";
+      afterSendPetals.innerHTML = "";
     }
 
-    /* ================= MUSIK LATAR (BILAH KIRI & BILAH PANDUAN) ================= */
+    /* ================= MUSIK LATAR ================= */
     const bgAudio = document.getElementById("bgAudio");
     const sideMusicBtn = document.getElementById("sideMusicBtn");
     const tourMusicBtn = document.getElementById("tourMusicBtn");
+    const flowerMusicBtn = document.getElementById("flowerMusicBtn");
     const musicStateLabel = document.getElementById("musicStateLabel");
 
     function setMusicUI(playing) {
       sideMusicBtn.classList.toggle("playing", playing);
       sideMusicBtn.classList.toggle("active", playing);
       tourMusicBtn.classList.toggle("playing", playing);
+      flowerMusicBtn.classList.toggle("playing", playing);
       musicStateLabel.textContent = playing ? "Pause" : "Play";
     }
 
@@ -2328,6 +3143,7 @@
     }
 
     tourMusicBtn.addEventListener("click", toggleMusic);
+    flowerMusicBtn.addEventListener("click", toggleMusic);
 
     /* ================= SISTEM PANDUAN BERURUTAN 7 LANGKAH ================= */
     const phoneStage = document.getElementById("phoneStage");
@@ -2347,6 +3163,9 @@
     const statsCard = document.getElementById("statsCard");
     const ticketSlot = document.getElementById("ticketSlot");
     const sidePillNav = document.getElementById("sidePillNav");
+    const sideFinaleBtn = document.getElementById("sideFinaleBtn");
+    const sideRoseBtn = document.getElementById("sideRoseBtn");
+    const sideFeedbackBtn = document.getElementById("sideFeedbackBtn");
     const dioramaBox = document.getElementById("dioramaBox");
     const blowCandleBtn = document.getElementById("blowCandleBtn");
     const chartCard = document.getElementById("chartCard");
@@ -2359,6 +3178,8 @@
     let hasUnlockedBelow = false;
     let stuckPetalsSpawned = false;
     let voucherClaimed = false;
+    let flowerPromptShown = false;
+    let feedbackPromptShown = false;
     let currentFocusEl = null;
 
     const visited = { letter: false, jar: false, ticket: false, photo: false };
@@ -2394,6 +3215,8 @@
     }
 
     function clearSpotlightStyles() {
+      spotlightBackdrop.classList.remove("dark-room");
+      tourBanner.classList.remove("dark-mode");
       [rowTop, rowStats, rowCake, rowLower, tipCard].forEach(el => {
         el.classList.remove("spotlight-parent");
       });
@@ -2417,7 +3240,10 @@
       }
 
       if (step === 1) {
-        tourMsg.textContent = "Tiup lilin di kue dulu ya! Ketuk kuenya 🎂";
+        // Suasana ruang gelap agar nyala lilin tampak menonjol & hangat
+        spotlightBackdrop.classList.add("dark-room");
+        tourBanner.classList.add("dark-mode");
+        tourMsg.textContent = "Lampu dimatikan... Tiup lilin di kue ya 🕯️🎂";
         rowCake.classList.add("spotlight-parent");
         sidePillNav.classList.add("spotlight-dim");
         dioramaBox.classList.add("spotlight-target-clean", "cake-floating");
@@ -2465,10 +3291,12 @@
         currentFocusEl = tipCard;
         tipCard.scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (step >= 8) {
-        // Semua 7 tahap selesai -> bebaskan halaman & tampilkan pop-up penutup + hujan bunga & love
         spotlightBackdrop.classList.remove("active");
         tourBanner.classList.remove("visible");
         phoneStage.classList.add("tour-done");
+        sideFinaleBtn.classList.remove("hidden-btn");
+        sideRoseBtn.classList.remove("hidden-btn");
+        sideFeedbackBtn.classList.remove("hidden-btn");
         launchConfetti(95);
         setTimeout(() => openModal("finale"), 350);
       }
@@ -2502,7 +3330,7 @@
     document.getElementById("openGiftBtn").addEventListener("click", openExperience);
     document.getElementById("openGiftBtn2").addEventListener("click", openExperience);
 
-    /* ================= KELOPAK BUNGA & LOVE NEMPEL DI BAR & TULISAN ================= */
+    /* ================= KELOPAK BUNGA & LOVE NEMPEL PERMANEN ================= */
     function dropStickyPetal(parentEl, posStyle, symbol, sizePx, delayMs) {
       if (!parentEl) return;
       setTimeout(() => {
@@ -2579,9 +3407,10 @@
       });
     }
 
-    /* ================= TIUP LILIN INTERAKTIF (LANGKAH 1) ================= */
+    /* ================= TIUP LILIN INTERAKTIF (LANGKAH 1 — RUANG GELAP -> TERANG) ================= */
     let candlesBlown = false;
     const flames = document.querySelectorAll(".flame");
+    const candleGlows = document.querySelectorAll(".candle-glow-orb");
     const candleSmoke = document.getElementById("candleSmoke");
     const candleHintText = document.getElementById("candleHintText");
 
@@ -2589,7 +3418,8 @@
       if (hasUnlockedBelow) return;
       hasUnlockedBelow = true;
 
-      spotlightBackdrop.classList.remove("active");
+      // Nyalakan lampu kembali: lepas mode gelap & blur
+      spotlightBackdrop.classList.remove("active", "dark-room");
       clearSpotlightStyles();
 
       setTimeout(() => {
@@ -2602,10 +3432,9 @@
         document.querySelectorAll("#quickCard .quick-item").forEach((btn, idx) => {
           setTimeout(() => btn.classList.remove("bar-hidden"), 180 + idx * 120);
         });
-      }, 280);
+      }, 300);
 
-      setTimeout(() => tipCard.classList.add("shown"), 820);
-
+      setTimeout(() => tipCard.classList.add("shown"), 840);
       spawnStickyPetalsAcrossPage();
 
       setTimeout(() => {
@@ -2618,6 +3447,8 @@
 
       candlesBlown = !candlesBlown;
       flames.forEach(f => f.classList.toggle("blown", candlesBlown));
+      candleGlows.forEach(g => g.classList.toggle("blown", candlesBlown));
+
       if (candlesBlown) {
         candleSmoke.classList.remove("show");
         void candleSmoke.offsetWidth;
@@ -2633,7 +3464,7 @@
     document.getElementById("cakeDiorama").addEventListener("click", toggleCandles);
     blowCandleBtn.addEventListener("click", toggleCandles);
 
-    /* ================= ALASAN SAYANG — WAJIB URUT 1 KE 6 (LANGKAH 4) ================= */
+    /* ================= ALASAN SAYANG — URUT 1 KE 6 (LANGKAH 4) ================= */
     const barsWrap = document.getElementById("barsWrap");
     const barCaption = document.getElementById("barCaption");
     const reasonProgress = document.getElementById("reasonProgress");
@@ -2822,6 +3653,206 @@
 
     renderReminderBars();
 
+    /* ================= LANGKAH 2: FOTO PIXEL BERURUTAN + TEKS PER HURUF + KERLIPAN ================= */
+    let pixelAnimTimer = null;
+    let photoTypingTimer = null;
+
+    function buildPhotoSparkles() {
+      photoSparkles.innerHTML = "";
+      const symbols = ["✨", "⭐", "✦", "✧", "💫"];
+      const positions = [
+        { left: "-4px", top: "6%" },   { left: "18%", top: "-10px" }, { left: "52%", top: "-12px" },
+        { right: "14%", top: "-8px" }, { right: "-6px", top: "14%" }, { right: "-10px", top: "46%" },
+        { right: "-4px", bottom: "18%" }, { right: "22%", bottom: "-10px" }, { left: "44%", bottom: "-12px" },
+        { left: "12%", bottom: "-9px" }, { left: "-8px", bottom: "26%" }, { left: "-10px", top: "48%" }
+      ];
+
+      positions.forEach((pos, idx) => {
+        const s = document.createElement("span");
+        s.className = "twinkle-star";
+        s.textContent = symbols[idx % symbols.length];
+        s.style.fontSize = `${12 + (idx % 3) * 4}px`;
+        Object.entries(pos).forEach(([k, v]) => { s.style[k] = v; });
+        s.style.setProperty("--tdur", `${(1.4 + Math.random() * 1.3).toFixed(2)}s`);
+        s.style.setProperty("--tdelay", `${(Math.random() * 1.6).toFixed(2)}s`);
+        photoSparkles.appendChild(s);
+      });
+    }
+
+    function stopPhotoAnimations() {
+      if (pixelAnimTimer) {
+        clearInterval(pixelAnimTimer);
+        pixelAnimTimer = null;
+      }
+      if (photoTypingTimer) {
+        clearInterval(photoTypingTimer);
+        photoTypingTimer = null;
+      }
+    }
+
+    function drawCroppedToCanvas(targetCtx, img, w, h) {
+      const imgRatio = (img.naturalWidth || 1) / (img.naturalHeight || 1);
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (imgRatio > boxRatio) {
+        sw = img.naturalHeight * boxRatio;
+        sx = (img.naturalWidth - sw) / 2;
+      } else {
+        sh = img.naturalWidth / boxRatio;
+        sy = (img.naturalHeight - sh) / 2;
+      }
+      targetCtx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    }
+
+    function startPhotoPixelReveal() {
+      stopPhotoAnimations();
+      photoNoteIgEl.classList.remove("show");
+      buildPhotoSparkles();
+
+      // Mulai ketik caption per huruf
+      const captionFull = CONFIG.photoCaption;
+      let cIdx = 0;
+      photoCaptionTyping.innerHTML = `<span class="cursor-blink"></span>`;
+      photoTypingTimer = setInterval(() => {
+        if (cIdx >= captionFull.length) {
+          clearInterval(photoTypingTimer);
+          photoTypingTimer = null;
+          photoCaptionTyping.textContent = captionFull;
+          return;
+        }
+        cIdx++;
+        photoCaptionTyping.innerHTML = `${escapeHtml(captionFull.slice(0, cIdx))}<span class="cursor-blink"></span>`;
+      }, 36);
+
+      // Siapkan kanvas pixel
+      const frameWidth = Math.min(338, Math.max(220, window.innerWidth - 96));
+      const runDraw = () => {
+        const iw = pixelImgObj.naturalWidth || 1;
+        const ih = pixelImgObj.naturalHeight || 1;
+        const maxH = Math.min(window.innerHeight * 0.44, 330);
+        let cw = frameWidth;
+        let ch = Math.round(cw * (ih / iw));
+        if (ch > maxH) {
+          ch = Math.round(maxH);
+        }
+
+        photoPixelCanvas.width = cw;
+        photoPixelCanvas.height = ch;
+        photoPixelCanvas.style.display = "block";
+        photoModalImg.style.display = "none";
+
+        const pCtx = photoPixelCanvas.getContext("2d");
+        const offFull = document.createElement("canvas");
+        offFull.width = cw;
+        offFull.height = ch;
+        const fullCtx = offFull.getContext("2d");
+
+        try {
+          drawCroppedToCanvas(fullCtx, pixelImgObj, cw, ch);
+        } catch (err) {
+          photoPixelCanvas.style.display = "none";
+          photoModalImg.style.display = "block";
+          photoNoteIgEl.classList.add("show");
+          return;
+        }
+
+        // Tahap 1: susun blok pixel kasar secara berurutan (mozaik blur -> penuh)
+        const blockInit = 20;
+        const cols = Math.ceil(cw / blockInit);
+        const rows = Math.ceil(ch / blockInit);
+        const tilesOrder = [];
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            tilesOrder.push({ x, y });
+          }
+        }
+        // Acak sedikit agar terkesan tersusun artistik namun tetap cepat penuh
+        for (let i = tilesOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [tilesOrder[i], tilesOrder[j]] = [tilesOrder[j], tilesOrder[i]];
+        }
+
+        // Buat versi pixel awal
+        const offSmall = document.createElement("canvas");
+        const sCtx = offSmall.getContext("2d");
+        offSmall.width = cols;
+        offSmall.height = rows;
+        sCtx.drawImage(offFull, 0, 0, cols, rows);
+
+        pCtx.fillStyle = "#e1eefc";
+        pCtx.fillRect(0, 0, cw, ch);
+
+        const sData = sCtx.getImageData(0, 0, cols, rows).data;
+        let ptr = 0;
+        const batch = Math.max(4, Math.ceil(tilesOrder.length / 22));
+
+        // Tahap 2: pertajam bertahap dari pixel besar ke bersih tajam
+        const sharpenLevels = [16, 11, 8, 5, 3, 2, 1];
+        let sharpIdx = 0;
+
+        pixelAnimTimer = setInterval(() => {
+          if (ptr < tilesOrder.length) {
+            for (let k = 0; k < batch && ptr < tilesOrder.length; k++, ptr++) {
+              const t = tilesOrder[ptr];
+              const idx = (t.y * cols + t.x) * 4;
+              pCtx.fillStyle = `rgb(${sData[idx]}, ${sData[idx + 1]}, ${sData[idx + 2]})`;
+              pCtx.fillRect(t.x * blockInit, t.y * blockInit, blockInit, blockInit);
+            }
+          } else if (sharpIdx < sharpenLevels.length) {
+            const size = sharpenLevels[sharpIdx++];
+            if (size === 1) {
+              pCtx.imageSmoothingEnabled = true;
+              pCtx.drawImage(offFull, 0, 0, cw, ch);
+            } else {
+              const sw = Math.max(1, Math.round(cw / size));
+              const sh = Math.max(1, Math.round(ch / size));
+              offSmall.width = sw;
+              offSmall.height = sh;
+              sCtx.imageSmoothingEnabled = true;
+              sCtx.drawImage(offFull, 0, 0, sw, sh);
+              pCtx.imageSmoothingEnabled = false;
+              pCtx.clearRect(0, 0, cw, ch);
+              pCtx.drawImage(offSmall, 0, 0, sw, sh, 0, 0, cw, ch);
+            }
+          } else {
+            clearInterval(pixelAnimTimer);
+            pixelAnimTimer = null;
+            photoNoteIgEl.classList.add("show");
+          }
+        }, 58);
+
+        // Ketuk foto jika ingin langsung tajam
+        photoPixelCanvas.onclick = () => {
+          if (pixelAnimTimer) {
+            clearInterval(pixelAnimTimer);
+            pixelAnimTimer = null;
+          }
+          pCtx.imageSmoothingEnabled = true;
+          pCtx.drawImage(offFull, 0, 0, cw, ch);
+          photoNoteIgEl.classList.add("show");
+        };
+      };
+
+      if (pixelImgObj.complete && pixelImgObj.naturalWidth > 0) {
+        runDraw();
+      } else {
+        pixelImgObj.onload = runDraw;
+        pixelImgObj.onerror = () => {
+          photoPixelCanvas.style.display = "none";
+          photoModalImg.style.display = "block";
+          photoNoteIgEl.classList.add("show");
+        };
+      }
+    }
+
+    photoCaptionTyping.addEventListener("click", () => {
+      if (photoTypingTimer) {
+        clearInterval(photoTypingTimer);
+        photoTypingTimer = null;
+      }
+      photoCaptionTyping.textContent = CONFIG.photoCaption;
+    });
+
     /* ================= SURAT CINTA KATA PER KATA (LANGKAH 3) ================= */
     const letterBody = document.getElementById("letterBody");
     const letterDoneBtn = document.getElementById("letterDoneBtn");
@@ -2875,6 +3906,42 @@
     letterBody.addEventListener("click", () => {
       clearInterval(letterInterval);
       wordSpans.forEach(s => s.classList.add("show"));
+    });
+
+    /* ================= PESAN TERAKHIR — EFEK TULISAN TANGAN NATURAL ================= */
+    const finaleMessageEl = document.getElementById("finaleMessage");
+    const finalePaperEl = document.getElementById("finalePaper");
+    let finaleWordSpans = [];
+    let finaleTimer = null;
+
+    function playFinaleHandwriting() {
+      clearInterval(finaleTimer);
+      finaleMessageEl.innerHTML = "";
+      finaleWordSpans = [];
+      CONFIG.finaleMessage.split(" ").forEach(w => {
+        const s = document.createElement("span");
+        s.className = "hw-word";
+        s.textContent = w;
+        finaleMessageEl.appendChild(s);
+        finaleWordSpans.push(s);
+      });
+
+      let idx = 0;
+      finaleTimer = setInterval(() => {
+        if (idx >= finaleWordSpans.length) {
+          clearInterval(finaleTimer);
+          finaleTimer = null;
+          return;
+        }
+        finaleWordSpans[idx].classList.add("show");
+        idx++;
+      }, 95);
+    }
+
+    finalePaperEl.addEventListener("click", () => {
+      clearInterval(finaleTimer);
+      finaleTimer = null;
+      finaleWordSpans.forEach(s => s.classList.add("show"));
     });
 
     /* ================= FISIKA BOTOL LITTLE NOTES (LANGKAH 5) ================= */
@@ -3099,29 +4166,790 @@
     }
     document.getElementById("shakeJarBtn").addEventListener("click", shakeJar);
 
+    /* =====================================================================
+       FITUR "PESAN & KESAN" (WAJIB ISI, AUTO EMOJI, SANDI 365521, GOOGLE SHEET)
+       ===================================================================== */
+    const STORAGE_KEY = "ibell_birthday_feedback_v1";
+    const feedbackForm = document.getElementById("feedbackForm");
+    const feedbackNameInput = document.getElementById("feedbackName");
+    const feedbackTextInput = document.getElementById("feedbackText");
+    const feedbackError = document.getElementById("feedbackError");
+    const feedbackSubmitBtn = document.getElementById("feedbackSubmitBtn");
+    const feedbackCloseBtn = document.getElementById("feedbackCloseBtn");
+    const feedbackMandatoryBadge = document.getElementById("feedbackMandatoryBadge");
+    const feedbackSyncBadge = document.getElementById("feedbackSyncBadge");
+    const feedbackLockBtn = document.getElementById("feedbackLockBtn");
+    const adminPinBox = document.getElementById("adminPinBox");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const adminPinSubmitBtn = document.getElementById("adminPinSubmitBtn");
+    const adminPinError = document.getElementById("adminPinError");
+    const feedbackListEl = document.getElementById("feedbackList");
+    const fbLockedNote = document.getElementById("fbLockedNote");
+
+    let feedbackItems = [];
+    let isAdminUnlocked = false;
+    let editingId = null;
+    let pendingDeleteId = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTimeNow() {
+      try {
+        return new Date().toLocaleString("id-ID", {
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        });
+      } catch (e) {
+        return new Date().toLocaleString();
+      }
+    }
+
+    function autoAddEmoji(rawText) {
+      const text = rawText.trim();
+      const lower = text.toLowerCase();
+      const found = [];
+
+      const rules = [
+        { re: /sayang|love|cinta|lopyu|lop|ily/, em: "💙" },
+        { re: /kangen|rindu|miss/, em: "🥺" },
+        { re: /sehat|vape|minum|air|sayur|buah/, em: "💧" },
+        { re: /makasih|terima kasih|thx|thanks|syukur/, em: "🥰" },
+        { re: /bandel|lucu|ngakak|haha|wkwk|hehe|gemes/, em: "🤭" },
+        { re: /ultah|ulang tahun|birthday|hbd|doa|selamat|bahagia|seneng|senang|keren|bagus|indah|terharu/, em: "🎂" },
+        { re: /cantik|manis|ganteng|ratu|princess/, em: "👑" },
+        { re: /peluk|cium|kiss|hug/, em: "😘" },
+        { re: /maaf|nyolong|ig/, em: "💕" },
+        { re: /bunga|mawar|flower/, em: "🌹" }
+      ];
+
+      rules.forEach(r => {
+        if (r.re.test(lower) && !found.includes(r.em)) {
+          found.push(r.em);
+        }
+      });
+
+      const pick = found.length > 0 ? found.slice(0, 3).join("") : "💙✨";
+      return `${text} ${pick}`;
+    }
+
+    function loadLocalFeedbacks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) feedbackItems = parsed;
+        }
+      } catch (e) {
+        feedbackItems = [];
+      }
+    }
+
+    function saveLocalFeedbacks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(feedbackItems));
+      } catch (e) {
+        // Abaikan jika browser memblokir penyimpanan lokal
+      }
+    }
+
+    function hasRemoteSheet() {
+      return typeof CONFIG.feedbackApiUrl === "string" &&
+             CONFIG.feedbackApiUrl.trim().startsWith("https://script.google.com/");
+    }
+
+    async function syncFeedbacksFromSheet() {
+      if (!hasRemoteSheet()) {
+        feedbackSyncBadge.textContent = "📱 Tersimpan di HP ini";
+        renderFeedbackList();
+        return;
+      }
+
+      feedbackSyncBadge.textContent = "🔄 Menyinkronkan...";
+      try {
+        const url = `${CONFIG.feedbackApiUrl.trim()}?action=list&t=${Date.now()}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.items)) {
+          feedbackItems = data.items;
+          saveLocalFeedbacks();
+          feedbackSyncBadge.textContent = "🟢 Terhubung Google Sheets";
+        } else {
+          feedbackSyncBadge.textContent = "⚠️ Mode Lokal";
+        }
+      } catch (e) {
+        feedbackSyncBadge.textContent = "⚠️ Offline (Lokal)";
+      }
+      renderFeedbackList();
+    }
+
+    async function sendToSheet(payload) {
+      if (!hasRemoteSheet()) return true;
+      try {
+        await fetch(CONFIG.feedbackApiUrl.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateFeedbackMandatoryState() {
+      const done = feedbackItems.length > 0;
+      feedbackCloseBtn.classList.toggle("hidden-close", !done);
+      feedbackMandatoryBadge.textContent = done
+        ? "Terima kasih sudah mengisi 💙 Bisa tambah pesan lagi ya"
+        : "Wajib di isi yaa bandelll 🤭";
+      feedbackLockBtn.classList.toggle("unlocked", isAdminUnlocked);
+      feedbackLockBtn.textContent = isAdminUnlocked ? "🔓 Kunci Lagi" : "🔒 Edit / Hapus";
+      fbLockedNote.textContent = isAdminUnlocked
+        ? "🔓 Mode Edit aktif — jangan lupa dikunci lagi setelah selesai"
+        : "🔒 Pesan yang sudah terkirim tidak bisa diedit (hanya bisa tambah pesan baru)";
+    }
+
+    function renderFeedbackList() {
+      updateFeedbackMandatoryState();
+      feedbackListEl.innerHTML = "";
+
+      if (feedbackItems.length === 0) {
+        feedbackListEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-soft);padding:8px 0;">Belum ada pesan yang masuk. Jadilah yang pertama ya cantikkk 🤭</div>`;
+        return;
+      }
+
+      feedbackItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "fb-item";
+
+        if (isAdminUnlocked && editingId === item.id) {
+          card.innerHTML = `
+            <div class="fb-item-head">
+              <span class="fb-item-name">${escapeHtml(item.name)}</span>
+              <span class="fb-item-time">${escapeHtml(item.time || "")}</span>
+            </div>
+            <textarea class="fb-textarea" id="editArea_${escapeHtml(item.id)}" style="min-height:68px;margin-top:4px;">${escapeHtml(item.text)}</textarea>
+            <div class="fb-item-actions">
+              <button type="button" class="fb-mini-btn edit" data-save-id="${escapeHtml(item.id)}">Simpan</button>
+              <button type="button" class="fb-mini-btn" style="background:#e8eef6;color:#526580;" data-cancel-edit="1">Batal</button>
+            </div>
+          `;
+        } else {
+          const actionsHtml = isAdminUnlocked
+            ? `<div class="fb-item-actions">
+                 <button type="button" class="fb-mini-btn edit" data-edit-id="${escapeHtml(item.id)}">Edit</button>
+                 <button type="button" class="fb-mini-btn del" data-del-id="${escapeHtml(item.id)}">${pendingDeleteId === item.id ? "Yakin Hapus?" : "Hapus"}</button>
+               </div>`
+            : "";
+
+          card.innerHTML = `
+            <div class="fb-item-head">
+              <span class="fb-item-name">👑 ${escapeHtml(item.name)}</span>
+              <span class="fb-item-time">${escapeHtml(item.time || "")}</span>
+            </div>
+            <div class="fb-item-text">${escapeHtml(item.text)}</div>
+            ${actionsHtml}
+          `;
+        }
+
+        feedbackListEl.appendChild(card);
+      });
+
+      // Bind aksi Edit / Hapus saat mode sandi terbuka
+      feedbackListEl.querySelectorAll("[data-edit-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editingId = btn.dataset.editId;
+          pendingDeleteId = null;
+          renderFeedbackList();
+        });
+      });
+
+      feedbackListEl.querySelectorAll("[data-cancel-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editingId = null;
+          renderFeedbackList();
+        });
+      });
+
+      feedbackListEl.querySelectorAll("[data-save-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.saveId;
+          const area = document.getElementById(`editArea_${id}`);
+          const newText = area ? area.value.trim() : "";
+          if (!newText) return;
+          const idx = feedbackItems.findIndex(x => x.id === id);
+          if (idx !== -1) {
+            feedbackItems[idx].text = newText;
+            saveLocalFeedbacks();
+            editingId = null;
+            renderFeedbackList();
+            await sendToSheet({ action: "edit", pin: CONFIG.adminPin, id, text: newText });
+          }
+        });
+      });
+
+      feedbackListEl.querySelectorAll("[data-del-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delId;
+          if (pendingDeleteId !== id) {
+            pendingDeleteId = id;
+            renderFeedbackList();
+            setTimeout(() => {
+              if (pendingDeleteId === id) {
+                pendingDeleteId = null;
+                renderFeedbackList();
+              }
+            }, 3500);
+            return;
+          }
+          feedbackItems = feedbackItems.filter(x => x.id !== id);
+          pendingDeleteId = null;
+          saveLocalFeedbacks();
+          renderFeedbackList();
+          await sendToSheet({ action: "delete", pin: CONFIG.adminPin, id });
+        });
+      });
+    }
+
+    feedbackForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      feedbackError.textContent = "";
+
+      const nameVal = feedbackNameInput.value.trim();
+      const textVal = feedbackTextInput.value.trim();
+
+      if (!nameVal) {
+        feedbackError.textContent = "Tulis namanya dulu yaah cantikkk 🤭";
+        feedbackNameInput.classList.remove("spotlight-nudge");
+        void feedbackNameInput.offsetWidth;
+        feedbackNameInput.classList.add("spotlight-nudge");
+        feedbackNameInput.focus();
+        return;
+      }
+
+      if (!textVal) {
+        feedbackError.textContent = "Pesan & kesannya wajib diisi dulu yaah kanjeng ratu 👑";
+        feedbackTextInput.classList.remove("spotlight-nudge");
+        void feedbackTextInput.offsetWidth;
+        feedbackTextInput.classList.add("spotlight-nudge");
+        feedbackTextInput.focus();
+        return;
+      }
+
+      feedbackSubmitBtn.disabled = true;
+      feedbackSubmitBtn.textContent = "Mengirim... 💌";
+
+      const newItem = {
+        id: `MSG-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`,
+        time: formatTimeNow(),
+        name: nameVal,
+        text: autoAddEmoji(textVal)
+      };
+
+      feedbackItems.unshift(newItem);
+      saveLocalFeedbacks();
+
+      const synced = await sendToSheet({ action: "add", ...newItem });
+      if (hasRemoteSheet()) {
+        feedbackSyncBadge.textContent = synced ? "🟢 Tersimpan di Google Sheets" : "⚠️ Tersimpan Lokal";
+      }
+
+      feedbackNameInput.value = "";
+      feedbackTextInput.value = "";
+      feedbackSubmitBtn.disabled = false;
+      feedbackSubmitBtn.textContent = "Kirim Pesan 💙✨";
+
+      renderFeedbackList();
+      launchConfetti(90);
+      openModal("afterSend");
+    });
+
+    feedbackLockBtn.addEventListener("click", () => {
+      adminPinError.textContent = "";
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        editingId = null;
+        pendingDeleteId = null;
+        adminPinBox.classList.remove("open");
+        renderFeedbackList();
+      } else {
+        adminPinBox.classList.toggle("open");
+        if (adminPinBox.classList.contains("open")) {
+          adminPinInput.value = "";
+          adminPinInput.focus();
+        }
+      }
+    });
+
+    adminPinSubmitBtn.addEventListener("click", () => {
+      const entered = adminPinInput.value.trim();
+      if (entered === CONFIG.adminPin) {
+        isAdminUnlocked = true;
+        adminPinError.textContent = "";
+        adminPinBox.classList.remove("open");
+        adminPinInput.value = "";
+        renderFeedbackList();
+      } else {
+        adminPinError.textContent = "Sandi salah 🔒 Cuma yang punya kode yang bisa edit.";
+        adminPinInput.classList.remove("spotlight-nudge");
+        void adminPinInput.offsetWidth;
+        adminPinInput.classList.add("spotlight-nudge");
+      }
+    });
+
+    loadLocalFeedbacks();
+    renderFeedbackList();
+
+    /* =====================================================================
+       LOVE FLOWER 3D PINK MENYALA (100+ BAHASA "I LOVE YOU")
+       ===================================================================== */
+    const LOVE_PHRASES = [
+      "I Love You", "Aku Cinta Kamu", "Aku Sayang Kamu", "Love you Ibell",
+      "사랑합니다", "愛してる", "我爱你", "Je t'aime", "Te amo", "Ti amo",
+      "Ich liebe dich", "Eu te amo", "मैं तुमसे प्यार करता हूँ", "আমি তোমাকে ভালোবাসি",
+      "أحبك", "Я тебя люблю", "ฉันรักคุณ", "Seni seviyorum", "Kocham cię",
+      "Ik hou van jou", "Jag älskar dig", "Jeg elsker deg", "Jeg elsker dig",
+      "Minä rakastan sinua", "Σ' αγαπώ", "Te iubesc", "Szeretlek", "Miluji tě",
+      "Ľúbim ťa", "Volim te", "Обичам те", "Я тебе кохаю", "אני אוהב אותך",
+      "دوستت دارم", "Anh yêu em", "Mahal kita", "Gihigugma tika", "Saya cinta awak",
+      "Aku tresno kowe", "Abdi bogoh ka anjeun", "Ndewo a hụrụ m gị n'anya",
+      "Naku penda", "Ek is lief vir jou", "Mo ni fe re", "Ngiyakuthanda",
+      "Aloha au ia 'oe", "Oku 'ofa atu", "Aroha ahau ki a koe", "Rohayhu",
+      "T'estimo", "Maite zaitut", "Quérote", "Tha gaol agam ort", "Tá grá agam duit",
+      "Rwy'n dy garu di", "Ég elska þig", "Ma armastan sind", "Es tevi mīlu",
+      "Aš tave myliu", "Ljubim te", "Te dua", "Ես քեզ սիրում եմ", "მიყვარხარ",
+      "Mən səni sevirəm", "Men seni sevaman", "Мен сені сүйемін", "Би чамд хайртай",
+      "म तिमीलाई माया गर्छु", "நான் உன்னை காதலிக்கிறேன்", "నేను నిన్ను ప్రేమిస్తున్నాను",
+      "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു", "मी तुझ्यावर प्रेम करतो",
+      "હું તને પ્રેમ કરું છું", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", "මම ඔයාට ආදරෙයි",
+      "ខ្ញុំស្រឡាញ់អ្នក", "ຂ້ອຍຮັກເຈົ້າ", "ချစ်တယ်", "Mi amas vin", "Te amo semper",
+      "Inħobbok", "Ech hunn dech gär", "Ik hâld fan dy", "Kuv hlub koj",
+      "Ndinokuda", "Ke a go rata", "Ndiyathanda", "Ke a u rata", "S'agapo",
+      "Ti vogghiu beni", "T'aimi", "M'akòrde", "Aishiteru", "Saranghae",
+      "Wo ai ni", "Phom rak khun", "Kulo tresno", "Inyong cinta rika",
+      "Kamek sayang kitak", "Beta cinta ose", "Ti amo tanto", "Je t'adore",
+      "Te quiero", "I love you so much", "Seni çok seviyorum", "Beni sev",
+      "S'agapao", "Mo nifẹ rẹ", "Mina rakastan sinua", "Ndiyakuthanda",
+      "Ofa atu", "Ua aloha au iā ʻoe", "Taim i' ngra leat", "Aimons-nous"
+    ];
+
+    const flowerOverlay = document.getElementById("flowerOverlay");
+    const flowerCanvas = document.getElementById("loveFlowerCanvas");
+    const fCtx = flowerCanvas.getContext("2d");
+    const flowerCaption = document.getElementById("flowerCaption");
+
+    let flowerAnimId = null;
+    let flowerStartTime = 0;
+    let flowerItems = [];
+    let flowerDragging = false;
+    let flowerLastX = 0;
+    let flowerLastY = 0;
+    let userYaw = 0;
+    let userPitch = 0;
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function resizeFlowerCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      flowerCanvas.width = Math.floor(w * dpr);
+      flowerCanvas.height = Math.floor(h * dpr);
+      flowerCanvas.style.width = `${w}px`;
+      flowerCanvas.style.height = `${h}px`;
+      fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function buildFlowerParticles() {
+      flowerItems = [];
+      let phraseIdx = 0;
+      const nextPhrase = () => LOVE_PHRASES[(phraseIdx++) % LOVE_PHRASES.length];
+
+      const rings = [
+        { count: 5,  rBase: 14, hMax: 68, openAng: 0.34, rows: 6, cols: 2, hue: 342, lBase: 64 },
+        { count: 6,  rBase: 24, hMax: 84, openAng: 0.54, rows: 7, cols: 2, hue: 340, lBase: 67 },
+        { count: 7,  rBase: 34, hMax: 98, openAng: 0.78, rows: 7, cols: 2, hue: 338, lBase: 70 },
+        { count: 8,  rBase: 44, hMax: 112, openAng: 1.04, rows: 7, cols: 2, hue: 336, lBase: 72 },
+        { count: 9,  rBase: 54, hMax: 122, openAng: 1.28, rows: 6, cols: 2, hue: 335, lBase: 74 },
+        { count: 10, rBase: 62, hMax: 128, openAng: 1.48, rows: 5, cols: 2, hue: 334, lBase: 76 }
+      ];
+
+      rings.forEach((ring, ringIdx) => {
+        const angleOffset = ringIdx * 0.42;
+        for (let p = 0; p < ring.count; p++) {
+          const phi = angleOffset + (p / ring.count) * Math.PI * 2;
+          for (let r = 0; r < ring.rows; r++) {
+            const v = (r + 0.5) / ring.rows;
+            for (let c = 0; c < ring.cols; c++) {
+              const u = ring.cols === 1 ? 0 : (c === 0 ? -0.45 : 0.45);
+              const randAngle = Math.random() * Math.PI * 2;
+              const randDist = 180 + Math.random() * 240;
+              flowerItems.push({
+                type: "petal",
+                text: nextPhrase(),
+                ringIdx,
+                phi,
+                u,
+                v,
+                rBase: ring.rBase,
+                hMax: ring.hMax,
+                openAng: ring.openAng,
+                hue: ring.hue + (Math.random() * 6 - 3),
+                lightness: Math.min(92, ring.lBase + v * 16 + (Math.random() * 5 - 2)),
+                baseSize: 6.4 + v * 2.2 + ringIdx * 0.18,
+                sx: Math.cos(randAngle) * randDist,
+                sy: (Math.random() - 0.5) * 380,
+                sz: Math.sin(randAngle) * randDist,
+                delay: Math.random() * 0.25
+              });
+            }
+          }
+        }
+      });
+
+      for (let i = 0; i < 24; i++) {
+        const t = i / 23;
+        const y = 34 + t * 175;
+        const x = Math.sin(t * 2.2) * 8;
+        const z = Math.cos(t * 1.8) * 5;
+        flowerItems.push({
+          type: "stem",
+          text: nextPhrase(),
+          tx: x,
+          ty: y,
+          tz: z,
+          baseSize: 6.8,
+          hue: 142 + (Math.random() * 10 - 5),
+          lightness: 52 + (1 - t) * 14,
+          sx: (Math.random() - 0.5) * 340,
+          sy: 60 + Math.random() * 260,
+          sz: (Math.random() - 0.5) * 260,
+          delay: 0.1 + Math.random() * 0.25
+        });
+      }
+
+      [-1, 1].forEach((side, sIdx) => {
+        const attachY = sIdx === 0 ? 105 : 142;
+        for (let i = 0; i < 16; i++) {
+          const v = (i % 8 + 1) / 8;
+          const u = i < 8 ? -0.35 : 0.35;
+          const len = 68;
+          const width = Math.sin(v * Math.PI) * 22;
+          const tx = side * (10 + v * len);
+          const ty = attachY - Math.sin(v * Math.PI * 0.75) * 18 + u * width * 0.65;
+          const tz = side * 10 + u * width;
+          flowerItems.push({
+            type: "leaf",
+            text: nextPhrase(),
+            side,
+            tx,
+            ty,
+            tz,
+            baseSize: 6.6 + Math.sin(v * Math.PI) * 1.6,
+            hue: 138 + (Math.random() * 12 - 6),
+            lightness: 54 + Math.sin(v * Math.PI) * 16,
+            sx: side * (160 + Math.random() * 180),
+            sy: attachY + (Math.random() - 0.5) * 200,
+            sz: (Math.random() - 0.5) * 240,
+            delay: 0.15 + Math.random() * 0.25
+          });
+        }
+      });
+
+      for (let i = 0; i < 28; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const rad = 175 + Math.random() * 190;
+        flowerItems.push({
+          type: "ambient",
+          text: nextPhrase(),
+          tx: Math.cos(ang) * rad,
+          ty: (Math.random() - 0.5) * 340,
+          tz: Math.sin(ang) * rad - 80,
+          baseSize: 7.5 + Math.random() * 2.5,
+          driftSpeed: 0.35 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function renderFlowerFrame(now) {
+      if (!flowerOverlay.classList.contains("open")) {
+        flowerAnimId = null;
+        return;
+      }
+
+      const elapsed = (now - flowerStartTime) / 1000;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cx = w / 2;
+      const cy = h * 0.47;
+
+      fCtx.clearRect(0, 0, w, h);
+
+      const gatherProg = easeOutCubic(clamp01(elapsed / 4.2));
+      const bloomProg = easeInOutCubic(clamp01((elapsed - 3.6) / 6.4));
+
+      let zoomFactor = 1.0;
+      let camShiftY = 0;
+      let autoPitch = -0.34 - bloomProg * 0.42;
+
+      if (elapsed > 11.0 && elapsed <= 18.2) {
+        const zIn = easeInOutCubic(clamp01((elapsed - 11.0) / 2.4));
+        const zOut = easeInOutCubic(clamp01((elapsed - 15.8) / 2.4));
+        const zoomWave = zIn * (1 - zOut);
+        zoomFactor = 1.0 + zoomWave * 1.48;
+        camShiftY = zoomWave * 42;
+        autoPitch = -0.76 - zoomWave * 0.24;
+      } else if (elapsed > 18.2) {
+        const settle = easeInOutCubic(clamp01((elapsed - 18.2) / 2.2));
+        autoPitch = -0.76 + settle * 0.28;
+      }
+
+      if (elapsed > 5.0) flowerCaption.classList.add("show");
+
+      const glowRadius = Math.min(w, h) * (0.28 + bloomProg * 0.16) * Math.min(1.5, zoomFactor);
+      const roseGlow = fCtx.createRadialGradient(
+        cx, cy - 35 + camShiftY * 0.5, 8,
+        cx, cy - 20 + camShiftY * 0.5, glowRadius
+      );
+      roseGlow.addColorStop(0, `rgba(255, 92, 160, ${(0.24 * gatherProg).toFixed(3)})`);
+      roseGlow.addColorStop(0.55, `rgba(230, 56, 128, ${(0.10 * gatherProg).toFixed(3)})`);
+      roseGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+      fCtx.fillStyle = roseGlow;
+      fCtx.fillRect(0, 0, w, h);
+
+      const yaw = elapsed * 0.38 + userYaw;
+      const pitch = Math.max(-1.35, Math.min(0.45, autoPitch + userPitch));
+
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+      const baseScale = Math.min(w / 370, h / 670) * 1.08 * zoomFactor;
+      const fov = 560;
+      const projected = [];
+
+      for (let i = 0; i < flowerItems.length; i++) {
+        const it = flowerItems[i];
+        let x, y, z, alpha = 1, rot2D = 0;
+
+        if (it.type === "ambient") {
+          x = it.tx + Math.sin(elapsed * it.driftSpeed + it.phase) * 14;
+          y = it.ty + Math.cos(elapsed * it.driftSpeed * 0.8 + it.phase) * 12;
+          z = it.tz;
+          alpha = 0.22 * (1 - clamp01((zoomFactor - 1.1) / 1.2));
+        } else {
+          const pGather = easeOutCubic(clamp01((elapsed - it.delay * 2.2) / 3.8));
+          let tx, ty, tz;
+
+          if (it.type === "petal") {
+            const budOpen = 0.16 + (it.ringIdx / 5) * 0.14;
+            const curOpen = budOpen + (it.openAng - budOpen) * bloomProg;
+            const cupCurve = Math.sin(it.v * Math.PI * 0.85);
+            const curlOut = Math.pow(it.v, 2.1) * 26 * bloomProg;
+
+            const radial = (it.rBase * (0.48 + 0.52 * bloomProg)) + it.v * it.hMax * Math.sin(curOpen) + curlOut;
+            const height = -10 - it.v * it.hMax * Math.cos(curOpen) + Math.pow(it.v, 2.4) * 24 * bloomProg;
+
+            const petalSpread = it.u * (0.28 + 0.42 * cupCurve) * (0.65 + 0.35 * bloomProg);
+            const a = it.phi + petalSpread;
+
+            tx = Math.cos(a) * radial;
+            tz = Math.sin(a) * radial;
+            ty = height - 18;
+            rot2D = Math.sin(a - yaw) * 0.28;
+          } else {
+            tx = it.tx;
+            ty = it.ty - 14;
+            tz = it.tz;
+            if (it.type === "leaf") rot2D = it.side * -0.25;
+          }
+
+          x = it.sx + (tx - it.sx) * pGather;
+          y = it.sy + (ty - it.sy) * pGather;
+          z = it.sz + (tz - it.sz) * pGather;
+          alpha = 0.25 + 0.75 * pGather;
+        }
+
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosP - z1 * sinP;
+        const z2 = y * sinP + z1 * cosP;
+
+        const depth = fov + z2;
+        if (depth < 70) continue;
+
+        const persp = (fov / depth) * baseScale;
+        const sx = cx + x1 * persp;
+        const sy = cy + (y2 + camShiftY * 0.55) * persp;
+
+        if (sx < -140 || sx > w + 140 || sy < -80 || sy > h + 80) continue;
+
+        const depthNorm = clamp01((z2 + 160) / 320);
+        const fontSize = Math.max(5.2, it.baseSize * persp * 1.05);
+
+        let color;
+        if (it.type === "ambient") {
+          color = `rgba(255, 195, 220, ${alpha.toFixed(3)})`;
+        } else if (it.type === "petal") {
+          const lit = Math.min(95, it.lightness - 18 + depthNorm * 28);
+          const aOut = alpha * (0.38 + depthNorm * 0.62);
+          color = `hsla(${it.hue.toFixed(0)}, 96%, ${lit.toFixed(0)}%, ${aOut.toFixed(3)})`;
+        } else {
+          const lit = Math.min(82, it.lightness - 14 + depthNorm * 22);
+          const aOut = alpha * (0.42 + depthNorm * 0.58);
+          color = `hsla(${it.hue.toFixed(0)}, 58%, ${lit.toFixed(0)}%, ${aOut.toFixed(3)})`;
+        }
+
+        projected.push({
+          text: it.text,
+          sx,
+          sy,
+          z: z2,
+          fontSize,
+          color,
+          rot2D,
+          highlight: it.type === "petal" && depthNorm > 0.72 && zoomFactor > 1.3
+        });
+      }
+
+      projected.sort((a, b) => a.z - b.z);
+
+      fCtx.textAlign = "center";
+      fCtx.textBaseline = "middle";
+
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
+        fCtx.font = `${p.highlight ? "700" : "600"} ${p.fontSize.toFixed(1)}px 'Playfair Display', 'Nunito', sans-serif`;
+        fCtx.fillStyle = p.color;
+
+        if (Math.abs(p.rot2D) > 0.04) {
+          fCtx.save();
+          fCtx.translate(p.sx, p.sy);
+          fCtx.rotate(p.rot2D);
+          fCtx.fillText(p.text, 0, 0);
+          fCtx.restore();
+        } else {
+          fCtx.fillText(p.text, p.sx, p.sy);
+        }
+      }
+
+      flowerAnimId = requestAnimationFrame(renderFlowerFrame);
+    }
+
+    function openLoveFlower() {
+      closeAllModals(true);
+      resizeFlowerCanvas();
+      buildFlowerParticles();
+      userYaw = 0;
+      userPitch = 0;
+      flowerStartTime = performance.now();
+      flowerCaption.classList.remove("show");
+      flowerOverlay.classList.add("open");
+      document.body.classList.add("no-scroll");
+
+      if (flowerAnimId) cancelAnimationFrame(flowerAnimId);
+      flowerAnimId = requestAnimationFrame(renderFlowerFrame);
+    }
+
+    function closeLoveFlower() {
+      flowerOverlay.classList.remove("open");
+      if (flowerAnimId) {
+        cancelAnimationFrame(flowerAnimId);
+        flowerAnimId = null;
+      }
+      document.body.classList.remove("no-scroll");
+
+      // Setelah selesai melihat Love Flower pertama kali -> munculkan form Pesan & Kesan (wajib isi)
+      if (!feedbackPromptShown) {
+        feedbackPromptShown = true;
+        setTimeout(() => openModal("feedback"), 260);
+      }
+    }
+
+    flowerCanvas.addEventListener("pointerdown", (e) => {
+      flowerDragging = true;
+      flowerLastX = e.clientX;
+      flowerLastY = e.clientY;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!flowerDragging) return;
+      const dx = e.clientX - flowerLastX;
+      const dy = e.clientY - flowerLastY;
+      flowerLastX = e.clientX;
+      flowerLastY = e.clientY;
+      userYaw += dx * 0.009;
+      userPitch += dy * 0.007;
+    });
+    window.addEventListener("pointerup", () => { flowerDragging = false; });
+    window.addEventListener("resize", () => {
+      if (flowerOverlay.classList.contains("open")) resizeFlowerCanvas();
+    });
+
+    document.getElementById("replayFlowerBtn").addEventListener("click", () => {
+      userYaw = 0;
+      userPitch = 0;
+      flowerStartTime = performance.now();
+      flowerCaption.classList.remove("show");
+    });
+    document.getElementById("closeFlowerBtn").addEventListener("click", closeLoveFlower);
+
     /* ================= PENGATUR MODAL & PROGRES LANGKAH ================= */
     const modals = {
       letter: document.getElementById("letterModal"),
       jar: document.getElementById("jarModal"),
       ticket: document.getElementById("ticketModal"),
       photo: document.getElementById("photoModal"),
-      finale: document.getElementById("finaleModal")
+      finale: document.getElementById("finaleModal"),
+      flowerPrompt: document.getElementById("flowerPromptModal"),
+      feedback: document.getElementById("feedbackModal"),
+      afterSend: document.getElementById("afterSendModal")
     };
 
     const photoDoneBtn = document.getElementById("photoDoneBtn");
     const claimVoucherBtn = document.getElementById("claimVoucherBtn");
     let openModalName = null;
 
-    function closeAllModals() {
+    function closeAllModals(skipChain = false) {
       const closedName = openModalName;
-      openModalName = null;
 
+      // Cegah menutup modal Pesan & Kesan sebelum wajib isi minimal 1 pesan
+      if (!skipChain && closedName === "feedback" && feedbackItems.length === 0) {
+        feedbackError.textContent = "Isi dulu minimal 1 pesan yaa bandelll 🤭";
+        const sheet = modals.feedback.querySelector(".modal-sheet");
+        sheet.classList.remove("spotlight-nudge");
+        void sheet.offsetWidth;
+        sheet.classList.add("spotlight-nudge");
+        return;
+      }
+
+      openModalName = null;
       Object.values(modals).forEach(m => m.classList.remove("open"));
       stopAllModalPetals();
+      stopPhotoAnimations();
+      clearInterval(finaleTimer);
 
-      if (introOverlay.classList.contains("hidden")) {
+      if (introOverlay.classList.contains("hidden") && !flowerOverlay.classList.contains("open")) {
         document.body.classList.remove("no-scroll");
       }
+
+      if (skipChain) return;
 
       if (closedName === "photo" && currentStep === 2) {
         setTimeout(() => setSpotlightStep(3), 240);
@@ -3140,11 +4968,14 @@
         } else {
           tourMsg.textContent = "Ketuk 'Klaim Sekarang 💙' di dalam tiket dulu ya 🎟️";
         }
+      } else if (closedName === "finale" && !flowerPromptShown) {
+        flowerPromptShown = true;
+        setTimeout(() => openModal("flowerPrompt"), 260);
       }
     }
 
     function openModal(name) {
-      if (!hasUnlockedBelow) return;
+      if (!hasUnlockedBelow && name !== "afterSend") return;
 
       if (currentStep < 8) {
         if (name === "photo" && currentStep !== 2) return;
@@ -3155,23 +4986,33 @@
 
       Object.values(modals).forEach(m => m.classList.remove("open"));
       stopAllModalPetals();
+      stopPhotoAnimations();
+      clearInterval(finaleTimer);
 
       if (modals[name]) {
         openModalName = name;
         modals[name].classList.add("open");
         document.body.classList.add("no-scroll");
-        if (name !== "finale") markVisited(name);
+        if (["letter", "jar", "ticket", "photo"].includes(name)) markVisited(name);
       }
 
       photoDoneBtn.style.display = currentStep === 2 ? "inline-block" : "none";
       letterDoneBtn.style.display = currentStep === 3 ? "inline-block" : "none";
       jarDoneBtn.style.display = (currentStep === 5 && tiles.some(t => t.opened)) ? "inline-block" : "none";
 
-      if (name === "letter") {
+      if (name === "photo") {
+        startPhotoPixelReveal();
+      } else if (name === "letter") {
         playLetterReveal();
-        startModalPetals(letterPetals);
+        startModalPetals(letterPetals, SOFT_PETALS, 14, 300);
       } else if (name === "finale") {
-        startModalPetals(finalePetals);
+        playFinaleHandwriting();
+        startModalPetals(finalePetals, SOFT_PETALS, 16, 260);
+      } else if (name === "afterSend") {
+        startModalPetals(afterSendPetals, ROMANTIC_RAIN, 24, 180);
+      } else if (name === "feedback") {
+        renderFeedbackList();
+        syncFeedbacksFromSheet();
       } else if (name === "jar") {
         initJar();
         if (tiles.some(t => !t.opened)) {
@@ -3181,16 +5022,28 @@
     }
 
     document.querySelectorAll("[data-close]").forEach(btn => {
-      btn.addEventListener("click", closeAllModals);
+      btn.addEventListener("click", () => closeAllModals(false));
     });
     Object.values(modals).forEach(m => {
-      m.addEventListener("click", e => { if (e.target === m) closeAllModals(); });
+      m.addEventListener("click", e => {
+        if (e.target !== m) return;
+        if (m.id === "flowerPromptModal") return;
+        if (m.id === "feedbackModal" && feedbackItems.length === 0) {
+          closeAllModals(false);
+          return;
+        }
+        closeAllModals(false);
+      });
     });
 
-    photoDoneBtn.addEventListener("click", closeAllModals);
-    letterDoneBtn.addEventListener("click", closeAllModals);
-    jarDoneBtn.addEventListener("click", closeAllModals);
-    document.getElementById("finaleCloseBtn").addEventListener("click", closeAllModals);
+    photoDoneBtn.addEventListener("click", () => closeAllModals(false));
+    letterDoneBtn.addEventListener("click", () => closeAllModals(false));
+    jarDoneBtn.addEventListener("click", () => closeAllModals(false));
+    document.getElementById("finaleCloseBtn").addEventListener("click", () => closeAllModals(false));
+    document.getElementById("afterSendCloseBtn").addEventListener("click", () => closeAllModals(true));
+
+    document.getElementById("launchFlowerBtn").addEventListener("click", openLoveFlower);
+    document.getElementById("rosePromptOrb").addEventListener("click", openLoveFlower);
 
     greetingCard.addEventListener("click", () => openModal("letter"));
     document.getElementById("ticketBtn").addEventListener("click", () => openModal("ticket"));
@@ -3204,7 +5057,7 @@
           ? "Sudah Diklaim! Lanjut ke Langkah Terakhir ›"
           : "Sudah Diklaim! Screenshot ya 💙";
       } else if (currentStep === 6) {
-        closeAllModals();
+        closeAllModals(false);
       }
     });
 
@@ -3217,7 +5070,7 @@
         }
         if (!hasUnlockedBelow) return;
         if (act === "home") {
-          closeAllModals();
+          closeAllModals(true);
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else if (act === "letter") {
           openModal("letter");
@@ -3225,6 +5078,12 @@
           openModal("jar");
         } else if (act === "ticket") {
           openModal("ticket");
+        } else if (act === "finale") {
+          openModal("finale");
+        } else if (act === "flower") {
+          openLoveFlower();
+        } else if (act === "feedback") {
+          openModal("feedback");
         }
       });
     });
