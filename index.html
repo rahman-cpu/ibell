@@ -121,7 +121,7 @@
       transform: scale(0.96);
     }
 
-    /* ================= SISTEM SOROTAN & MODE RUANG GELAP (LANGKAH 1) ================= */
+    /* ================= SISTEM SOROTAN & MODE REDUP HANGAT (LANGKAH 1) ================= */
     .spotlight-backdrop {
       position: fixed;
       inset: 0;
@@ -139,11 +139,11 @@
       pointer-events: auto;
     }
 
-    /* Mode gelap saat lilin menyala sebelum ditiup */
+    /* Mode redup hangat saat lilin menyala (ruang temaram, kue tetap terlihat jelas) */
     .spotlight-backdrop.dark-room {
-      background: radial-gradient(circle at 50% 42%, rgba(28, 22, 18, 0.78) 0%, rgba(7, 10, 22, 0.92) 60%, rgba(3, 5, 12, 0.96) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: radial-gradient(circle at 50% 42%, rgba(42, 34, 38, 0.50) 0%, rgba(16, 22, 42, 0.72) 58%, rgba(10, 14, 28, 0.80) 100%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
     }
 
     .spotlight-parent {
@@ -152,8 +152,8 @@
     }
 
     .spotlight-dim {
-      filter: blur(4px);
-      opacity: 0.25;
+      filter: blur(3px);
+      opacity: 0.42;
       pointer-events: none !important;
       transition: filter 0.45s ease, opacity 0.45s ease;
     }
@@ -235,9 +235,7 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 196, 98, 0.16);
     }
 
-    .tour-banner.dark-mode .tour-msg {
-      color: #fff6e5;
-    }
+    .tour-banner.dark-mode .tour-msg { color: #fff6e5; }
 
     .tour-banner.dark-mode .tour-step-tag {
       background: linear-gradient(145deg, #ffd479, #f5a64b);
@@ -628,7 +626,7 @@
       box-shadow: 0 2px 5px rgba(108, 141, 186, 0.2);
     }
 
-    /* ================= BARIS 2: STATISTIK HIDUP (HEARTBEAT + UNLIMITED) & TIKET ================= */
+    /* ================= BARIS 2: STATISTIK HIDUP & TIKET ================= */
     .stats-ticket-row {
       display: grid;
       grid-template-columns: 1.28fr 1fr;
@@ -688,10 +686,7 @@
       display: inline-block;
     }
 
-    /* Animasi angka BPM ikut berdenyut tipis */
-    .bpm-num {
-      animation: bpmPulse 1.05s ease-in-out infinite;
-    }
+    .bpm-num { animation: bpmPulse 1.05s ease-in-out infinite; }
 
     @keyframes bpmPulse {
       0%, 100% { transform: scale(1); }
@@ -701,7 +696,6 @@
       60% { transform: scale(1); }
     }
 
-    /* Animasi lub-dub realistis + aura cahaya pink */
     .heart-live {
       position: relative;
       display: inline-flex;
@@ -735,7 +729,6 @@
       100% { transform: scale(2.0); opacity: 0; }
     }
 
-    /* Simbol ∞ bergerak melayang + shimmer pastel biru-pink */
     .infinity-live {
       font-size: clamp(1.32rem, 5.2vw, 1.56rem);
       font-weight: 800;
@@ -982,16 +975,16 @@
     }
 
     .diorama-box.cake-floating .diorama-svg {
-      filter: drop-shadow(0 20px 36px rgba(255, 190, 96, 0.24));
+      filter: drop-shadow(0 16px 32px rgba(255, 206, 128, 0.34));
     }
 
-    /* Meredupkan badan kue, kado & balon saat ruang gelap agar cahaya api lilin menyala menonjol */
+    /* Kue, panggung/bar kue, kado & balon diredupkan lembut agar tetap jelas & hangat */
     #cakeSceneDim {
       transition: filter 0.7s ease, opacity 0.7s ease;
     }
 
     .diorama-box.cake-floating #cakeSceneDim {
-      filter: brightness(0.42) contrast(1.08) saturate(0.85);
+      filter: brightness(0.84) contrast(1.03) saturate(1.05) sepia(0.06);
     }
 
     .candle-glow-orb {
@@ -1001,9 +994,14 @@
       animation: glowPulse 0.75s ease-in-out infinite alternate;
     }
 
-    .diorama-box.cake-floating .candle-glow-orb {
-      opacity: 1;
+    .cake-candle-pool {
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      pointer-events: none;
     }
+
+    .diorama-box.cake-floating .candle-glow-orb { opacity: 1; }
+    .diorama-box.cake-floating .cake-candle-pool { opacity: 0.72; }
 
     .candle-glow-orb.blown {
       opacity: 0 !important;
@@ -1541,9 +1539,7 @@
       cursor: pointer;
     }
 
-    .modal-close.hidden-close {
-      display: none !important;
-    }
+    .modal-close.hidden-close { display: none !important; }
 
     .modal-title {
       font-family: 'Playfair Display', serif;
@@ -2016,7 +2012,7 @@
       margin: 6px 0 10px;
     }
 
-    /* ================= OVERLAY FULLSCREEN: LOVE FLOWER 3D PINK MENYALA ================= */
+    /* ================= OVERLAY FULLSCREEN: LOVE FLOWER 3D PINK MENYALA (RINGAN) ================= */
     .flower-overlay {
       position: fixed;
       inset: 0;
@@ -2063,11 +2059,9 @@
       border-radius: 999px;
       font-size: 0.7rem;
       font-weight: 700;
-      color: rgba(255, 214, 232, 0.9);
-      background: rgba(255, 110, 168, 0.14);
-      border: 1px solid rgba(255, 130, 182, 0.28);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      color: rgba(255, 224, 238, 0.95);
+      background: rgba(34, 10, 22, 0.78);
+      border: 1px solid rgba(255, 130, 182, 0.36);
     }
 
     .flower-icon-btn {
@@ -2075,15 +2069,13 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 145, 192, 0.34);
-      background: rgba(255, 110, 168, 0.16);
+      border: 1px solid rgba(255, 145, 192, 0.42);
+      background: rgba(34, 10, 22, 0.78);
       color: #ffd3e5;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
 
     .flower-bottom-bar {
@@ -2132,9 +2124,7 @@
       font-size: 0.86rem;
       font-weight: 600;
       color: #ffe3ef;
-      background: rgba(255, 102, 164, 0.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(36, 10, 24, 0.82);
       cursor: pointer;
       transition: transform 0.18s ease, background 0.2s ease;
     }
@@ -2327,7 +2317,6 @@
       font-weight: 600;
     }
 
-    /* Voucher Kado */
     .voucher-box {
       padding: 18px 16px;
       border-radius: 20px;
@@ -2539,7 +2528,7 @@
             </radialGradient>
           </defs>
 
-          <!-- Seluruh badan kue, panggung, kado & balon dipisah agar ikut meredup saat ruang gelap -->
+          <!-- Badan kue, panggung, kado & balon diredupkan lembut agar tetap jelas & hangat -->
           <g id="cakeSceneDim">
             <ellipse cx="180" cy="246" rx="132" ry="26" fill="#7CA7DC" opacity="0.22"/>
             <path d="M40 165 C28 158 28 145 40 138 L162 72 C173 66 187 66 198 72 L320 138 C332 145 332 158 320 165 L320 182 C320 190 315 196 306 201 L198 258 C187 264 173 264 162 258 L54 201 C45 196 40 190 40 182 Z" fill="url(#platEdge)"/>
@@ -2604,8 +2593,9 @@
             <path d="M180 205 C180 205 169 198 169 191.5 C169 188 171.8 185.5 175 185.5 C177.2 185.5 179 186.8 180 188.6 C181 186.8 182.8 185.5 185 185.5 C188.2 185.5 191 188 191 191.5 C191 198 180 205 180 205 Z" fill="#F691B6"/>
           </g>
 
-          <!-- Layer Api & Cahaya Pendar Lilin (tetap menyala terang saat ruangan gelap) -->
+          <!-- Layer Api & Cahaya Pendar Lilin (menerangi bagian atas kue saat ruang temaram) -->
           <g id="flamesLayer">
+            <ellipse class="cake-candle-pool" cx="180" cy="116" rx="68" ry="30" fill="url(#warmGlow)"/>
             <g transform="translate(166, 85)">
               <circle class="candle-glow-orb" cx="0" cy="-7" r="28" fill="url(#warmGlow)"/>
               <path class="flame" d="M0 -14 C4.2 -8 4.2 -1 0 0 C-4.2 -1 -4.2 -8 0 -14 Z" fill="url(#flameG)"/>
@@ -2869,7 +2859,6 @@
     <source src="lagu.mpeg" type="audio/mpeg" />
   </audio>
 
-  <!-- LANJUT KE PART 2 (<script> ... </html>) -->
   <script>
     /* =====================================================================
        BAGIAN KUSTOMISASI & KONEKSI GOOGLE SHEETS
@@ -2892,8 +2881,7 @@
       // Kunci sandi untuk membuka tombol Edit & Hapus di Pesan & Kesan
       adminPin: "365521",
 
-      // Tempel URL Web App (/exec) hasil Deploy Code.gs di bawah ini
-      // Jika dikosongkan, pesan tetap tersimpan lokal di browser HP (localStorage)
+      // URL Google Apps Script Web App (/exec) Anda — sudah terpasang langsung
       feedbackApiUrl: "https://script.google.com/macros/s/AKfycby1Ss32aaBrnaMeQ-c-xQWPt_S1ZLSqyxVSKDRzozud2tOuoMIUmjkcsFuOSsK_tlHe/exec",
 
       loveReasons: [
@@ -2935,6 +2923,16 @@
       finaleMessage: "Sekali lagi aku ucapkan Selamat Ulang Tahun yaa Cantikkk 🎂✨, Semoga sehat selalu 🤍, kurangin ngevapenya 🌬️🚫, perbanyak minum air putih 💧, serta jangan lupa konsumsi sayur 🥦 dan buahnya 🍓. Love youuu sooo mochhhh ibell bandelll 💙😘"
     };
 
+    /* ================= HELPER AMAN HTML ================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     /* ================= AVATAR FALLBACK ================= */
     const fallbackAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -2964,7 +2962,7 @@
       statBpmEl.textContent = bpm;
     }, 1050);
 
-    /* ================= PEMUATAN FOTO (MENDUKUNG foto.jpeg -> foto.jpg -> FALLBACK) ================= */
+    /* ================= PEMUATAN FOTO (foto.jpeg -> foto.jpg -> FALLBACK) ================= */
     const avatarImg = document.getElementById("avatarImg");
     const photoModalImg = document.getElementById("photoModalImg");
     const photoPixelCanvas = document.getElementById("photoPixelCanvas");
@@ -3240,10 +3238,9 @@
       }
 
       if (step === 1) {
-        // Suasana ruang gelap agar nyala lilin tampak menonjol & hangat
         spotlightBackdrop.classList.add("dark-room");
         tourBanner.classList.add("dark-mode");
-        tourMsg.textContent = "Lampu dimatikan... Tiup lilin di kue ya 🕯️🎂";
+        tourMsg.textContent = "Lampu diredupkan... Tiup lilin di kue ya 🕯️🎂";
         rowCake.classList.add("spotlight-parent");
         sidePillNav.classList.add("spotlight-dim");
         dioramaBox.classList.add("spotlight-target-clean", "cake-floating");
@@ -3407,10 +3404,11 @@
       });
     }
 
-    /* ================= TIUP LILIN INTERAKTIF (LANGKAH 1 — RUANG GELAP -> TERANG) ================= */
+    /* ================= TIUP LILIN INTERAKTIF (LANGKAH 1 — RUANG REDUP -> TERANG) ================= */
     let candlesBlown = false;
     const flames = document.querySelectorAll(".flame");
     const candleGlows = document.querySelectorAll(".candle-glow-orb");
+    const candlePoolEl = document.querySelector(".cake-candle-pool");
     const candleSmoke = document.getElementById("candleSmoke");
     const candleHintText = document.getElementById("candleHintText");
 
@@ -3418,7 +3416,6 @@
       if (hasUnlockedBelow) return;
       hasUnlockedBelow = true;
 
-      // Nyalakan lampu kembali: lepas mode gelap & blur
       spotlightBackdrop.classList.remove("active", "dark-room");
       clearSpotlightStyles();
 
@@ -3448,6 +3445,7 @@
       candlesBlown = !candlesBlown;
       flames.forEach(f => f.classList.toggle("blown", candlesBlown));
       candleGlows.forEach(g => g.classList.toggle("blown", candlesBlown));
+      if (candlePoolEl) candlePoolEl.style.opacity = candlesBlown ? "0" : "";
 
       if (candlesBlown) {
         candleSmoke.classList.remove("show");
@@ -3709,7 +3707,6 @@
       photoNoteIgEl.classList.remove("show");
       buildPhotoSparkles();
 
-      // Mulai ketik caption per huruf
       const captionFull = CONFIG.photoCaption;
       let cIdx = 0;
       photoCaptionTyping.innerHTML = `<span class="cursor-blink"></span>`;
@@ -3724,7 +3721,6 @@
         photoCaptionTyping.innerHTML = `${escapeHtml(captionFull.slice(0, cIdx))}<span class="cursor-blink"></span>`;
       }, 36);
 
-      // Siapkan kanvas pixel
       const frameWidth = Math.min(338, Math.max(220, window.innerWidth - 96));
       const runDraw = () => {
         const iw = pixelImgObj.naturalWidth || 1;
@@ -3756,7 +3752,6 @@
           return;
         }
 
-        // Tahap 1: susun blok pixel kasar secara berurutan (mozaik blur -> penuh)
         const blockInit = 20;
         const cols = Math.ceil(cw / blockInit);
         const rows = Math.ceil(ch / blockInit);
@@ -3766,13 +3761,11 @@
             tilesOrder.push({ x, y });
           }
         }
-        // Acak sedikit agar terkesan tersusun artistik namun tetap cepat penuh
         for (let i = tilesOrder.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [tilesOrder[i], tilesOrder[j]] = [tilesOrder[j], tilesOrder[i]];
         }
 
-        // Buat versi pixel awal
         const offSmall = document.createElement("canvas");
         const sCtx = offSmall.getContext("2d");
         offSmall.width = cols;
@@ -3785,8 +3778,6 @@
         const sData = sCtx.getImageData(0, 0, cols, rows).data;
         let ptr = 0;
         const batch = Math.max(4, Math.ceil(tilesOrder.length / 22));
-
-        // Tahap 2: pertajam bertahap dari pixel besar ke bersih tajam
         const sharpenLevels = [16, 11, 8, 5, 3, 2, 1];
         let sharpIdx = 0;
 
@@ -3821,7 +3812,6 @@
           }
         }, 58);
 
-        // Ketuk foto jika ingin langsung tajam
         photoPixelCanvas.onclick = () => {
           if (pixelAnimTimer) {
             clearInterval(pixelAnimTimer);
@@ -4165,7 +4155,6 @@
       }
     }
     document.getElementById("shakeJarBtn").addEventListener("click", shakeJar);
-
     /* =====================================================================
        FITUR "PESAN & KESAN" (WAJIB ISI, AUTO EMOJI, SANDI 365521, GOOGLE SHEET)
        ===================================================================== */
@@ -4190,15 +4179,6 @@
     let isAdminUnlocked = false;
     let editingId = null;
     let pendingDeleteId = null;
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
 
     function formatTimeNow() {
       try {
@@ -4292,12 +4272,17 @@
     async function sendToSheet(payload) {
       if (!hasRemoteSheet()) return true;
       try {
-        await fetch(CONFIG.feedbackApiUrl.trim(), {
+        const res = await fetch(CONFIG.feedbackApiUrl.trim(), {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        return true;
+        try {
+          const data = await res.json();
+          return data && data.ok !== false;
+        } catch (parseErr) {
+          return res.ok;
+        }
       } catch (e) {
         return false;
       }
@@ -4362,7 +4347,6 @@
         feedbackListEl.appendChild(card);
       });
 
-      // Bind aksi Edit / Hapus saat mode sandi terbuka
       feedbackListEl.querySelectorAll("[data-edit-id]").forEach(btn => {
         btn.addEventListener("click", () => {
           editingId = btn.dataset.editId;
@@ -4508,36 +4492,35 @@
     renderFeedbackList();
 
     /* =====================================================================
-       LOVE FLOWER 3D PINK MENYALA (100+ BAHASA "I LOVE YOU")
+       LOVE FLOWER 3D PINK MENYALA (PRE-RENDERED TEXTURE — RINGAN & HALUS)
        ===================================================================== */
     const LOVE_PHRASES = [
       "I Love You", "Aku Cinta Kamu", "Aku Sayang Kamu", "Love you Ibell",
-      "사랑합니다", "愛してる", "我爱你", "Je t'aime", "Te amo", "Ti amo",
-      "Ich liebe dich", "Eu te amo", "मैं तुमसे प्यार करता हूँ", "আমি তোমাকে ভালোবাসি",
+      "मैं तुमसे प्यार करता हूँ", "আমি তোমাকে ভালোবাসি", "Je t'aime", "Te amo",
+      "Eu te amo", "Ti amo", "Ich liebe dich", "愛してる", "사랑합니다", "我爱你",
       "أحبك", "Я тебя люблю", "ฉันรักคุณ", "Seni seviyorum", "Kocham cię",
       "Ik hou van jou", "Jag älskar dig", "Jeg elsker deg", "Jeg elsker dig",
       "Minä rakastan sinua", "Σ' αγαπώ", "Te iubesc", "Szeretlek", "Miluji tě",
       "Ľúbim ťa", "Volim te", "Обичам те", "Я тебе кохаю", "אני אוהב אותך",
       "دوستت دارم", "Anh yêu em", "Mahal kita", "Gihigugma tika", "Saya cinta awak",
-      "Aku tresno kowe", "Abdi bogoh ka anjeun", "Ndewo a hụrụ m gị n'anya",
-      "Naku penda", "Ek is lief vir jou", "Mo ni fe re", "Ngiyakuthanda",
-      "Aloha au ia 'oe", "Oku 'ofa atu", "Aroha ahau ki a koe", "Rohayhu",
-      "T'estimo", "Maite zaitut", "Quérote", "Tha gaol agam ort", "Tá grá agam duit",
-      "Rwy'n dy garu di", "Ég elska þig", "Ma armastan sind", "Es tevi mīlu",
-      "Aš tave myliu", "Ljubim te", "Te dua", "Ես քեզ սիրում եմ", "მიყვარხარ",
-      "Mən səni sevirəm", "Men seni sevaman", "Мен сені сүйемін", "Би чамд хайртай",
-      "म तिमीलाई माया गर्छु", "நான் உன்னை காதலிக்கிறேன்", "నేను నిన్ను ప్రేమిస్తున్నాను",
-      "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു", "मी तुझ्यावर प्रेम करतो",
-      "હું તને પ્રેમ કરું છું", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", "මම ඔයාට ආදරෙයි",
-      "ខ្ញុំស្រឡាញ់អ្នក", "ຂ້ອຍຮັກເຈົ້າ", "ချစ်တယ်", "Mi amas vin", "Te amo semper",
-      "Inħobbok", "Ech hunn dech gär", "Ik hâld fan dy", "Kuv hlub koj",
+      "Aku tresno kowe", "Abdi bogoh ka anjeun", "A hụrụ m gị n'anya", "Naku penda",
+      "Ek is lief vir jou", "Mo ni fe re", "Ngiyakuthanda", "Aloha au ia 'oe",
+      "Oku 'ofa atu", "Aroha ahau ki a koe", "Rohayhu", "T'estimo", "Maite zaitut",
+      "Quérote", "Tha gaol agam ort", "Tá grá agam duit", "Rwy'n dy garu di",
+      "Ég elska þig", "Ma armastan sind", "Es tevi mīlu", "Aš tave myliu", "Ljubim te",
+      "Te dua", "Ես քեզ սիրում եմ", "მიყვარხარ", "Mən səni sevirəm", "Men seni sevaman",
+      "Мен сені сүйемін", "Би чамд хайртай", "म तिमीलाई माया गर्छु", "நான் உன்னை காதலிக்கிறேன்",
+      "నేను నిన్ను ప్రేమిస్తున్నాను", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+      "मी तुझ्यावर प्रेम करतो", "હું તને પ્રેમ કરું છું", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+      "මම ඔයාට ආදරෙයි", "ខ្ញុំស្រឡាញ់អ្នក", "ຂ້ອຍຮັກເຈົ້າ", "ချစ်တယ်", "Mi amas vin",
+      "Te amo semper", "Inħobbok", "Ech hunn dech gär", "Ik hâld fan dy", "Kuv hlub koj",
       "Ndinokuda", "Ke a go rata", "Ndiyathanda", "Ke a u rata", "S'agapo",
-      "Ti vogghiu beni", "T'aimi", "M'akòrde", "Aishiteru", "Saranghae",
-      "Wo ai ni", "Phom rak khun", "Kulo tresno", "Inyong cinta rika",
-      "Kamek sayang kitak", "Beta cinta ose", "Ti amo tanto", "Je t'adore",
-      "Te quiero", "I love you so much", "Seni çok seviyorum", "Beni sev",
-      "S'agapao", "Mo nifẹ rẹ", "Mina rakastan sinua", "Ndiyakuthanda",
-      "Ofa atu", "Ua aloha au iā ʻoe", "Taim i' ngra leat", "Aimons-nous"
+      "Ti vogghiu beni", "T'aimi", "Aishiteru", "Saranghae", "Wo ai ni",
+      "Phom rak khun", "Kulo tresno", "Inyong cinta rika", "Kamek sayang kitak",
+      "Beta cinta ose", "Ti amo tanto", "Je t'adore", "Te quiero", "I love u so much",
+      "Seni çok seviyorum", "Beni sev", "S'agapao", "Mo nifẹ rẹ", "Ndiyakuthanda",
+      "Ofa atu", "Ua aloha au", "Taim i' ngra leat", "Aimons-nous", "Love You Always",
+      "Forever Yours", "Sayang Ibell", "Cinta Ibell"
     ];
 
     const flowerOverlay = document.getElementById("flowerOverlay");
@@ -4547,12 +4530,23 @@
 
     let flowerAnimId = null;
     let flowerStartTime = 0;
-    let flowerItems = [];
     let flowerDragging = false;
     let flowerLastX = 0;
     let flowerLastY = 0;
-    let userYaw = 0;
-    let userPitch = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let curTiltX = 0;
+    let curTiltY = 0;
+
+    let roseAssetsReady = false;
+    let roseRingLayers = [];
+    let roseFrontLipLayer = null;
+    let roseBudLayer = null;
+    let roseStemLayer = null;
+    let roseZoomLayer = null;
+    let assemblyParticles = [];
+    let twinkleDots = [];
+    let glowDotImg = null;
 
     function easeInOutCubic(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -4566,8 +4560,482 @@
       return Math.max(0, Math.min(1, v));
     }
 
+    function createTextAtlas(size, lineStep, fontMin, fontMax, colors, mixedStyle = false) {
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const g = c.getContext("2d");
+      g.textBaseline = "middle";
+      g.textAlign = "left";
+
+      let ptr = Math.floor(Math.random() * LOVE_PHRASES.length);
+      for (let y = lineStep * 0.5; y < size + lineStep; y += lineStep) {
+        let x = -Math.random() * 90;
+        while (x < size + 20) {
+          const phrase = LOVE_PHRASES[(ptr++) % LOVE_PHRASES.length];
+          const fs = fontMin + Math.random() * (fontMax - fontMin);
+          const isSerif = mixedStyle && Math.random() > 0.45;
+          const weight = Math.random() > 0.4 ? "700" : "600";
+          const family = isSerif
+            ? "'Playfair Display', Georgia, serif"
+            : "'Nunito', system-ui, -apple-system, sans-serif";
+          g.font = `${weight} ${fs.toFixed(1)}px ${family}`;
+          g.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+          g.fillText(phrase, x, y + (Math.random() - 0.5) * 1.4);
+          x += g.measureText(phrase).width + (mixedStyle ? 10 : 6);
+        }
+      }
+      return c;
+    }
+
+    function tracePetalPath(dest, cx, cy, theta, rIn, rOut, halfSpread, squashY, yShift, seed, ruffleAmp) {
+      const aL = theta - halfSpread;
+      const aR = theta + halfSpread;
+      const baseHalf = halfSpread * 0.44;
+      const pt = (ang, r) => [
+        cx + Math.cos(ang) * r,
+        cy + Math.sin(ang) * r * squashY + yShift * (r / rOut)
+      ];
+
+      const pStart = pt(theta - baseHalf, rIn);
+      const pMidL = pt(aL - 0.04, rIn + (rOut - rIn) * 0.56);
+      const pTopL = pt(aL, rOut * 0.86);
+      const pMidR = pt(aR + 0.04, rIn + (rOut - rIn) * 0.56);
+      const pEnd = pt(theta + baseHalf, rIn);
+
+      dest.beginPath();
+      dest.moveTo(pStart[0], pStart[1]);
+      dest.quadraticCurveTo(pMidL[0], pMidL[1], pTopL[0], pTopL[1]);
+
+      const steps = 20;
+      for (let i = 1; i <= steps; i++) {
+        const u = i / steps;
+        const ang = aL + (aR - aL) * u;
+        const dome = Math.sin(u * Math.PI);
+        const ripple = ruffleAmp * (
+          Math.sin(u * Math.PI * 3 + seed) +
+          0.42 * Math.sin(u * Math.PI * 5 + seed * 1.8)
+        );
+        const heartDip = -0.05 * Math.exp(-Math.pow((u - 0.5) / 0.14, 2));
+        const rEdge = rOut * (0.86 + 0.14 * dome + ripple + heartDip);
+        const pe = pt(ang, rEdge);
+        dest.lineTo(pe[0], pe[1]);
+      }
+
+      dest.quadraticCurveTo(pMidR[0], pMidR[1], pEnd[0], pEnd[1]);
+      dest.closePath();
+    }
+
+    function paintTexturedShape(destCtx, tmpCanvas, atlas, drawPathFn, opt) {
+      const w = destCtx.canvas.width;
+      const h = destCtx.canvas.height;
+      const tCtx = tmpCanvas.getContext("2d");
+
+      destCtx.save();
+      destCtx.shadowColor = opt.shadowColor || "rgba(6, 0, 4, 0.94)";
+      destCtx.shadowBlur = opt.shadowBlur || 16;
+      destCtx.shadowOffsetY = opt.shadowY || 3;
+      drawPathFn(destCtx);
+      destCtx.fillStyle = opt.backFill || "#18020b";
+      destCtx.fill();
+      destCtx.restore();
+
+      tCtx.save();
+      tCtx.globalCompositeOperation = "source-over";
+      tCtx.clearRect(0, 0, w, h);
+      tCtx.translate(w / 2, h / 2);
+      tCtx.rotate(opt.textRot || 0);
+      tCtx.drawImage(atlas, -atlas.width / 2, -atlas.height / 2);
+      tCtx.restore();
+
+      if (opt.secondPass !== false) {
+        tCtx.save();
+        tCtx.globalCompositeOperation = "source-over";
+        tCtx.globalAlpha = 0.55;
+        tCtx.translate(w / 2, h / 2);
+        tCtx.rotate((opt.textRot || 0) + 0.12);
+        tCtx.drawImage(atlas, -atlas.width / 2 + 24, -atlas.height / 2 - 18);
+        tCtx.restore();
+      }
+
+      tCtx.save();
+      tCtx.globalCompositeOperation = "source-in";
+      tCtx.fillStyle = opt.buildGrad(tCtx);
+      tCtx.fillRect(0, 0, w, h);
+      tCtx.restore();
+
+      destCtx.save();
+      drawPathFn(destCtx);
+      destCtx.clip();
+
+      destCtx.fillStyle = opt.innerTint || "rgba(48, 4, 22, 0.92)";
+      destCtx.fillRect(0, 0, w, h);
+      destCtx.drawImage(tmpCanvas, 0, 0);
+
+      drawPathFn(destCtx);
+      destCtx.strokeStyle = opt.rimColor || "rgba(255, 220, 236, 0.42)";
+      destCtx.lineWidth = opt.rimWidth || 1.6;
+      destCtx.stroke();
+      destCtx.restore();
+    }
+
+    function makeFlyingPhraseSprite(text, color) {
+      const c = document.createElement("canvas");
+      const g = c.getContext("2d");
+      const font = "700 13px 'Nunito', system-ui, sans-serif";
+      g.font = font;
+      const w = Math.ceil(g.measureText(text).width + 10);
+      const h = 20;
+      c.width = w;
+      c.height = h;
+      g.font = font;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillStyle = color;
+      g.fillText(text, w / 2, h / 2);
+      return { canvas: c, w, h };
+    }
+
+    function ensureRoseAssets() {
+      if (roseAssetsReady) return;
+      roseAssetsReady = true;
+
+      glowDotImg = document.createElement("canvas");
+      glowDotImg.width = 24;
+      glowDotImg.height = 24;
+      const gd = glowDotImg.getContext("2d");
+      const gr = gd.createRadialGradient(12, 12, 1, 12, 12, 12);
+      gr.addColorStop(0, "rgba(255, 240, 248, 0.95)");
+      gr.addColorStop(0.45, "rgba(255, 102, 174, 0.5)");
+      gr.addColorStop(1, "rgba(255, 70, 145, 0)");
+      gd.fillStyle = gr;
+      gd.fillRect(0, 0, 24, 24);
+
+      const whiteAtlasPink = createTextAtlas(820, 10.5, 7.2, 10.5, ["#ffffff", "#fff2f8", "#ffe0ee"]);
+      const whiteAtlasGreen = createTextAtlas(640, 10.5, 7.2, 10.2, ["#e8fff2", "#c8ffdf", "#ffffff"]);
+
+      const HEAD_SIZE = 620;
+      const CX = HEAD_SIZE / 2;
+      const CY = HEAD_SIZE / 2;
+      const tmp = document.createElement("canvas");
+      tmp.width = HEAD_SIZE;
+      tmp.height = HEAD_SIZE;
+
+      const ringSpecs = [
+        { count: 9, rIn: 94,  rOut: 274, spread: 0.56, offset: 0.10, ruffle: 0.048, squashY: 0.80, yShift: 18, depthScale: 1.12, baseL: 28, tipL: 92 },
+        { count: 8, rIn: 74,  rOut: 232, spread: 0.62, offset: 0.48, ruffle: 0.044, squashY: 0.79, yShift: 14, depthScale: 1.00, baseL: 26, tipL: 90 },
+        { count: 7, rIn: 52,  rOut: 190, spread: 0.68, offset: 0.90, ruffle: 0.040, squashY: 0.78, yShift: 10, depthScale: 0.88, baseL: 22, tipL: 86 },
+        { count: 6, rIn: 34,  rOut: 148, spread: 0.76, offset: 0.35, ruffle: 0.036, squashY: 0.78, yShift: 5,  depthScale: 0.72, baseL: 18, tipL: 84 },
+        { count: 5, rIn: 16,  rOut: 106, spread: 0.86, offset: 1.05, ruffle: 0.030, squashY: 0.78, yShift: 2,  depthScale: 0.55, baseL: 16, tipL: 80 },
+        { count: 5, rIn: 4,   rOut: 66,  spread: 0.96, offset: 0.25, ruffle: 0.022, squashY: 0.80, yShift: 0,  depthScale: 0.38, baseL: 14, tipL: 78 }
+      ];
+
+      roseRingLayers = ringSpecs.map((spec, rIdx) => {
+        const layer = document.createElement("canvas");
+        layer.width = HEAD_SIZE;
+        layer.height = HEAD_SIZE;
+        const lCtx = layer.getContext("2d");
+
+        for (let p = 0; p < spec.count; p++) {
+          const theta = spec.offset + (p / spec.count) * Math.PI * 2;
+          const seed = rIdx * 3.1 + p * 1.7;
+          const drawFn = c => tracePetalPath(
+            c, CX, CY, theta, spec.rIn, spec.rOut, spec.spread,
+            spec.squashY, spec.yShift, seed, spec.ruffle
+          );
+
+          const x0 = CX + Math.cos(theta) * spec.rIn * 0.7;
+          const y0 = CY + Math.sin(theta) * spec.rIn * 0.7 * spec.squashY;
+          const x1 = CX + Math.cos(theta) * spec.rOut;
+          const y1 = CY + Math.sin(theta) * spec.rOut * spec.squashY + spec.yShift;
+          const hue = 336 + ((p + rIdx) % 3) * 3;
+
+          paintTexturedShape(lCtx, tmp, whiteAtlasPink, drawFn, {
+            shadowBlur: 18,
+            shadowY: 4,
+            backFill: "#1a020c",
+            innerTint: `rgba(${rIdx >= 4 ? 40 : 58}, 5, 26, 0.92)`,
+            textRot: theta * 0.22 + (p % 2 === 0 ? 0.14 : -0.14),
+            rimColor: `hsla(${hue - 6}, 100%, ${Math.min(96, spec.tipL + 4)}%, ${rIdx === 0 ? 0.56 : 0.42})`,
+            rimWidth: 1.5,
+            buildGrad: tCtx => {
+              const g = tCtx.createLinearGradient(x0, y0, x1, y1);
+              g.addColorStop(0.00, `hsl(${hue + 4}, 88%, ${spec.baseL}%)`);
+              g.addColorStop(0.46, `hsl(${hue}, 96%, ${52 + rIdx * 2}%)`);
+              g.addColorStop(0.84, `hsl(${hue - 4}, 100%, ${74 + (rIdx === 0 ? 4 : 0)}%)`);
+              g.addColorStop(1.00, `hsl(${hue - 8}, 100%, ${spec.tipL}%)`);
+              return g;
+            }
+          });
+        }
+
+        if (rIdx === 5) {
+          const coreG = lCtx.createRadialGradient(CX, CY, 2, CX, CY, 28);
+          coreG.addColorStop(0, "rgba(22, 1, 10, 0.92)");
+          coreG.addColorStop(0.55, "rgba(110, 12, 54, 0.45)");
+          coreG.addColorStop(1, "rgba(110, 12, 54, 0)");
+          lCtx.fillStyle = coreG;
+          lCtx.beginPath();
+          lCtx.arc(CX, CY, 28, 0, Math.PI * 2);
+          lCtx.fill();
+        }
+
+        return { canvas: layer, size: HEAD_SIZE, depthScale: spec.depthScale, rIdx };
+      });
+
+      roseFrontLipLayer = document.createElement("canvas");
+      roseFrontLipLayer.width = HEAD_SIZE;
+      roseFrontLipLayer.height = HEAD_SIZE;
+      const fLipCtx = roseFrontLipLayer.getContext("2d");
+      [Math.PI / 2 - 0.56, Math.PI / 2 + 0.56, Math.PI / 2].forEach((theta, idx) => {
+        const drawFn = c => tracePetalPath(
+          c, CX, CY + 24, theta, 86, idx === 2 ? 236 : 244, 0.58, 0.70, 22, idx * 2.4 + 9, 0.042
+        );
+        paintTexturedShape(fLipCtx, tmp, whiteAtlasPink, drawFn, {
+          shadowBlur: 20,
+          shadowY: -2,
+          backFill: "#1a020c",
+          innerTint: "rgba(56, 6, 26, 0.90)",
+          textRot: (idx - 1) * 0.16,
+          rimColor: "rgba(255, 226, 240, 0.52)",
+          rimWidth: 1.8,
+          buildGrad: tCtx => {
+            const g = tCtx.createLinearGradient(CX, CY + 82, CX, CY + 220);
+            g.addColorStop(0.0, "#700e3a");
+            g.addColorStop(0.48, "#ea4d8e");
+            g.addColorStop(0.85, "#ffb4d4");
+            g.addColorStop(1.0, "#fff2f8");
+            return g;
+          }
+        });
+      });
+
+      const BUD_S = 460;
+      roseBudLayer = document.createElement("canvas");
+      roseBudLayer.width = BUD_S;
+      roseBudLayer.height = BUD_S;
+      const bCtx = roseBudLayer.getContext("2d");
+      const bTmp = document.createElement("canvas");
+      bTmp.width = BUD_S;
+      bTmp.height = BUD_S;
+
+      const budPetals = [
+        { draw: c => { c.beginPath(); c.moveTo(230, 355); c.bezierCurveTo(105, 345, 95, 165, 195, 88); c.bezierCurveTo(222, 68, 255, 68, 282, 92); c.bezierCurveTo(360, 168, 355, 340, 230, 355); c.closePath(); }, y0: 350, y1: 80, c0: "#630b32", c1: "#f15698", c2: "#ffe8f2" },
+        { draw: c => { c.beginPath(); c.moveTo(230, 360); c.bezierCurveTo(122, 348, 128, 165, 224, 108); c.bezierCurveTo(278, 162, 272, 318, 230, 360); c.closePath(); }, y0: 355, y1: 112, c0: "#4c0625", c1: "#ff69a8", c2: "#ffdbe9" },
+        { draw: c => { c.beginPath(); c.moveTo(232, 360); c.bezierCurveTo(338, 346, 336, 168, 240, 108); c.bezierCurveTo(188, 164, 196, 318, 232, 360); c.closePath(); }, y0: 355, y1: 112, c0: "#540829", c1: "#f75e9d", c2: "#ffe9f3" }
+      ];
+      budPetals.forEach((bp, i) => {
+        paintTexturedShape(bCtx, bTmp, whiteAtlasPink, bp.draw, {
+          shadowBlur: 16,
+          textRot: (i - 1) * 0.14,
+          backFill: "#1a020c",
+          innerTint: "rgba(56, 6, 26, 0.92)",
+          rimColor: "rgba(255, 228, 240, 0.50)",
+          buildGrad: tCtx => {
+            const g = tCtx.createLinearGradient(0, bp.y0, 0, bp.y1);
+            g.addColorStop(0.0, bp.c0);
+            g.addColorStop(0.55, bp.c1);
+            g.addColorStop(1.0, bp.c2);
+            return g;
+          }
+        });
+      });
+
+      const STEM_W = 500;
+      const STEM_H = 560;
+      roseStemLayer = document.createElement("canvas");
+      roseStemLayer.width = STEM_W;
+      roseStemLayer.height = STEM_H;
+      const sCtx = roseStemLayer.getContext("2d");
+      const sTmp = document.createElement("canvas");
+      sTmp.width = STEM_W;
+      sTmp.height = STEM_H;
+
+      const stemPath = c => {
+        c.beginPath();
+        c.moveTo(239, 98);
+        c.quadraticCurveTo(220, 260, 244, 520);
+        c.lineTo(260, 520);
+        c.quadraticCurveTo(238, 260, 261, 98);
+        c.closePath();
+      };
+      paintTexturedShape(sCtx, sTmp, whiteAtlasGreen, stemPath, {
+        shadowBlur: 10,
+        backFill: "#04160e",
+        innerTint: "rgba(10, 44, 28, 0.95)",
+        rimColor: "rgba(128, 240, 180, 0.36)",
+        rimWidth: 1.2,
+        buildGrad: tCtx => {
+          const g = tCtx.createLinearGradient(220, 98, 265, 520);
+          g.addColorStop(0.0, "#4ce699");
+          g.addColorStop(0.45, "#23a867");
+          g.addColorStop(1.0, "#0e4d2f");
+          return g;
+        }
+      });
+
+      const sepals = [
+        c => { c.beginPath(); c.moveTo(240, 108); c.quadraticCurveTo(188, 128, 152, 168); c.quadraticCurveTo(200, 160, 248, 126); c.closePath(); },
+        c => { c.beginPath(); c.moveTo(260, 108); c.quadraticCurveTo(312, 128, 348, 166); c.quadraticCurveTo(300, 158, 252, 126); c.closePath(); },
+        c => { c.beginPath(); c.moveTo(244, 114); c.quadraticCurveTo(224, 164, 206, 206); c.quadraticCurveTo(240, 174, 254, 126); c.closePath(); },
+        c => { c.beginPath(); c.moveTo(254, 114); c.quadraticCurveTo(276, 160, 294, 200); c.quadraticCurveTo(260, 170, 248, 126); c.closePath(); }
+      ];
+      sepals.forEach((fn, i) => {
+        paintTexturedShape(sCtx, sTmp, whiteAtlasGreen, fn, {
+          shadowBlur: 10,
+          textRot: i % 2 === 0 ? -0.35 : 0.35,
+          backFill: "#04160e",
+          innerTint: "rgba(12, 52, 34, 0.94)",
+          rimColor: "rgba(148, 248, 196, 0.4)",
+          rimWidth: 1.1,
+          buildGrad: tCtx => {
+            const g = tCtx.createLinearGradient(150, 110, 350, 200);
+            g.addColorStop(0.0, "#1c8a56");
+            g.addColorStop(0.5, "#4ce699");
+            g.addColorStop(1.0, "#1f9960");
+            return g;
+          }
+        });
+      });
+
+      const leafDefs = [
+        {
+          fn: c => {
+            c.beginPath();
+            c.moveTo(234, 266);
+            c.bezierCurveTo(175, 224, 96, 226, 46, 286);
+            c.bezierCurveTo(106, 336, 186, 326, 234, 266);
+            c.closePath();
+          },
+          x0: 234, y0: 266, x1: 46, y1: 286, rot: -0.18
+        },
+        {
+          fn: c => {
+            c.beginPath();
+            c.moveTo(244, 334);
+            c.bezierCurveTo(312, 282, 396, 282, 452, 340);
+            c.bezierCurveTo(394, 392, 308, 386, 244, 334);
+            c.closePath();
+          },
+          x0: 244, y0: 334, x1: 452, y1: 340, rot: 0.16
+        }
+      ];
+      leafDefs.forEach(lf => {
+        paintTexturedShape(sCtx, sTmp, whiteAtlasGreen, lf.fn, {
+          shadowBlur: 12,
+          textRot: lf.rot,
+          backFill: "#04160e",
+          innerTint: "rgba(10, 48, 30, 0.94)",
+          rimColor: "rgba(170, 255, 212, 0.48)",
+          rimWidth: 1.4,
+          buildGrad: tCtx => {
+            const g = tCtx.createLinearGradient(lf.x0, lf.y0, lf.x1, lf.y1);
+            g.addColorStop(0.0, "#115e3a");
+            g.addColorStop(0.55, "#2ecc7d");
+            g.addColorStop(1.0, "#b8ffdb");
+            return g;
+          }
+        });
+      });
+
+      const ZOOM_S = 540;
+      const zRaw = createTextAtlas(ZOOM_S, 28, 17, 23, [
+        "#fff2f8", "#ff99c6", "#ff66a6", "#d8f5ff", "#ffd4e7", "#f26da2", "#ffe6f0"
+      ], true);
+      roseZoomLayer = document.createElement("canvas");
+      roseZoomLayer.width = ZOOM_S;
+      roseZoomLayer.height = ZOOM_S;
+      const zCtx = roseZoomLayer.getContext("2d");
+
+      const zBg = zCtx.createRadialGradient(ZOOM_S / 2, ZOOM_S / 2, 10, ZOOM_S / 2, ZOOM_S / 2, ZOOM_S / 2);
+      zBg.addColorStop(0.0, "rgba(138, 18, 66, 0.86)");
+      zBg.addColorStop(0.55, "rgba(74, 8, 34, 0.82)");
+      zBg.addColorStop(1.0, "rgba(18, 2, 10, 0.0)");
+      zCtx.fillStyle = zBg;
+      zCtx.fillRect(0, 0, ZOOM_S, ZOOM_S);
+
+      zCtx.save();
+      zCtx.translate(ZOOM_S / 2, ZOOM_S / 2);
+      zCtx.rotate(-0.06);
+      zCtx.drawImage(zRaw, -ZOOM_S / 2, -ZOOM_S / 2);
+      zCtx.restore();
+
+      zCtx.save();
+      zCtx.globalCompositeOperation = "destination-in";
+      const zMask = zCtx.createRadialGradient(ZOOM_S / 2, ZOOM_S / 2, ZOOM_S * 0.16, ZOOM_S / 2, ZOOM_S / 2, ZOOM_S * 0.50);
+      zMask.addColorStop(0.0, "rgba(0,0,0,1)");
+      zMask.addColorStop(0.68, "rgba(0,0,0,0.92)");
+      zMask.addColorStop(1.0, "rgba(0,0,0,0)");
+      zCtx.fillStyle = zMask;
+      zCtx.fillRect(0, 0, ZOOM_S, ZOOM_S);
+      zCtx.restore();
+
+      const samplePink = [
+        "I Love You", "Aku Cinta Kamu", "Love you Ibell", "사랑합니다",
+        "愛してる", "Je t'aime", "Ich liebe dich", "Ti amo", "Eu te amo",
+        "我爱你", "Te amo", "Seni seviyorum", "Mahal kita", "أحبك",
+        "আমি তোমাকে ভালোবাসি", "मैं तुमसे प्यार करता हूँ"
+      ];
+      const pinkSprites = samplePink.map((t, i) =>
+        makeFlyingPhraseSprite(t, i % 3 === 0 ? "#ffe0ee" : (i % 3 === 1 ? "#ff82b8" : "#ff5a9e"))
+      );
+      const greenSprites = ["I Love You", "Aku Sayang Kamu", "Je t'aime", "Te amo", "사랑합니다"].map(t =>
+        makeFlyingPhraseSprite(t, "#63f0aa")
+      );
+
+      assemblyParticles = [];
+      const pickFromLayer = (layerCanvas, worldScale, offsetY, step, spritePool, maxCount) => {
+        const lx = layerCanvas.getContext("2d");
+        const lw = layerCanvas.width;
+        const lh = layerCanvas.height;
+        const data = lx.getImageData(0, 0, lw, lh).data;
+        const cands = [];
+        for (let y = 0; y < lh; y += step) {
+          for (let x = 0; x < lw; x += step) {
+            if (data[(y * lw + x) * 4 + 3] > 140) {
+              cands.push({
+                tx: (x - lw / 2) * worldScale,
+                ty: (y - lh / 2) * worldScale + offsetY
+              });
+            }
+          }
+        }
+        for (let i = cands.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cands[i], cands[j]] = [cands[j], cands[i]];
+        }
+        cands.slice(0, maxCount).forEach(pt => {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = 180 + Math.random() * 240;
+          assemblyParticles.push({
+            sprite: spritePool[Math.floor(Math.random() * spritePool.length)],
+            sx: Math.cos(ang) * dist,
+            sy: Math.sin(ang) * dist + (Math.random() - 0.5) * 140,
+            tx: pt.tx,
+            ty: pt.ty,
+            delay: Math.random() * 0.45,
+            scale: 0.62 + Math.random() * 0.46
+          });
+        });
+      };
+
+      pickFromLayer(roseBudLayer, 0.46, -68, 22, pinkSprites, 82);
+      pickFromLayer(roseStemLayer, 0.52, 86, 26, greenSprites, 34);
+
+      twinkleDots = [];
+      for (let i = 0; i < 18; i++) {
+        twinkleDots.push({
+          x: (Math.random() - 0.5) * 320,
+          y: -150 + Math.random() * 340,
+          size: 8 + Math.random() * 14,
+          speed: 0.5 + Math.random() * 0.85,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
     function resizeFlowerCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = window.innerWidth;
       const h = window.innerHeight;
       flowerCanvas.width = Math.floor(w * dpr);
@@ -4577,277 +5045,156 @@
       fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function buildFlowerParticles() {
-      flowerItems = [];
-      let phraseIdx = 0;
-      const nextPhrase = () => LOVE_PHRASES[(phraseIdx++) % LOVE_PHRASES.length];
-
-      const rings = [
-        { count: 5,  rBase: 14, hMax: 68, openAng: 0.34, rows: 6, cols: 2, hue: 342, lBase: 64 },
-        { count: 6,  rBase: 24, hMax: 84, openAng: 0.54, rows: 7, cols: 2, hue: 340, lBase: 67 },
-        { count: 7,  rBase: 34, hMax: 98, openAng: 0.78, rows: 7, cols: 2, hue: 338, lBase: 70 },
-        { count: 8,  rBase: 44, hMax: 112, openAng: 1.04, rows: 7, cols: 2, hue: 336, lBase: 72 },
-        { count: 9,  rBase: 54, hMax: 122, openAng: 1.28, rows: 6, cols: 2, hue: 335, lBase: 74 },
-        { count: 10, rBase: 62, hMax: 128, openAng: 1.48, rows: 5, cols: 2, hue: 334, lBase: 76 }
-      ];
-
-      rings.forEach((ring, ringIdx) => {
-        const angleOffset = ringIdx * 0.42;
-        for (let p = 0; p < ring.count; p++) {
-          const phi = angleOffset + (p / ring.count) * Math.PI * 2;
-          for (let r = 0; r < ring.rows; r++) {
-            const v = (r + 0.5) / ring.rows;
-            for (let c = 0; c < ring.cols; c++) {
-              const u = ring.cols === 1 ? 0 : (c === 0 ? -0.45 : 0.45);
-              const randAngle = Math.random() * Math.PI * 2;
-              const randDist = 180 + Math.random() * 240;
-              flowerItems.push({
-                type: "petal",
-                text: nextPhrase(),
-                ringIdx,
-                phi,
-                u,
-                v,
-                rBase: ring.rBase,
-                hMax: ring.hMax,
-                openAng: ring.openAng,
-                hue: ring.hue + (Math.random() * 6 - 3),
-                lightness: Math.min(92, ring.lBase + v * 16 + (Math.random() * 5 - 2)),
-                baseSize: 6.4 + v * 2.2 + ringIdx * 0.18,
-                sx: Math.cos(randAngle) * randDist,
-                sy: (Math.random() - 0.5) * 380,
-                sz: Math.sin(randAngle) * randDist,
-                delay: Math.random() * 0.25
-              });
-            }
-          }
-        }
-      });
-
-      for (let i = 0; i < 24; i++) {
-        const t = i / 23;
-        const y = 34 + t * 175;
-        const x = Math.sin(t * 2.2) * 8;
-        const z = Math.cos(t * 1.8) * 5;
-        flowerItems.push({
-          type: "stem",
-          text: nextPhrase(),
-          tx: x,
-          ty: y,
-          tz: z,
-          baseSize: 6.8,
-          hue: 142 + (Math.random() * 10 - 5),
-          lightness: 52 + (1 - t) * 14,
-          sx: (Math.random() - 0.5) * 340,
-          sy: 60 + Math.random() * 260,
-          sz: (Math.random() - 0.5) * 260,
-          delay: 0.1 + Math.random() * 0.25
-        });
-      }
-
-      [-1, 1].forEach((side, sIdx) => {
-        const attachY = sIdx === 0 ? 105 : 142;
-        for (let i = 0; i < 16; i++) {
-          const v = (i % 8 + 1) / 8;
-          const u = i < 8 ? -0.35 : 0.35;
-          const len = 68;
-          const width = Math.sin(v * Math.PI) * 22;
-          const tx = side * (10 + v * len);
-          const ty = attachY - Math.sin(v * Math.PI * 0.75) * 18 + u * width * 0.65;
-          const tz = side * 10 + u * width;
-          flowerItems.push({
-            type: "leaf",
-            text: nextPhrase(),
-            side,
-            tx,
-            ty,
-            tz,
-            baseSize: 6.6 + Math.sin(v * Math.PI) * 1.6,
-            hue: 138 + (Math.random() * 12 - 6),
-            lightness: 54 + Math.sin(v * Math.PI) * 16,
-            sx: side * (160 + Math.random() * 180),
-            sy: attachY + (Math.random() - 0.5) * 200,
-            sz: (Math.random() - 0.5) * 240,
-            delay: 0.15 + Math.random() * 0.25
-          });
-        }
-      });
-
-      for (let i = 0; i < 28; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const rad = 175 + Math.random() * 190;
-        flowerItems.push({
-          type: "ambient",
-          text: nextPhrase(),
-          tx: Math.cos(ang) * rad,
-          ty: (Math.random() - 0.5) * 340,
-          tz: Math.sin(ang) * rad - 80,
-          baseSize: 7.5 + Math.random() * 2.5,
-          driftSpeed: 0.35 + Math.random() * 0.45,
-          phase: Math.random() * Math.PI * 2
-        });
-      }
-    }
-
     function renderFlowerFrame(now) {
       if (!flowerOverlay.classList.contains("open")) {
         flowerAnimId = null;
         return;
       }
 
-      const elapsed = (now - flowerStartTime) / 1000;
+      const t = (now - flowerStartTime) / 1000;
       const w = window.innerWidth;
       const h = window.innerHeight;
       const cx = w / 2;
-      const cy = h * 0.47;
+      const cy = h * 0.48;
+
+      curTiltX += (targetTiltX - curTiltX) * 0.12;
+      curTiltY += (targetTiltY - curTiltY) * 0.12;
+
+      const baseScale = Math.min(w / 340, h / 590);
+
+      const budIn = easeOutCubic(clamp01((t - 1.2) / 1.4));
+      const bloom = easeInOutCubic(clamp01((t - 2.5) / 3.4));
+      const stemIn = easeOutCubic(clamp01((t - 0.8) / 1.8));
+
+      let zoom = 1.0;
+      let camShiftY = 0;
+      let zoomTextAlpha = 0;
+
+      if (t > 6.4 && t < 12.8) {
+        const zIn = easeInOutCubic(clamp01((t - 6.4) / 1.9));
+        const zOut = easeInOutCubic(clamp01((t - 10.6) / 2.2));
+        const wave = zIn * (1 - zOut);
+        zoom = 1.0 + wave * 2.15;
+        camShiftY = wave * 58;
+        zoomTextAlpha = clamp01((wave - 0.35) / 0.55);
+      }
+
+      if (t > 2.8) flowerCaption.classList.add("show");
+
+      const swayRot = Math.sin(t * 0.65) * 0.035 + curTiltX * 0.08;
+      const swayY = Math.sin(t * 0.9) * 4;
 
       fCtx.clearRect(0, 0, w, h);
 
-      const gatherProg = easeOutCubic(clamp01(elapsed / 4.2));
-      const bloomProg = easeInOutCubic(clamp01((elapsed - 3.6) / 6.4));
-
-      let zoomFactor = 1.0;
-      let camShiftY = 0;
-      let autoPitch = -0.34 - bloomProg * 0.42;
-
-      if (elapsed > 11.0 && elapsed <= 18.2) {
-        const zIn = easeInOutCubic(clamp01((elapsed - 11.0) / 2.4));
-        const zOut = easeInOutCubic(clamp01((elapsed - 15.8) / 2.4));
-        const zoomWave = zIn * (1 - zOut);
-        zoomFactor = 1.0 + zoomWave * 1.48;
-        camShiftY = zoomWave * 42;
-        autoPitch = -0.76 - zoomWave * 0.24;
-      } else if (elapsed > 18.2) {
-        const settle = easeInOutCubic(clamp01((elapsed - 18.2) / 2.2));
-        autoPitch = -0.76 + settle * 0.28;
-      }
-
-      if (elapsed > 5.0) flowerCaption.classList.add("show");
-
-      const glowRadius = Math.min(w, h) * (0.28 + bloomProg * 0.16) * Math.min(1.5, zoomFactor);
-      const roseGlow = fCtx.createRadialGradient(
-        cx, cy - 35 + camShiftY * 0.5, 8,
-        cx, cy - 20 + camShiftY * 0.5, glowRadius
+      const haloR = Math.min(w, h) * (0.28 + bloom * 0.16) * Math.min(1.5, zoom);
+      const halo = fCtx.createRadialGradient(
+        cx + curTiltX * 14, cy + (-56 + camShiftY * 0.4) * baseScale, 6,
+        cx + curTiltX * 14, cy + (-56 + camShiftY * 0.4) * baseScale, haloR
       );
-      roseGlow.addColorStop(0, `rgba(255, 92, 160, ${(0.24 * gatherProg).toFixed(3)})`);
-      roseGlow.addColorStop(0.55, `rgba(230, 56, 128, ${(0.10 * gatherProg).toFixed(3)})`);
-      roseGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-      fCtx.fillStyle = roseGlow;
+      halo.addColorStop(0, `rgba(255, 68, 146, ${(0.34 * Math.max(budIn * 0.7, bloom)).toFixed(3)})`);
+      halo.addColorStop(0.5, `rgba(180, 24, 90, ${(0.12 * Math.max(budIn * 0.7, bloom)).toFixed(3)})`);
+      halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+      fCtx.fillStyle = halo;
       fCtx.fillRect(0, 0, w, h);
 
-      const yaw = elapsed * 0.38 + userYaw;
-      const pitch = Math.max(-1.35, Math.min(0.45, autoPitch + userPitch));
+      if (t < 3.2) {
+        const fadeOutP = 1 - easeOutCubic(clamp01((t - 2.0) / 1.1));
+        for (let i = 0; i < assemblyParticles.length; i++) {
+          const p = assemblyParticles[i];
+          const prog = easeOutCubic(clamp01((t - p.delay) / 1.8));
+          const px = cx + (p.sx + (p.tx - p.sx) * prog) * baseScale;
+          const py = cy + (p.sy + (p.ty - p.sy) * prog + swayY) * baseScale;
+          const alpha = (0.2 + 0.8 * prog) * fadeOutP;
+          if (alpha < 0.03) continue;
 
-      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-
-      const baseScale = Math.min(w / 370, h / 670) * 1.08 * zoomFactor;
-      const fov = 560;
-      const projected = [];
-
-      for (let i = 0; i < flowerItems.length; i++) {
-        const it = flowerItems[i];
-        let x, y, z, alpha = 1, rot2D = 0;
-
-        if (it.type === "ambient") {
-          x = it.tx + Math.sin(elapsed * it.driftSpeed + it.phase) * 14;
-          y = it.ty + Math.cos(elapsed * it.driftSpeed * 0.8 + it.phase) * 12;
-          z = it.tz;
-          alpha = 0.22 * (1 - clamp01((zoomFactor - 1.1) / 1.2));
-        } else {
-          const pGather = easeOutCubic(clamp01((elapsed - it.delay * 2.2) / 3.8));
-          let tx, ty, tz;
-
-          if (it.type === "petal") {
-            const budOpen = 0.16 + (it.ringIdx / 5) * 0.14;
-            const curOpen = budOpen + (it.openAng - budOpen) * bloomProg;
-            const cupCurve = Math.sin(it.v * Math.PI * 0.85);
-            const curlOut = Math.pow(it.v, 2.1) * 26 * bloomProg;
-
-            const radial = (it.rBase * (0.48 + 0.52 * bloomProg)) + it.v * it.hMax * Math.sin(curOpen) + curlOut;
-            const height = -10 - it.v * it.hMax * Math.cos(curOpen) + Math.pow(it.v, 2.4) * 24 * bloomProg;
-
-            const petalSpread = it.u * (0.28 + 0.42 * cupCurve) * (0.65 + 0.35 * bloomProg);
-            const a = it.phi + petalSpread;
-
-            tx = Math.cos(a) * radial;
-            tz = Math.sin(a) * radial;
-            ty = height - 18;
-            rot2D = Math.sin(a - yaw) * 0.28;
-          } else {
-            tx = it.tx;
-            ty = it.ty - 14;
-            tz = it.tz;
-            if (it.type === "leaf") rot2D = it.side * -0.25;
-          }
-
-          x = it.sx + (tx - it.sx) * pGather;
-          y = it.sy + (ty - it.sy) * pGather;
-          z = it.sz + (tz - it.sz) * pGather;
-          alpha = 0.25 + 0.75 * pGather;
+          const dw = p.sprite.w * p.scale * baseScale * 0.85;
+          const dh = p.sprite.h * p.scale * baseScale * 0.85;
+          fCtx.globalAlpha = alpha;
+          fCtx.drawImage(p.sprite.canvas, px - dw / 2, py - dh / 2, dw, dh);
         }
-
-        const x1 = x * cosY - z * sinY;
-        const z1 = x * sinY + z * cosY;
-        const y2 = y * cosP - z1 * sinP;
-        const z2 = y * sinP + z1 * cosP;
-
-        const depth = fov + z2;
-        if (depth < 70) continue;
-
-        const persp = (fov / depth) * baseScale;
-        const sx = cx + x1 * persp;
-        const sy = cy + (y2 + camShiftY * 0.55) * persp;
-
-        if (sx < -140 || sx > w + 140 || sy < -80 || sy > h + 80) continue;
-
-        const depthNorm = clamp01((z2 + 160) / 320);
-        const fontSize = Math.max(5.2, it.baseSize * persp * 1.05);
-
-        let color;
-        if (it.type === "ambient") {
-          color = `rgba(255, 195, 220, ${alpha.toFixed(3)})`;
-        } else if (it.type === "petal") {
-          const lit = Math.min(95, it.lightness - 18 + depthNorm * 28);
-          const aOut = alpha * (0.38 + depthNorm * 0.62);
-          color = `hsla(${it.hue.toFixed(0)}, 96%, ${lit.toFixed(0)}%, ${aOut.toFixed(3)})`;
-        } else {
-          const lit = Math.min(82, it.lightness - 14 + depthNorm * 22);
-          const aOut = alpha * (0.42 + depthNorm * 0.58);
-          color = `hsla(${it.hue.toFixed(0)}, 58%, ${lit.toFixed(0)}%, ${aOut.toFixed(3)})`;
-        }
-
-        projected.push({
-          text: it.text,
-          sx,
-          sy,
-          z: z2,
-          fontSize,
-          color,
-          rot2D,
-          highlight: it.type === "petal" && depthNorm > 0.72 && zoomFactor > 1.3
-        });
+        fCtx.globalAlpha = 1;
       }
 
-      projected.sort((a, b) => a.z - b.z);
+      fCtx.save();
+      fCtx.translate(cx, cy + (swayY + camShiftY) * baseScale);
+      fCtx.scale(baseScale * zoom, baseScale * zoom);
+      fCtx.rotate(swayRot);
 
-      fCtx.textAlign = "center";
-      fCtx.textBaseline = "middle";
+      if (stemIn > 0.01) {
+        const stemAlpha = stemIn * (1 - zoomTextAlpha * 0.85);
+        const sW = 266;
+        const sH = 298;
+        fCtx.save();
+        fCtx.globalAlpha = stemAlpha;
+        fCtx.translate(curTiltX * 8, 86 + curTiltY * 5 + (1 - stemIn) * 28);
+        fCtx.scale(0.92 + 0.08 * stemIn, 0.88 + 0.12 * stemIn);
+        fCtx.drawImage(roseStemLayer, -sW / 2, -sH / 2, sW, sH);
+        fCtx.restore();
+      }
 
-      for (let i = 0; i < projected.length; i++) {
-        const p = projected[i];
-        fCtx.font = `${p.highlight ? "700" : "600"} ${p.fontSize.toFixed(1)}px 'Playfair Display', 'Nunito', sans-serif`;
-        fCtx.fillStyle = p.color;
+      const budFade = budIn * (1 - easeInOutCubic(clamp01((t - 2.6) / 1.8)));
+      if (budFade > 0.01) {
+        const bS = 220 * (0.72 + 0.28 * budIn + bloom * 0.12);
+        fCtx.save();
+        fCtx.globalAlpha = budFade;
+        fCtx.translate(curTiltX * 10, -68 + curTiltY * 6);
+        fCtx.drawImage(roseBudLayer, -bS / 2, -bS / 2, bS, bS);
+        fCtx.restore();
+      }
 
-        if (Math.abs(p.rot2D) > 0.04) {
+      if (bloom > 0.01) {
+        const headDimForZoom = 1 - zoomTextAlpha * 0.58;
+        for (let i = 0; i < roseRingLayers.length; i++) {
+          const rl = roseRingLayers[i];
+          const localOpen = easeOutCubic(clamp01(bloom * 1.32 - i * 0.06));
+          const ringScale = 0.28 + 0.72 * localOpen;
+          const drawS = 268 * ringScale;
+          const twist = (1 - localOpen) * (i % 2 === 0 ? -0.35 : 0.35) + Math.sin(t * 0.45 + i * 0.7) * 0.018;
+
           fCtx.save();
-          fCtx.translate(p.sx, p.sy);
-          fCtx.rotate(p.rot2D);
-          fCtx.fillText(p.text, 0, 0);
+          fCtx.globalAlpha = clamp01(bloom * 1.6) * headDimForZoom;
+          fCtx.translate(curTiltX * 12 * rl.depthScale, -60 + curTiltY * 8 * rl.depthScale);
+          fCtx.rotate(twist);
+          fCtx.drawImage(rl.canvas, -drawS / 2, -drawS / 2, drawS, drawS);
           fCtx.restore();
-        } else {
-          fCtx.fillText(p.text, p.sx, p.sy);
         }
+
+        if (bloom > 0.15) {
+          const lipProg = easeOutCubic(clamp01((bloom - 0.15) / 0.85));
+          const lipS = 268 * (0.45 + 0.55 * lipProg);
+          fCtx.save();
+          fCtx.globalAlpha = lipProg * headDimForZoom;
+          fCtx.translate(curTiltX * 15, -56 + curTiltY * 10);
+          fCtx.drawImage(roseFrontLipLayer, -lipS / 2, -lipS / 2, lipS, lipS);
+          fCtx.restore();
+        }
+      }
+
+      fCtx.restore();
+
+      if (zoomTextAlpha > 0.02) {
+        const zSize = Math.min(w, h) * 1.08;
+        fCtx.save();
+        fCtx.globalAlpha = zoomTextAlpha * 0.96;
+        fCtx.translate(cx + curTiltX * 22, cy - 16 + curTiltY * 16);
+        fCtx.scale(0.92 + zoomTextAlpha * 0.10, 0.92 + zoomTextAlpha * 0.10);
+        fCtx.drawImage(roseZoomLayer, -zSize / 2, -zSize / 2, zSize, zSize);
+        fCtx.restore();
+      }
+
+      if (budIn > 0.05 || bloom > 0.05) {
+        const eAlpha = Math.max(budIn, bloom) * (1 - zoomTextAlpha * 0.65);
+        for (let i = 0; i < twinkleDots.length; i++) {
+          const d = twinkleDots[i];
+          const tw = 0.25 + 0.75 * Math.abs(Math.sin(t * d.speed * 1.5 + d.phase));
+          const dy = d.y - ((t * 10 * d.speed + d.phase * 15) % 90) + 45;
+          const px = cx + (d.x + curTiltX * 18) * baseScale;
+          const py = cy + (dy + curTiltY * 12) * baseScale;
+          const sz = d.size * tw * baseScale;
+          fCtx.globalAlpha = tw * 0.78 * eAlpha;
+          fCtx.drawImage(glowDotImg, px - sz / 2, py - sz / 2, sz, sz);
+        }
+        fCtx.globalAlpha = 1;
       }
 
       flowerAnimId = requestAnimationFrame(renderFlowerFrame);
@@ -4855,10 +5202,12 @@
 
     function openLoveFlower() {
       closeAllModals(true);
+      ensureRoseAssets();
       resizeFlowerCanvas();
-      buildFlowerParticles();
-      userYaw = 0;
-      userPitch = 0;
+      targetTiltX = 0;
+      targetTiltY = 0;
+      curTiltX = 0;
+      curTiltY = 0;
       flowerStartTime = performance.now();
       flowerCaption.classList.remove("show");
       flowerOverlay.classList.add("open");
@@ -4876,7 +5225,6 @@
       }
       document.body.classList.remove("no-scroll");
 
-      // Setelah selesai melihat Love Flower pertama kali -> munculkan form Pesan & Kesan (wajib isi)
       if (!feedbackPromptShown) {
         feedbackPromptShown = true;
         setTimeout(() => openModal("feedback"), 260);
@@ -4894,17 +5242,26 @@
       const dy = e.clientY - flowerLastY;
       flowerLastX = e.clientX;
       flowerLastY = e.clientY;
-      userYaw += dx * 0.009;
-      userPitch += dy * 0.007;
+      targetTiltX = Math.max(-1.6, Math.min(1.6, targetTiltX + dx * 0.012));
+      targetTiltY = Math.max(-1.2, Math.min(1.2, targetTiltY + dy * 0.010));
     });
-    window.addEventListener("pointerup", () => { flowerDragging = false; });
+    window.addEventListener("pointerup", () => {
+      flowerDragging = false;
+      targetTiltX = 0;
+      targetTiltY = 0;
+    });
+    window.addEventListener("pointercancel", () => {
+      flowerDragging = false;
+      targetTiltX = 0;
+      targetTiltY = 0;
+    });
     window.addEventListener("resize", () => {
       if (flowerOverlay.classList.contains("open")) resizeFlowerCanvas();
     });
 
     document.getElementById("replayFlowerBtn").addEventListener("click", () => {
-      userYaw = 0;
-      userPitch = 0;
+      targetTiltX = 0;
+      targetTiltY = 0;
       flowerStartTime = performance.now();
       flowerCaption.classList.remove("show");
     });
@@ -4929,7 +5286,6 @@
     function closeAllModals(skipChain = false) {
       const closedName = openModalName;
 
-      // Cegah menutup modal Pesan & Kesan sebelum wajib isi minimal 1 pesan
       if (!skipChain && closedName === "feedback" && feedbackItems.length === 0) {
         feedbackError.textContent = "Isi dulu minimal 1 pesan yaa bandelll 🤭";
         const sheet = modals.feedback.querySelector(".modal-sheet");
@@ -5028,10 +5384,6 @@
       m.addEventListener("click", e => {
         if (e.target !== m) return;
         if (m.id === "flowerPromptModal") return;
-        if (m.id === "feedbackModal" && feedbackItems.length === 0) {
-          closeAllModals(false);
-          return;
-        }
         closeAllModals(false);
       });
     });
