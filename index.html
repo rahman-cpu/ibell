@@ -406,19 +406,24 @@
     .after-send-icon { font-size: 2.5rem; margin-bottom: 8px; animation: heartLubDub 1.15s ease-in-out infinite; display: inline-block; }
     .after-send-msg { font-family: 'Playfair Display', serif; font-size: clamp(1.22rem, 5vw, 1.45rem); line-height: 1.45; color: #c73f79; margin: 6px 0 10px; }
 
-    /* ================= OVERLAY FULLSCREEN LOVE FLOWER 3D ================= */
-    .flower-overlay { position: fixed; inset: 0; height: 100dvh; z-index: 250; background: radial-gradient(circle at 50% 42%, #190812 0%, #090408 55%, #030204 100%); opacity: 0; pointer-events: none; transition: opacity 0.65s ease; overflow: hidden; touch-action: none; }
+    /* ================= OVERLAY FULLSCREEN LOVE FLOWER 3D WEBGL ================= */
+    .flower-overlay {
+      position: fixed; inset: 0; height: 100dvh; z-index: 250;
+      background: #020102;
+      opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
+      overflow: hidden; touch-action: none;
+    }
     .flower-overlay.open { opacity: 1; pointer-events: auto; }
     #loveFlowerCanvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
     #loveFlowerCanvas:active { cursor: grabbing; }
     .flower-top-bar { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 16px; right: 16px; z-index: 255; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
-    .flower-pill-hint { pointer-events: auto; padding: 6px 13px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; color: rgba(255,224,238,0.95); background: rgba(34,10,22,0.78); border: 1px solid rgba(255,130,182,0.36); }
-    .flower-icon-btn { pointer-events: auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,145,192,0.42); background: rgba(34,10,22,0.78); color: #ffd3e5; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .flower-bottom-bar { position: fixed; left: 16px; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 255; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; }
-    .flower-caption { text-align: center; font-family: 'Playfair Display', serif; font-size: clamp(0.92rem, 3.8vw, 1.12rem); color: #ff9ec4; text-shadow: 0 0 18px rgba(255,92,158,0.65); line-height: 1.4; max-width: 340px; opacity: 0; transform: translateY(8px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .flower-pill-hint { pointer-events: auto; padding: 6px 13px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; color: rgba(255,224,238,0.92); background: rgba(24,6,14,0.72); border: 1px solid rgba(255,130,182,0.32); }
+    .flower-icon-btn { pointer-events: auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,145,192,0.40); background: rgba(24,6,14,0.72); color: #ffd3e5; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .flower-bottom-bar { position: fixed; left: 16px; right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 255; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; }
+    .flower-caption { text-align: center; font-family: 'Playfair Display', serif; font-size: clamp(0.88rem, 3.6vw, 1.06rem); color: #ffa6c8; text-shadow: 0 0 18px rgba(255,82,148,0.72); line-height: 1.4; max-width: 340px; opacity: 0; transform: translateY(8px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .flower-caption.show { opacity: 1; transform: translateY(0); }
     .flower-actions { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
-    .flower-btn { border: 1px solid rgba(255,150,196,0.38); border-radius: 999px; padding: 10px 20px; font-family: 'Fredoka', sans-serif; font-size: 0.86rem; font-weight: 600; color: #ffe3ef; background: rgba(36,10,24,0.82); cursor: pointer; transition: transform 0.18s ease, background 0.2s ease; }
+    .flower-btn { border: 1px solid rgba(255,150,196,0.36); border-radius: 999px; padding: 9px 18px; font-family: 'Fredoka', sans-serif; font-size: 0.84rem; font-weight: 600; color: #ffe3ef; background: rgba(28,8,18,0.82); cursor: pointer; transition: transform 0.18s ease, background 0.2s ease; }
     .flower-btn.primary { background: linear-gradient(145deg, #ff85b8, #e64988); border-color: rgba(255,210,228,0.55); color: #fff; box-shadow: 0 8px 22px rgba(235,72,138,0.45); }
     .flower-btn:active { transform: scale(0.95); }
 
@@ -534,7 +539,7 @@
       <div class="clay-card greeting-card clickable" id="greetingCard">
         <div>
           <div class="greeting-text" id="greetingText">Happy Birthday,<br>My Dear Ibell 💙</div>
-          <div class="greeting-sub" id="birthdayDateLabel">30 Desember 2026 • Selamat Ulang Tahun yaa Cantikkk</div>
+          <div class="greeting-sub" id="birthdayDateLabel">30 Desember • Selamat Ulang Tahun Cantikkk</div>
           <span class="tap-chip" id="greetingHint">💌 Ketuk untuk baca surat</span>
         </div>
         <div class="bell-wrap">
@@ -927,18 +932,18 @@
     </div>
   </div>
 
-  <!-- ================= OVERLAY FULLSCREEN: LOVE FLOWER 3D ================= -->
+  <!-- ================= OVERLAY FULLSCREEN: LOVE FLOWER 3D WEBGL ================= -->
   <div class="flower-overlay" id="flowerOverlay">
     <canvas id="loveFlowerCanvas"></canvas>
     <div class="flower-top-bar">
-      <span class="flower-pill-hint">👆 Geser layar untuk memutar bunga</span>
+      <span class="flower-pill-hint">👆 Geser layar untuk memutar mawar 3D</span>
       <button class="flower-icon-btn clickable" id="flowerMusicBtn" aria-label="Putar / Jeda Musik">
         <span class="eq-mini" style="height:12px;"><span></span><span></span><span></span></span>
       </button>
     </div>
     <div class="flower-bottom-bar">
       <div class="flower-caption" id="flowerCaption">
-        Bunga mawar dari kata “I Love You” dalam 100+ bahasa — hanya untukmu, Ibell 🌹
+        A love flower made of “I love you” in 117 languages — untuk Ibell 🌹
       </div>
       <div class="flower-actions">
         <button class="flower-btn clickable" id="replayFlowerBtn">Putar Ulang ↺</button>
@@ -999,7 +1004,7 @@
         { emoji: "⭐", theme: "blue", title: "Kebanggaanku", text: "Aku selalu bangga melihat seberapa jauh kamu sudah melangkah sejauh ini." }
       ],
       finaleTitle: "Pesan Terakhir Untukmu 🌸",
-      finaleMessage: "Sekali lagi aku ucapkan Selamat Ulang Tahun yaa Cantikkk 🎂✨, Semoga sehat selalu 🤍, kurangin ngevapenya 🌬️🚫, perbanyak minum air putih 💧, serta jangan lupa konsumsi sayur 🥦 dan buahnya 🍓. Love youuu sooo muchhhh ibell bandelll 💙😘 Maaf yaah gak bisa ada di sana & gak bisa kasih hadiah apa-apa 🙏"
+      finaleMessage: "Sekali lagi aku ucapkan Selamat Ulang Tahun yaa Cantikkk 🎂✨, Semoga sehat selalu 🤍, kurangin ngevapenya 🌬️🚫, perbanyak minum air putih 💧, serta jangan lupa konsumsi sayur 🥦 dan buahnya 🍓. Love youuu sooo mochhhh ibell bandelll 💙😘 Maaf yaah gak bisa ada di sana & gak bisa kasih hadiah apa-apa 🙏"
     };
 
     function escapeHtml(str) {
@@ -1792,7 +1797,7 @@
       feedbackListEl.innerHTML = "";
 
       if (feedbackItems.length === 0) {
-        feedbackListEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-soft);padding:8px 0;">Belum ada pesan yang masuk. Jadi tolong di isi yaa cantikkk 🤭</div>`;
+        feedbackListEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-soft);padding:8px 0;">Belum ada pesan yang masuk. Jadilah yang pertama ya cantikkk 🤭</div>`;
         return;
       }
 
@@ -1946,23 +1951,25 @@
     loadLocalFeedbacks();
     renderFeedbackList();
 
-    /* ================= LOVE FLOWER 3D PINK MENYALA (PRE-RENDERED TEXTURE) ================= */
+    /* =====================================================================
+       WEBGL 3D LOVE FLOWER (117+ BAHASA "I LOVE YOU" — NATURAL LACE ROSE)
+       ===================================================================== */
     const LOVE_PHRASES = [
-      "I Love You", "Aku Cinta Kamu", "Aku Sayang Kamu", "Love you Ibell",
-      "मैं तुमसे प्यार करता हूँ", "আমি তোমাকে ভালোবাসি", "Je t'aime", "Te amo",
-      "Eu te amo", "Ti amo", "Ich liebe dich", "愛してる", "사랑합니다", "我爱你",
-      "أحبك", "Я тебя люблю", "ฉันรักคุณ", "Seni seviyorum", "Kocham cię",
-      "Ik hou van jou", "Jag älskar dig", "Jeg elsker deg", "Jeg elsker dig",
-      "Minä rakastan sinua", "Σ' αγαπώ", "Te iubesc", "Szeretlek", "Miluji tě",
-      "Ľúbim ťa", "Volim te", "Обичам те", "Я тебе кохаю", "אני אוהב אותך",
-      "دوستت دارم", "Anh yêu em", "Mahal kita", "Gihigugma tika", "Saya cinta awak",
-      "Aku tresno kowe", "Abdi bogoh ka anjeun", "A hụrụ m gị n'anya", "Naku penda",
-      "Ek is lief vir jou", "Mo ni fe re", "Ngiyakuthanda", "Aloha au ia 'oe",
-      "Oku 'ofa atu", "Aroha ahau ki a koe", "Rohayhu", "T'estimo", "Maite zaitut",
-      "Quérote", "Tha gaol agam ort", "Tá grá agam duit", "Rwy'n dy garu di",
-      "Ég elska þig", "Ma armastan sind", "Es tevi mīlu", "Aš tave myliu", "Ljubim te",
-      "Te dua", "Ես քեզ սիրում եմ", "მიყვარხარ", "Mən səni sevirəm", "Men seni sevaman",
-      "Мен сені сүйемін", "Би чамд хайртай", "म तिमीलाई माया गर्छु", "நான் உன்னை காதலிக்கிறேன்",
+      "I Love You", "मैं तुमसे प्यार करता हूँ", "আমি তোমাকে ভালোবাসি", "Je t'aime",
+      "Te amo", "Eu te amo", "Ti amo", "Ich liebe dich", "愛してる", "사랑합니다",
+      "我爱你", "Aku cinta kamu", "Aku sayang kamu", "Love you Ibell", "أحبك",
+      "Я тебя люблю", "ฉันรักคุณ", "Seni seviyorum", "Kocham cię", "Ik hou van jou",
+      "Jag älskar dig", "Jeg elsker deg", "Jeg elsker dig", "Minä rakastan sinua",
+      "Σ' αγαπώ", "Te iubesc", "Szeretlek", "Miluji tě", "Ľúbim ťa", "Volim te",
+      "Обичам те", "Я тебе кохаю", "אני אוהב אותך", "دوستت دارم", "Anh yêu em",
+      "Mahal kita", "Gihigugma tika", "Saya cinta awak", "Aku tresno kowe",
+      "Abdi bogoh ka anjeun", "A hụrụ m gị n'anya", "Naku penda", "Ek is lief vir jou",
+      "Mo ni fe re", "Ngiyakuthanda", "Aloha au ia 'oe", "Oku 'ofa atu", "Aroha ahau ki a koe",
+      "Rohayhu", "T'estimo", "Maite zaitut", "Quérote", "Tha gaol agam ort",
+      "Tá grá agam duit", "Rwy'n dy garu di", "Ég elska þig", "Ma armastan sind",
+      "Es tevi mīlu", "Aš tave myliu", "Ljubim te", "Te dua", "Ես քեզ սիրում եմ",
+      "მიყვარხარ", "Mən səni sevirəm", "Men seni sevaman", "Мен сені сүйемін",
+      "Би чамд хайртай", "म तिमीलाई माया गर्छु", "நான் உன்னை காதலிக்கிறேன்",
       "నేను నిన్ను ప్రేమిస్తున్నాను", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
       "मी तुझ्यावर प्रेम करतो", "હું તને પ્રેમ કરું છું", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
       "මම ඔයාට ආදරෙයි", "ខ្ញុំស្រឡាញ់អ្នក", "ຂ້ອຍຮັກເຈົ້າ", "ချစ်တယ်", "Mi amas vin",
@@ -1978,358 +1985,1057 @@
 
     const flowerOverlay = document.getElementById("flowerOverlay");
     const flowerCanvas = document.getElementById("loveFlowerCanvas");
-    const fCtx = flowerCanvas.getContext("2d");
     const flowerCaption = document.getElementById("flowerCaption");
 
-    let flowerAnimId = null, flowerStartTime = 0, flowerDragging = false, flowerLastX = 0, flowerLastY = 0;
-    let targetTiltX = 0, targetTiltY = 0, curTiltX = 0, curTiltY = 0;
-    let roseAssetsReady = false, roseRingLayers = [], roseFrontLipLayer = null, roseBudLayer = null, roseStemLayer = null, roseZoomLayer = null;
-    let assemblyParticles = [], twinkleDots = [], glowDotImg = null;
+    const clamp01 = v => Math.max(0, Math.min(1, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp01((x - e0) / (e1 - e0));
+      return t * t * (3 - 2 * t);
+    };
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    // Utilitas matriks 4x4 column-major untuk WebGL1
+    function mat4Perspective(fovy, aspect, near, far) {
+      const f = 1 / Math.tan(fovy * 0.5);
+      const nf = 1 / (near - far);
+      return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (far + near) * nf, -1,
+        0, 0, 2 * far * near * nf, 0
+      ]);
+    }
 
-    function createTextAtlas(size, lineStep, fontMin, fontMax, colors, mixedStyle = false) {
-      const c = document.createElement("canvas"); c.width = size; c.height = size;
-      const g = c.getContext("2d"); g.textBaseline = "middle"; g.textAlign = "left";
+    function mat4LookAt(eye, target, up) {
+      let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+      let zLen = Math.hypot(zx, zy, zz) || 1;
+      zx /= zLen; zy /= zLen; zz /= zLen;
+
+      let xx = up[1] * zz - up[2] * zy;
+      let xy = up[2] * zx - up[0] * zz;
+      let xz = up[0] * zy - up[1] * zx;
+      let xLen = Math.hypot(xx, xy, xz) || 1;
+      xx /= xLen; xy /= xLen; xz /= xLen;
+
+      const yx = zy * xz - zz * xy;
+      const yy = zz * xx - zx * xz;
+      const yz = zx * xy - zy * xx;
+
+      return new Float32Array([
+        xx, yx, zx, 0,
+        xy, yy, zy, 0,
+        xz, yz, zz, 0,
+        -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+        -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+        -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+        1
+      ]);
+    }
+
+    function mat4Mul(a, b) {
+      const out = new Float32Array(16);
+      for (let col = 0; col < 4; col++) {
+        const b0 = b[col * 4], b1 = b[col * 4 + 1], b2 = b[col * 4 + 2], b3 = b[col * 4 + 3];
+        out[col * 4]     = a[0] * b0 + a[4] * b1 + a[8]  * b2 + a[12] * b3;
+        out[col * 4 + 1] = a[1] * b0 + a[5] * b1 + a[9]  * b2 + a[13] * b3;
+        out[col * 4 + 2] = a[2] * b0 + a[6] * b1 + a[10] * b2 + a[14] * b3;
+        out[col * 4 + 3] = a[3] * b0 + a[7] * b1 + a[11] * b2 + a[15] * b3;
+      }
+      return out;
+    }
+
+    // Pembuatan tekstur renda transparan 1024x1024 (117 bahasa — serif tajam + aksen es-cyan)
+    function buildLaceTextTexture(size, lineStep, fontMin, fontMax, palette, trackWords = false) {
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const g = c.getContext("2d");
+      g.clearRect(0, 0, size, size);
+      g.textBaseline = "middle";
+      g.textAlign = "left";
+
+      const wordBoxes = [];
       let ptr = Math.floor(Math.random() * LOVE_PHRASES.length);
-      for (let y = lineStep * 0.5; y < size + lineStep; y += lineStep) {
-        let x = -Math.random() * 90;
-        while (x < size + 20) {
+      for (let y = lineStep * 0.52; y < size; y += lineStep) {
+        let x = trackWords ? 6 : -Math.random() * 80;
+        while (x < size - (trackWords ? 36 : -40)) {
           const phrase = LOVE_PHRASES[(ptr++) % LOVE_PHRASES.length];
           const fs = fontMin + Math.random() * (fontMax - fontMin);
-          const fam = (mixedStyle && Math.random() > 0.45) ? "'Playfair Display', Georgia, serif" : "'Nunito', system-ui, -apple-system, sans-serif";
-          g.font = `${Math.random() > 0.4 ? "700" : "600"} ${fs.toFixed(1)}px ${fam}`;
-          g.fillStyle = colors[Math.floor(Math.random() * colors.length)];
-          g.fillText(phrase, x, y + (Math.random() - 0.5) * 1.4);
-          x += g.measureText(phrase).width + (mixedStyle ? 10 : 6);
+          const wt = Math.random() > 0.35 ? "600" : "500";
+          g.font = `${wt} ${fs.toFixed(1)}px 'Playfair Display', Georgia, 'Times New Roman', serif`;
+          const w = g.measureText(phrase).width;
+          if (trackWords && x + w > size - 6) break;
+
+          g.fillStyle = palette[Math.floor(Math.random() * palette.length)];
+          const yPos = y + (Math.random() - 0.5) * 0.9;
+          g.fillText(phrase, x, yPos);
+
+          if (trackWords && wordBoxes.length < 280 && x >= 0 && yPos > 8 && yPos < size - 8) {
+            wordBoxes.push({
+              u0: x / size,
+              v0: (yPos - fs * 0.65) / size,
+              u1: (x + w) / size,
+              v1: (yPos + fs * 0.65) / size,
+              aspect: w / Math.max(8, fs * 1.3)
+            });
+          }
+          x += w + (trackWords ? 10 : (5 + Math.random() * 4));
         }
       }
-      return c;
+      return { canvas: c, wordBoxes };
     }
 
-    function tracePetalPath(dest, cx, cy, theta, rIn, rOut, halfSpread, squashY, yShift, seed, ruffleAmp) {
-      const aL = theta - halfSpread, aR = theta + halfSpread, baseHalf = halfSpread * 0.44;
-      const pt = (ang, r) => [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r * squashY + yShift * (r / rOut)];
-      const pStart = pt(theta - baseHalf, rIn), pMidL = pt(aL - 0.04, rIn + (rOut - rIn) * 0.56);
-      const pTopL = pt(aL, rOut * 0.86), pMidR = pt(aR + 0.04, rIn + (rOut - rIn) * 0.56), pEnd = pt(theta + baseHalf, rIn);
-      dest.beginPath(); dest.moveTo(pStart[0], pStart[1]); dest.quadraticCurveTo(pMidL[0], pMidL[1], pTopL[0], pTopL[1]);
-      for (let i = 1; i <= 20; i++) {
-        const u = i / 20, ang = aL + (aR - aL) * u;
-        const ripple = ruffleAmp * (Math.sin(u * Math.PI * 3 + seed) + 0.42 * Math.sin(u * Math.PI * 5 + seed * 1.8));
-        const heartDip = -0.05 * Math.exp(-Math.pow((u - 0.5) / 0.14, 2));
-        const pe = pt(ang, rOut * (0.86 + 0.14 * Math.sin(u * Math.PI) + ripple + heartDip));
-        dest.lineTo(pe[0], pe[1]);
+    function compileShader(gl, type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.warn("Shader error:", gl.getShaderInfoLog(s));
+        gl.deleteShader(s);
+        return null;
       }
-      dest.quadraticCurveTo(pMidR[0], pMidR[1], pEnd[0], pEnd[1]); dest.closePath();
+      return s;
     }
 
-    function paintTexturedShape(destCtx, tmpCanvas, atlas, drawPathFn, opt) {
-      const w = destCtx.canvas.width, h = destCtx.canvas.height, tCtx = tmpCanvas.getContext("2d");
-      destCtx.save(); destCtx.shadowColor = opt.shadowColor || "rgba(6,0,4,0.94)"; destCtx.shadowBlur = opt.shadowBlur || 16; destCtx.shadowOffsetY = opt.shadowY || 3;
-      drawPathFn(destCtx); destCtx.fillStyle = opt.backFill || "#18020b"; destCtx.fill(); destCtx.restore();
-
-      tCtx.save(); tCtx.globalCompositeOperation = "source-over"; tCtx.clearRect(0, 0, w, h);
-      tCtx.translate(w / 2, h / 2); tCtx.rotate(opt.textRot || 0); tCtx.drawImage(atlas, -atlas.width / 2, -atlas.height / 2); tCtx.restore();
-
-      if (opt.secondPass !== false) {
-        tCtx.save(); tCtx.globalCompositeOperation = "source-over"; tCtx.globalAlpha = 0.55;
-        tCtx.translate(w / 2, h / 2); tCtx.rotate((opt.textRot || 0) + 0.12); tCtx.drawImage(atlas, -atlas.width / 2 + 24, -atlas.height / 2 - 18); tCtx.restore();
+    function linkProgram(gl, vsSrc, fsSrc, attribs) {
+      const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
+      const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return null;
+      const p = gl.createProgram();
+      gl.attachShader(p, vs);
+      gl.attachShader(p, fs);
+      attribs.forEach((name, idx) => gl.bindAttribLocation(p, idx, name));
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        console.warn("Program link error:", gl.getProgramInfoLog(p));
+        gl.deleteProgram(p);
+        return null;
       }
-      tCtx.save(); tCtx.globalCompositeOperation = "source-in"; tCtx.fillStyle = opt.buildGrad(tCtx); tCtx.fillRect(0, 0, w, h); tCtx.restore();
-
-      destCtx.save(); drawPathFn(destCtx); destCtx.clip();
-      destCtx.fillStyle = opt.innerTint || "rgba(48,4,22,0.92)"; destCtx.fillRect(0, 0, w, h);
-      destCtx.drawImage(tmpCanvas, 0, 0);
-      drawPathFn(destCtx); destCtx.strokeStyle = opt.rimColor || "rgba(255,220,236,0.42)"; destCtx.lineWidth = opt.rimWidth || 1.6; destCtx.stroke(); destCtx.restore();
+      return p;
     }
 
-    function makeFlyingPhraseSprite(text, color) {
-      const c = document.createElement("canvas"), g = c.getContext("2d");
-      const font = "700 13px 'Nunito', system-ui, sans-serif"; g.font = font;
-      const w = Math.ceil(g.measureText(text).width + 10), h = 20;
-      c.width = w; c.height = h; g.font = font; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = color; g.fillText(text, w / 2, h / 2);
-      return { canvas: c, w, h };
+    const roseGL = {
+      ready: false,
+      gl: null,
+      fallback: false,
+      petalProg: null, petalBuf: null, petalIdxBuf: null, petalIdxCount: 0,
+      solidProg: null, solidBuf: null, solidIdxBuf: null, stemIdxCount: 0,
+      leafMeshes: [],
+      partProg: null, partBuf: null, partIdxBuf: null, partIdxCount: 0,
+      glowProg: null, glowBuf: null,
+      pinkTex: null, greenTex: null,
+      petals: [],
+      sepals: []
+    };
+
+    function createGLTexture(gl, canvas) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      const aniso = gl.getExtension("EXT_texture_filter_anisotropic") ||
+                    gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+      if (aniso) {
+        const maxAniso = gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
+        gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, maxAniso));
+      }
+      return tex;
     }
 
-    function ensureRoseAssets() {
-      if (roseAssetsReady) return;
-      roseAssetsReady = true;
+    // Membangun mesh 1 kelopak datar grid (10x12) yang dilengkungkan mulus di Vertex Shader
+    function makePetalGridData(segU, segV) {
+      const verts = [], idx = [];
+      for (let j = 0; j <= segV; j++) {
+        const v = j / segV;
+        for (let i = 0; i <= segU; i++) {
+          const u = i / segU;
+          verts.push(u, v);
+        }
+      }
+      for (let j = 0; j < segV; j++) {
+        for (let i = 0; i < segU; i++) {
+          const a = j * (segU + 1) + i;
+          const b = a + 1;
+          const c = a + (segU + 1);
+          const d = c + 1;
+          idx.push(a, b, c, b, d, c);
+        }
+      }
+      return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
+    }
 
-      glowDotImg = document.createElement("canvas"); glowDotImg.width = 24; glowDotImg.height = 24;
-      const gd = glowDotImg.getContext("2d"), gr = gd.createRadialGradient(12, 12, 1, 12, 12, 12);
-      gr.addColorStop(0, "rgba(255,240,248,0.95)"); gr.addColorStop(0.45, "rgba(255,102,174,0.5)"); gr.addColorStop(1, "rgba(255,70,145,0)");
-      gd.fillStyle = gr; gd.fillRect(0, 0, 24, 24);
+    // Titik kurva tangkai utama (halus sedikit melengkung seperti 00:28–00:30)
+    function stemSpine(t) {
+      const y = lerp(-2.35, -0.02, t);
+      const x = -0.14 * Math.sin(t * Math.PI * 1.15) - (1 - t) * 0.08;
+      const z = 0.08 * Math.sin(t * Math.PI);
+      return [x, y, z];
+    }
 
-      const whiteAtlasPink = createTextAtlas(820, 10.5, 7.2, 10.5, ["#ffffff", "#fff2f8", "#ffe0ee"]);
-      const whiteAtlasGreen = createTextAtlas(640, 10.5, 7.2, 10.2, ["#e8fff2", "#c8ffdf", "#ffffff"]);
+    // Membangun mesh 3D tangkai + receptacle hijau menggembung di bawah kepala mawar
+    function makeStemMeshData() {
+      const rings = 18, segs = 12;
+      const verts = [], idx = [];
+      for (let r = 0; r <= rings; r++) {
+        const t = r / rings;
+        const p = stemSpine(t);
+        // Radius ramping di bawah, menggembung membentuk calyx tepat di bawah kelopak
+        const calyx = Math.exp(-Math.pow((t - 0.94) / 0.10, 2)) * 0.12;
+        const rad = lerp(0.030, 0.056, t) + calyx;
+        for (let s = 0; s <= segs; s++) {
+          const ang = (s / segs) * Math.PI * 2;
+          const vx = p[0] + Math.cos(ang) * rad;
+          const vz = p[2] + Math.sin(ang) * rad;
+          verts.push(vx, p[1], vz, s / segs, t * 2.2);
+        }
+      }
+      for (let r = 0; r < rings; r++) {
+        for (let s = 0; s < segs; s++) {
+          const a = r * (segs + 1) + s;
+          const b = a + 1;
+          const c = a + (segs + 1);
+          const d = c + 1;
+          idx.push(a, c, b, b, c, d);
+        }
+      }
+      return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
+    }
 
-      const HEAD_SIZE = 620, CX = HEAD_SIZE / 2, CY = HEAD_SIZE / 2;
-      const tmp = document.createElement("canvas"); tmp.width = HEAD_SIZE; tmp.height = HEAD_SIZE;
-
-      const ringSpecs = [
-        { count: 9, rIn: 94, rOut: 274, spread: 0.56, offset: 0.10, ruffle: 0.048, squashY: 0.80, yShift: 18, depthScale: 1.12, baseL: 28, tipL: 92 },
-        { count: 8, rIn: 74, rOut: 232, spread: 0.62, offset: 0.48, ruffle: 0.044, squashY: 0.79, yShift: 14, depthScale: 1.00, baseL: 26, tipL: 90 },
-        { count: 7, rIn: 52, rOut: 190, spread: 0.68, offset: 0.90, ruffle: 0.040, squashY: 0.78, yShift: 10, depthScale: 0.88, baseL: 22, tipL: 86 },
-        { count: 6, rIn: 34, rOut: 148, spread: 0.76, offset: 0.35, ruffle: 0.036, squashY: 0.78, yShift: 5,  depthScale: 0.72, baseL: 18, tipL: 84 },
-        { count: 5, rIn: 16, rOut: 106, spread: 0.86, offset: 1.05, ruffle: 0.030, squashY: 0.78, yShift: 2,  depthScale: 0.55, baseL: 16, tipL: 80 },
-        { count: 5, rIn: 4,  rOut: 66,  spread: 0.96, offset: 0.25, ruffle: 0.022, squashY: 0.80, yShift: 0,  depthScale: 0.38, baseL: 14, tipL: 78 }
+    // Membangun 1 helai daun mawar / sepal runcing melengkung dalam 3D
+    function makeCurvedLeafData(origin, dir, sideVec, length, maxWidth, arch, droop, segU, segV, texScale) {
+      const verts = [], idx = [];
+      const up = [
+        dir[1] * sideVec[2] - dir[2] * sideVec[1],
+        dir[2] * sideVec[0] - dir[0] * sideVec[2],
+        dir[0] * sideVec[1] - dir[1] * sideVec[0]
       ];
+      const uLen = Math.hypot(up[0], up[1], up[2]) || 1;
+      up[0] /= uLen; up[1] /= uLen; up[2] /= uLen;
 
-      roseRingLayers = ringSpecs.map((spec, rIdx) => {
-        const layer = document.createElement("canvas"); layer.width = HEAD_SIZE; layer.height = HEAD_SIZE;
-        const lCtx = layer.getContext("2d");
-        for (let p = 0; p < spec.count; p++) {
-          const theta = spec.offset + (p / spec.count) * Math.PI * 2;
-          const hue = 336 + ((p + rIdx) % 3) * 3;
-          const drawFn = c => tracePetalPath(c, CX, CY, theta, spec.rIn, spec.rOut, spec.spread, spec.squashY, spec.yShift, rIdx * 3.1 + p * 1.7, spec.ruffle);
-          const x0 = CX + Math.cos(theta) * spec.rIn * 0.7, y0 = CY + Math.sin(theta) * spec.rIn * 0.7 * spec.squashY;
-          const x1 = CX + Math.cos(theta) * spec.rOut, y1 = CY + Math.sin(theta) * spec.rOut * spec.squashY + spec.yShift;
-          paintTexturedShape(lCtx, tmp, whiteAtlasPink, drawFn, {
-            shadowBlur: 18, shadowY: 4, backFill: "#1a020c",
-            innerTint: `rgba(${rIdx >= 4 ? 40 : 58},5,26,0.92)`,
-            textRot: theta * 0.22 + (p % 2 === 0 ? 0.14 : -0.14),
-            rimColor: `hsla(${hue - 6},100%,${Math.min(96, spec.tipL + 4)}%,${rIdx === 0 ? 0.56 : 0.42})`,
-            rimWidth: 1.5,
-            buildGrad: tCtx => {
-              const g = tCtx.createLinearGradient(x0, y0, x1, y1);
-              g.addColorStop(0.00, `hsl(${hue + 4},88%,${spec.baseL}%)`);
-              g.addColorStop(0.46, `hsl(${hue},96%,${52 + rIdx * 2}%)`);
-              g.addColorStop(0.84, `hsl(${hue - 4},100%,${74 + (rIdx === 0 ? 4 : 0)}%)`);
-              g.addColorStop(1.00, `hsl(${hue - 8},100%,${spec.tipL}%)`);
-              return g;
-            }
-          });
+      for (let j = 0; j <= segV; j++) {
+        const v = j / segV;
+        // Profil runcing lembut dengan sedikit tepi bergelombang alami
+        const serrate = 1.0 + 0.06 * Math.sin(v * Math.PI * 9.0) * Math.sin(v * Math.PI);
+        const wFactor = Math.sin(Math.pow(v, 0.72) * Math.PI) * serrate;
+        const bend = arch * Math.sin(v * Math.PI) - droop * v * v;
+        for (let i = 0; i <= segU; i++) {
+          const u = i / segU;
+          const s = (u - 0.5) * 2.0;
+          const lat = s * maxWidth * wFactor;
+          // Tulang tengah daun sedikit cekung berbentuk V
+          const fold = Math.abs(s) * maxWidth * 0.16 * Math.sin(v * Math.PI);
+          const vx = origin[0] + dir[0] * (v * length) + sideVec[0] * lat + up[0] * (bend + fold);
+          const vy = origin[1] + dir[1] * (v * length) + sideVec[1] * lat + up[1] * (bend + fold);
+          const vz = origin[2] + dir[2] * (v * length) + sideVec[2] * lat + up[2] * (bend + fold);
+          verts.push(vx, vy, vz, v * texScale, u * texScale * 0.45);
         }
-        if (rIdx === 5) {
-          const coreG = lCtx.createRadialGradient(CX, CY, 2, CX, CY, 28);
-          coreG.addColorStop(0, "rgba(22,1,10,0.92)"); coreG.addColorStop(0.55, "rgba(110,12,54,0.45)"); coreG.addColorStop(1, "rgba(110,12,54,0)");
-          lCtx.fillStyle = coreG; lCtx.beginPath(); lCtx.arc(CX, CY, 28, 0, Math.PI * 2); lCtx.fill();
-        }
-        return { canvas: layer, size: HEAD_SIZE, depthScale: spec.depthScale, rIdx };
-      });
-
-      roseFrontLipLayer = document.createElement("canvas"); roseFrontLipLayer.width = HEAD_SIZE; roseFrontLipLayer.height = HEAD_SIZE;
-      const fLipCtx = roseFrontLipLayer.getContext("2d");
-      [Math.PI / 2 - 0.56, Math.PI / 2 + 0.56, Math.PI / 2].forEach((theta, idx) => {
-        const drawFn = c => tracePetalPath(c, CX, CY + 24, theta, 86, idx === 2 ? 236 : 244, 0.58, 0.70, 22, idx * 2.4 + 9, 0.042);
-        paintTexturedShape(fLipCtx, tmp, whiteAtlasPink, drawFn, {
-          shadowBlur: 20, shadowY: -2, backFill: "#1a020c", innerTint: "rgba(56,6,26,0.90)",
-          textRot: (idx - 1) * 0.16, rimColor: "rgba(255,226,240,0.52)", rimWidth: 1.8,
-          buildGrad: tCtx => {
-            const g = tCtx.createLinearGradient(CX, CY + 82, CX, CY + 220);
-            g.addColorStop(0, "#700e3a"); g.addColorStop(0.48, "#ea4d8e"); g.addColorStop(0.85, "#ffb4d4"); g.addColorStop(1, "#fff2f8");
-            return g;
-          }
-        });
-      });
-
-      const BUD_S = 460;
-      roseBudLayer = document.createElement("canvas"); roseBudLayer.width = BUD_S; roseBudLayer.height = BUD_S;
-      const bCtx = roseBudLayer.getContext("2d"), bTmp = document.createElement("canvas"); bTmp.width = BUD_S; bTmp.height = BUD_S;
-      [
-        { draw: c => { c.beginPath(); c.moveTo(230,355); c.bezierCurveTo(105,345,95,165,195,88); c.bezierCurveTo(222,68,255,68,282,92); c.bezierCurveTo(360,168,355,340,230,355); c.closePath(); }, y0: 350, y1: 80, c0: "#630b32", c1: "#f15698", c2: "#ffe8f2" },
-        { draw: c => { c.beginPath(); c.moveTo(230,360); c.bezierCurveTo(122,348,128,165,224,108); c.bezierCurveTo(278,162,272,318,230,360); c.closePath(); }, y0: 355, y1: 112, c0: "#4c0625", c1: "#ff69a8", c2: "#ffdbe9" },
-        { draw: c => { c.beginPath(); c.moveTo(232,360); c.bezierCurveTo(338,346,336,168,240,108); c.bezierCurveTo(188,164,196,318,232,360); c.closePath(); }, y0: 355, y1: 112, c0: "#540829", c1: "#f75e9d", c2: "#ffe9f3" }
-      ].forEach((bp, i) => {
-        paintTexturedShape(bCtx, bTmp, whiteAtlasPink, bp.draw, {
-          shadowBlur: 16, textRot: (i - 1) * 0.14, backFill: "#1a020c", innerTint: "rgba(56,6,26,0.92)", rimColor: "rgba(255,228,240,0.50)",
-          buildGrad: tCtx => { const g = tCtx.createLinearGradient(0, bp.y0, 0, bp.y1); g.addColorStop(0, bp.c0); g.addColorStop(0.55, bp.c1); g.addColorStop(1, bp.c2); return g; }
-        });
-      });
-
-      const STEM_W = 500, STEM_H = 560;
-      roseStemLayer = document.createElement("canvas"); roseStemLayer.width = STEM_W; roseStemLayer.height = STEM_H;
-      const sCtx = roseStemLayer.getContext("2d"), sTmp = document.createElement("canvas"); sTmp.width = STEM_W; sTmp.height = STEM_H;
-
-      paintTexturedShape(sCtx, sTmp, whiteAtlasGreen, c => {
-        c.beginPath(); c.moveTo(239,98); c.quadraticCurveTo(220,260,244,520); c.lineTo(260,520); c.quadraticCurveTo(238,260,261,98); c.closePath();
-      }, {
-        shadowBlur: 10, backFill: "#04160e", innerTint: "rgba(10,44,28,0.95)", rimColor: "rgba(128,240,180,0.36)", rimWidth: 1.2,
-        buildGrad: tCtx => { const g = tCtx.createLinearGradient(220,98,265,520); g.addColorStop(0,"#4ce699"); g.addColorStop(0.45,"#23a867"); g.addColorStop(1,"#0e4d2f"); return g; }
-      });
-
-      [
-        c => { c.beginPath(); c.moveTo(240,108); c.quadraticCurveTo(188,128,152,168); c.quadraticCurveTo(200,160,248,126); c.closePath(); },
-        c => { c.beginPath(); c.moveTo(260,108); c.quadraticCurveTo(312,128,348,166); c.quadraticCurveTo(300,158,252,126); c.closePath(); },
-        c => { c.beginPath(); c.moveTo(244,114); c.quadraticCurveTo(224,164,206,206); c.quadraticCurveTo(240,174,254,126); c.closePath(); },
-        c => { c.beginPath(); c.moveTo(254,114); c.quadraticCurveTo(276,160,294,200); c.quadraticCurveTo(260,170,248,126); c.closePath(); }
-      ].forEach((fn, i) => {
-        paintTexturedShape(sCtx, sTmp, whiteAtlasGreen, fn, {
-          shadowBlur: 10, textRot: i % 2 === 0 ? -0.35 : 0.35, backFill: "#04160e", innerTint: "rgba(12,52,34,0.94)", rimColor: "rgba(148,248,196,0.4)", rimWidth: 1.1,
-          buildGrad: tCtx => { const g = tCtx.createLinearGradient(150,110,350,200); g.addColorStop(0,"#1c8a56"); g.addColorStop(0.5,"#4ce699"); g.addColorStop(1,"#1f9960"); return g; }
-        });
-      });
-
-      [
-        { fn: c => { c.beginPath(); c.moveTo(234,266); c.bezierCurveTo(175,224,96,226,46,286); c.bezierCurveTo(106,336,186,326,234,266); c.closePath(); }, x0: 234, y0: 266, x1: 46, y1: 286, rot: -0.18 },
-        { fn: c => { c.beginPath(); c.moveTo(244,334); c.bezierCurveTo(312,282,396,282,452,340); c.bezierCurveTo(394,392,308,386,244,334); c.closePath(); }, x0: 244, y0: 334, x1: 452, y1: 340, rot: 0.16 }
-      ].forEach(lf => {
-        paintTexturedShape(sCtx, sTmp, whiteAtlasGreen, lf.fn, {
-          shadowBlur: 12, textRot: lf.rot, backFill: "#04160e", innerTint: "rgba(10,48,30,0.94)", rimColor: "rgba(170,255,212,0.48)", rimWidth: 1.4,
-          buildGrad: tCtx => { const g = tCtx.createLinearGradient(lf.x0,lf.y0,lf.x1,lf.y1); g.addColorStop(0,"#115e3a"); g.addColorStop(0.55,"#2ecc7d"); g.addColorStop(1,"#b8ffdb"); return g; }
-        });
-      });
-
-      const ZOOM_S = 540;
-      const zRaw = createTextAtlas(ZOOM_S, 28, 17, 23, ["#fff2f8","#ff99c6","#ff66a6","#d8f5ff","#ffd4e7","#f26da2","#ffe6f0"], true);
-      roseZoomLayer = document.createElement("canvas"); roseZoomLayer.width = ZOOM_S; roseZoomLayer.height = ZOOM_S;
-      const zCtx = roseZoomLayer.getContext("2d");
-      const zBg = zCtx.createRadialGradient(ZOOM_S/2, ZOOM_S/2, 10, ZOOM_S/2, ZOOM_S/2, ZOOM_S/2);
-      zBg.addColorStop(0,"rgba(138,18,66,0.86)"); zBg.addColorStop(0.55,"rgba(74,8,34,0.82)"); zBg.addColorStop(1,"rgba(18,2,10,0)");
-      zCtx.fillStyle = zBg; zCtx.fillRect(0,0,ZOOM_S,ZOOM_S);
-      zCtx.save(); zCtx.translate(ZOOM_S/2, ZOOM_S/2); zCtx.rotate(-0.06); zCtx.drawImage(zRaw, -ZOOM_S/2, -ZOOM_S/2); zCtx.restore();
-      zCtx.save(); zCtx.globalCompositeOperation = "destination-in";
-      const zMask = zCtx.createRadialGradient(ZOOM_S/2, ZOOM_S/2, ZOOM_S*0.16, ZOOM_S/2, ZOOM_S/2, ZOOM_S*0.50);
-      zMask.addColorStop(0,"rgba(0,0,0,1)"); zMask.addColorStop(0.68,"rgba(0,0,0,0.92)"); zMask.addColorStop(1,"rgba(0,0,0,0)");
-      zCtx.fillStyle = zMask; zCtx.fillRect(0,0,ZOOM_S,ZOOM_S); zCtx.restore();
-
-      const pinkSprites = ["I Love You","Aku Cinta Kamu","Love you Ibell","사랑합니다","愛してる","Je t'aime","Ich liebe dich","Ti amo","Eu te amo","我爱你","Te amo","Seni seviyorum","Mahal kita","أحبك","আমি তোমাকে ভালোবাসি","मैं तुमसे प्यार करता हूँ"]
-        .map((t, i) => makeFlyingPhraseSprite(t, i % 3 === 0 ? "#ffe0ee" : (i % 3 === 1 ? "#ff82b8" : "#ff5a9e")));
-      const greenSprites = ["I Love You","Aku Sayang Kamu","Je t'aime","Te amo","사랑합니다"].map(t => makeFlyingPhraseSprite(t, "#63f0aa"));
-
-      assemblyParticles = [];
-      const pickFromLayer = (layerCanvas, worldScale, offsetY, step, spritePool, maxCount) => {
-        try {
-          const lx = layerCanvas.getContext("2d"), lw = layerCanvas.width, lh = layerCanvas.height;
-          const data = lx.getImageData(0, 0, lw, lh).data, cands = [];
-          for (let y = 0; y < lh; y += step) for (let x = 0; x < lw; x += step) {
-            if (data[(y * lw + x) * 4 + 3] > 140) cands.push({ tx: (x - lw / 2) * worldScale, ty: (y - lh / 2) * worldScale + offsetY });
-          }
-          for (let i = cands.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cands[i], cands[j]] = [cands[j], cands[i]]; }
-          cands.slice(0, maxCount).forEach(pt => {
-            const ang = Math.random() * Math.PI * 2, dist = 180 + Math.random() * 240;
-            assemblyParticles.push({ sprite: spritePool[Math.floor(Math.random() * spritePool.length)], sx: Math.cos(ang)*dist, sy: Math.sin(ang)*dist + (Math.random()-0.5)*140, tx: pt.tx, ty: pt.ty, delay: Math.random()*0.45, scale: 0.62 + Math.random()*0.46 });
-          });
-        } catch (e) {}
-      };
-      pickFromLayer(roseBudLayer, 0.46, -68, 22, pinkSprites, 82);
-      pickFromLayer(roseStemLayer, 0.52, 86, 26, greenSprites, 34);
-
-      twinkleDots = [];
-      for (let i = 0; i < 18; i++) {
-        twinkleDots.push({ x: (Math.random()-0.5)*320, y: -150 + Math.random()*340, size: 8 + Math.random()*14, speed: 0.5 + Math.random()*0.85, phase: Math.random()*Math.PI*2 });
       }
+      for (let j = 0; j < segV; j++) {
+        for (let i = 0; i < segU; i++) {
+          const a = j * (segU + 1) + i;
+          const b = a + 1;
+          const c = a + (segU + 1);
+          const d = c + 1;
+          idx.push(a, b, c, b, d, c);
+        }
+      }
+      return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
     }
+
+    // Helper normalisasi vektor 3D
+    function norm3(v) {
+      const l = Math.hypot(v[0], v[1], v[2]) || 1;
+      return [v[0] / l, v[1] / l, v[2] / l];
+    }
+
+    function cross3(a, b) {
+      return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    }
+
+    // Membuat daun tangkai tipis (petiole) dari stem ke pangkal anak daun
+    function makeThinStalkData(p0, p1, r0, r1) {
+      const verts = [], idx = [];
+      const dir = norm3([p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]]);
+      const ref = Math.abs(dir[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const u = norm3(cross3(dir, ref));
+      const v = norm3(cross3(dir, u));
+      const rings = 4, segs = 6;
+      for (let r = 0; r <= rings; r++) {
+        const t = r / rings;
+        const rad = lerp(r0, r1, t);
+        const cx = lerp(p0[0], p1[0], t), cy = lerp(p0[1], p1[1], t), cz = lerp(p0[2], p1[2], t);
+        for (let s = 0; s <= segs; s++) {
+          const a = (s / segs) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          verts.push(cx + (u[0] * ca + v[0] * sa) * rad, cy + (u[1] * ca + v[1] * sa) * rad, cz + (u[2] * ca + v[2] * sa) * rad, s / segs, t);
+        }
+      }
+      for (let r = 0; r < rings; r++) {
+        for (let s = 0; s < segs; s++) {
+          const a = r * (segs + 1) + s, b = a + 1, c = a + segs + 1, d = c + 1;
+          idx.push(a, c, b, b, c, d);
+        }
+      }
+      return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
+    }
+
+    function initRoseWebGL() {
+      if (roseGL.ready) return !roseGL.fallback;
+      roseGL.ready = true;
+
+      const gl = flowerCanvas.getContext("webgl", { alpha: false, antialias: true, powerPreference: "high-performance" }) ||
+                 flowerCanvas.getContext("experimental-webgl");
+      if (!gl) {
+        roseGL.fallback = true;
+        return false;
+      }
+      roseGL.gl = gl;
+
+      flowerCanvas.addEventListener("webglcontextlost", (e) => {
+        e.preventDefault();
+        if (flowerAnimId) { cancelAnimationFrame(flowerAnimId); flowerAnimId = null; }
+      });
+
+      const P_PREC = `#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n`;
+
+      // -------- Shader 1: 64 Kelopak Mawar 3D Berombak Spiral --------
+      const petalVS = `
+        attribute vec2 aUV;
+        uniform mat4 uMVP;
+        uniform float uBloom;
+        uniform float uTime;
+        uniform float uHeadScale;
+        uniform vec4 uP1; // p(0..1), theta, rBase, yBase
+        uniform vec4 uP2; // length, width, seed, curlBias
+        uniform vec4 uTexOff; // ox, oy, sx, sy
+        varying vec2 vCoord;
+        varying vec2 vUV;
+        varying float vCupShade;
+
+        void main() {
+          float p = uP1.x;
+          float theta = uP1.y;
+          float rBase = uP1.z;
+          float yBase = uP1.w;
+          float pLen = uP2.x;
+          float pWid = uP2.y;
+          float seed = uP2.z;
+          float curlBias = uP2.w;
+
+          float v = aUV.y;
+          float s = (aUV.x - 0.5) * 2.0;
+
+          // Kelopak luar mulai membuka sedikit lebih awal secara bergelombang
+          float locB = clamp(uBloom * 1.32 - (1.0 - p) * 0.34, 0.0, 1.0);
+          locB = locB * locB * (3.0 - 2.0 * locB);
+
+          // Profil kelopak mawar taman: ramping di dasar, lebar membulat, sedikit lekuk hati di ujung
+          float wShape = 0.22 + 0.78 * sin(pow(max(v, 0.001), 0.62) * 2.74);
+          float spreadScale = mix(0.46, 1.0, locB);
+          float halfW = pWid * wShape * mix(spreadScale, 1.0, p * 0.28);
+
+          // Sudut buka dari kuncup tegak -> mekar lebar/menjuntai
+          float tiltBud = 0.06 + p * 0.26;
+          float tiltOpen = 0.16 + pow(max(p, 0.0), 0.86) * 1.48;
+          float tilt = mix(tiltBud, tiltOpen, locB);
+
+          // Gerakan bernapas halus terkena angin lembut
+          float breeze = sin(uTime * 0.85 + seed * 3.1) * 0.025 * (0.25 + 0.75 * locB) * v;
+          tilt += breeze;
+
+          float edgeZone = smoothstep(0.36, 1.0, v);
+          float edgeWave = sin(s * 4.3 + seed * 6.0) + 0.45 * sin(s * 8.2 + seed * 9.5);
+          float ruffle = edgeWave * edgeZone * mix(0.015, 0.075, locB) * (0.45 + 0.55 * p);
+
+          // Kuncup menekuk masuk di ujung; saat mekar tepi kelopak menggulung lembut keluar
+          float budInCurl = -0.22 * v * v * (1.0 - locB) * (0.55 + 0.45 * p);
+          float openOutCurl = (0.14 + curlBias * 0.36) * pow(max(0.0, v - 0.32) / 0.68, 1.85) * locB;
+          float droop = pow(max(0.0, v - 0.50) / 0.50, 2.0) * (0.10 + 0.38 * p * p) * locB;
+
+          // Lekukan mangkuk kelopak mengelilingi pusat mawar
+          float cupAmt = (0.13 + 0.12 * p) * mix(1.0, 0.56, locB) * sin(v * 2.86);
+          float cup = -(s * s) * cupAmt;
+
+          // Cekungan hati halus di tengah ujung kelopak
+          float notch = -0.042 * exp(-s * s * 10.0) * smoothstep(0.75, 1.0, v) * locB;
+
+          float L = pLen * v * (1.0 + notch);
+          float r = rBase + L * sin(tilt) + budInCurl + openOutCurl + cup + ruffle * 0.45;
+          float y = yBase + L * cos(tilt) - droop + ruffle * 0.72;
+
+          // Geseran tangen melengkung agar pangkal tidak saling menembus tajam
+          float lat = s * halfW;
+          float ct = cos(theta), st = sin(theta);
+          vec3 pos = vec3(
+            (r * ct - lat * st) * uHeadScale,
+            y * uHeadScale,
+            (r * st + lat * ct) * uHeadScale
+          );
+
+          // Goyang halus keseluruhan kepala mawar
+          float swayX = sin(uTime * 0.58) * 0.035;
+          pos.x += swayX * max(0.0, pos.y + 0.15);
+
+          vCoord = aUV;
+          vUV = aUV * uTexOff.zw + uTexOff.xy;
+          vCupShade = mix(0.55, 1.0, (1.0 - s * s) * 0.35 + 0.65 * v);
+          gl_Position = uMVP * vec4(pos, 1.0);
+        }
+      `;
+
+      const petalFS = P_PREC + `
+        uniform sampler2D uTex;
+        uniform float uP;
+        uniform float uFade;
+        uniform float uMacro;
+        varying vec2 vCoord;
+        varying vec2 vUV;
+        varying float vCupShade;
+
+        void main() {
+          float v = vCoord.y;
+          float s = (vCoord.x - 0.5) * 2.0;
+
+          vec4 tx = texture2D(uTex, vUV);
+          // Angkat ketebalan renda dari jauh agar halus, dan tajamkan kembali saat macro dive
+          float textA = clamp(pow(max(tx.a, 0.0), mix(0.58, 0.84, uMacro)) * mix(1.62, 1.24, uMacro), 0.0, 1.0);
+          vec3 cleanTx = tx.rgb / max(tx.a, 0.04);
+
+          // Palet warna mawar pink menyala sesuai video (marun dalam -> rose-pink -> tepi putih-pink)
+          vec3 deepCol  = vec3(0.24, 0.03, 0.11);
+          vec3 midCol   = mix(vec3(0.92, 0.36, 0.56), vec3(0.84, 0.27, 0.50), uP);
+          vec3 rimCol   = vec3(1.00, 0.89, 0.94);
+
+          vec3 petalCol = mix(deepCol, midCol, smoothstep(0.02, 0.50, v));
+          petalCol = mix(petalCol, rimCol, smoothstep(0.68, 1.0, v) * (0.62 + 0.38 * uP));
+          petalCol *= vCupShade;
+
+          // Sisi belakang kelopak sedikit lebih gelap agar kontras 3D kuat
+          if (!gl_FrontFacing) petalCol *= 0.80;
+
+          // Kilau tepi luar seperti renda terkena cahaya panggung
+          float edgeRim = smoothstep(0.76, 1.0, v) + smoothstep(0.80, 1.0, abs(s)) * 0.42 * v;
+          petalCol += rimCol * edgeRim * 0.16;
+
+          // Saat kamera menyelam masuk (macro), pertahankan warna huruf asli (putih/pink/cyan-es)
+          vec3 wordCol = mix(petalCol * 1.12, cleanTx * mix(vec3(1.0), petalCol * 1.35, 0.25), mix(0.28, 0.94, uMacro));
+
+          // Latar beludru tipis di bagian pangkal-tengah kelopak agar sela terlihat dalam
+          float innerVelvet = smoothstep(0.0, 0.14, v) * (1.0 - smoothstep(0.72, 0.98, v)) * (1.0 - smoothstep(0.76, 0.99, abs(s)));
+          float velvetA = innerVelvet * mix(0.26, 0.03, uMacro) * (0.5 + 0.5 * (1.0 - v));
+
+          // Pembulatan lembut sudut bawah & ujung luar kelopak
+          float edgeSoft = smoothstep(0.0, 0.06, v) * (1.0 - smoothstep(0.92, 1.0, abs(s)));
+          float outA = max(textA * mix(0.94, 0.98, uMacro), velvetA) * edgeSoft * uFade;
+          if (outA < 0.018) discard;
+
+          float mixW = clamp((textA * 0.96) / max(outA, 0.001), 0.0, 1.0);
+          vec3 finalCol = mix(deepCol * 0.72, wordCol, mixW);
+          gl_FragColor = vec4(finalCol, outA);
+        }
+      `;
+
+      // -------- Shader 2: Tangkai, Calyx, Sepal & Daun Hijau Berteks --------
+      const solidVS = `
+        attribute vec3 aPos;
+        attribute vec2 aUV;
+        uniform mat4 uMVP;
+        uniform float uGrow;
+        uniform float uTime;
+        uniform vec3 uAnchor;
+        varying vec2 vUV;
+        varying float vH;
+        void main() {
+          vec3 pos = uAnchor + (aPos - uAnchor) * uGrow;
+          pos.x += sin(uTime * 0.58) * 0.035 * max(0.0, pos.y + 1.8) * 0.55;
+          vUV = aUV;
+          vH = aPos.y;
+          gl_Position = uMVP * vec4(pos, 1.0);
+        }
+      `;
+
+      const solidFS = P_PREC + `
+        uniform sampler2D uTex;
+        uniform float uFade;
+        uniform float uCoreFill;
+        varying vec2 vUV;
+        varying float vH;
+        void main() {
+          vec4 tx = texture2D(uTex, vUV);
+          float textA = clamp(pow(max(tx.a, 0.0), 0.62) * 1.65, 0.0, 1.0);
+          vec3 darkG  = vec3(0.05, 0.16, 0.10);
+          vec3 midG   = vec3(0.24, 0.66, 0.37);
+          vec3 edgeG  = vec3(0.66, 0.95, 0.74);
+
+          float gMix = clamp((vH + 2.3) / 2.4, 0.0, 1.0);
+          vec3 gCol = mix(darkG, midG, 0.45 + gMix * 0.55);
+          if (!gl_FrontFacing) gCol *= 0.76;
+
+          vec3 textCol = mix(gCol * 1.15, edgeG, 0.32 + gMix * 0.25);
+          float outA = max(textA * 0.96, uCoreFill) * uFade;
+          if (outA < 0.03) discard;
+
+          vec3 col = mix(darkG * 0.8, textCol, clamp(textA / max(outA, 0.001), 0.0, 1.0));
+          gl_FragColor = vec4(col, outA);
+        }
+      `;
+
+      // -------- Shader 3: Kata-Kata Melayang & Berkumpul (00:00–00:07) --------
+      const partVS = `
+        attribute vec3 aCorner; // x, y, phase
+        attribute vec4 aBox;    // u0, v0, u1, v1
+        attribute vec3 aStart;
+        attribute vec3 aTarget;
+        uniform mat4 uMVP;
+        uniform vec3 uCamRight;
+        uniform vec3 uCamUp;
+        uniform float uGather;
+        uniform float uTime;
+        uniform float uScaleW;
+        varying vec2 vUV;
+        varying float vTint;
+        void main() {
+          float delay = aCorner.z * 0.38;
+          float pr = clamp((uGather - delay) / 0.62, 0.0, 1.0);
+          pr = 1.0 - pow(1.0 - pr, 3.0);
+
+          vec3 center = mix(aStart, aTarget, pr);
+          // Aliran melengkung sedikit ke tengah seperti di 00:02–00:06
+          center.y += sin(uTime * 0.9 + aCorner.z * 12.0) * 0.08 * (1.0 - pr);
+          center.x += sin(pr * 3.14159) * (aStart.x > 0.0 ? 0.15 : -0.15) * (1.0 - pr);
+
+          float h = uScaleW * (0.048 + 0.032 * fract(aCorner.z * 7.13));
+          float ratio = max(1.8, (aBox.z - aBox.x) / max(0.005, (aBox.w - aBox.y)));
+          float w = h * ratio;
+
+          vec3 wp = center + uCamRight * (aCorner.x * w) + uCamUp * (aCorner.y * h);
+          vUV = vec2(mix(aBox.x, aBox.z, aCorner.x + 0.5), mix(aBox.w, aBox.y, aCorner.y + 0.5));
+          vTint = pr;
+          gl_Position = uMVP * vec4(wp, 1.0);
+        }
+      `;
+
+      const partFS = P_PREC + `
+        uniform sampler2D uTex;
+        uniform float uFade;
+        uniform float uPinkMix;
+        varying vec2 vUV;
+        varying float vTint;
+        void main() {
+          vec4 tx = texture2D(uTex, vUV);
+          float a = tx.a * uFade;
+          if (a < 0.06) discard;
+          vec3 greyCol = vec3(0.86, 0.84, 0.88);
+          vec3 pinkCol = mix(vec3(0.95, 0.34, 0.56), vec3(1.0, 0.82, 0.90), vTint * 0.65);
+          gl_FragColor = vec4(mix(greyCol, pinkCol, uPinkMix), a * 0.92);
+        }
+      `;
+
+      // -------- Shader 4: Pendar Cahaya Pink Halus di Belakang Kepala Bunga --------
+      const glowVS = `
+        attribute vec2 aPos;
+        uniform mat4 uMVP;
+        uniform vec3 uCamRight;
+        uniform vec3 uCamUp;
+        uniform vec3 uCenter;
+        uniform float uSize;
+        varying vec2 vCoord;
+        void main() {
+          vec3 wp = uCenter + uCamRight * (aPos.x * uSize) + uCamUp * (aPos.y * uSize);
+          vCoord = aPos * 2.0;
+          gl_Position = uMVP * vec4(wp, 1.0);
+        }
+      `;
+      const glowFS = P_PREC + `
+        uniform float uAlpha;
+        varying vec2 vCoord;
+        void main() {
+          float r = length(vCoord);
+          float g = exp(-r * r * 2.8) * (1.0 - smoothstep(0.65, 1.0, r));
+          gl_FragColor = vec4(vec3(0.92, 0.24, 0.50), g * uAlpha);
+        }
+      `;
+
+      roseGL.petalProg = linkProgram(gl, petalVS, petalFS, ["aUV"]);
+      roseGL.solidProg = linkProgram(gl, solidVS, solidFS, ["aPos", "aUV"]);
+      roseGL.partProg  = linkProgram(gl, partVS,  partFS,  ["aCorner", "aBox", "aStart", "aTarget"]);
+      roseGL.glowProg  = linkProgram(gl, glowVS,  glowFS,  ["aPos"]);
+      if (!roseGL.petalProg || !roseGL.solidProg || !roseGL.partProg || !roseGL.glowProg) {
+        roseGL.fallback = true;
+        return false;
+      }
+
+      // 1. Tekstur renda 117 bahasa (pink/putih/es-cyan & hijau untuk tangkai/daun)
+      const pinkAtlas = buildLaceTextTexture(1024, 15.5, 10.5, 14.5, [
+        "#fff5f9", "#ffe2ee", "#ff8fc0", "#ff5c9e", "#d6f2ff", "#ffffff", "#ffadc9"
+      ], true);
+      const greenAtlas = buildLaceTextTexture(512, 14.5, 9.5, 13.0, [
+        "#e8fff2", "#c4ffde", "#9df5c2", "#ffffff"
+      ], false);
+      roseGL.pinkTex = createGLTexture(gl, pinkAtlas.canvas);
+      roseGL.greenTex = createGLTexture(gl, greenAtlas.canvas);
+
+      // 2. Buffer grid 1 kelopak
+      const pg = makePetalGridData(10, 12);
+      roseGL.petalBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.petalBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, pg.verts, gl.STATIC_DRAW);
+      roseGL.petalIdxBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, roseGL.petalIdxBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, pg.idx, gl.STATIC_DRAW);
+      roseGL.petalIdxCount = pg.idx.length;
+
+      // 3. Susun 64 kelopak spiral phyllotaxis (golden angle 137.508°)
+      const GOLDEN = 2.399963229728653;
+      const COUNT = 64;
+      roseGL.petals = [];
+      for (let i = 0; i < COUNT; i++) {
+        const p = i / (COUNT - 1);
+        const theta = i * GOLDEN;
+        const seed = (i * 0.6180339887) % 1.0;
+        roseGL.petals.push({
+          p,
+          theta,
+          rBase: 0.035 + Math.pow(p, 1.08) * 0.24,
+          yBase: 0.16 - p * 0.22,
+          len: 0.56 + Math.pow(p, 0.72) * 0.78 + Math.sin(i * 1.9) * 0.04,
+          wid: 0.24 + Math.pow(p, 0.76) * 0.50 + Math.cos(i * 2.3) * 0.03,
+          seed,
+          curlBias: 0.55 + Math.sin(i * 1.7) * 0.45,
+          ox: (i * 0.29) % 1.0,
+          oy: (i * 0.41) % 1.0,
+          sx: 0.24 + (i % 3) * 0.04,
+          sy: 0.22 + ((i + 1) % 3) * 0.04
+        });
+      }
+
+      // 4. Buffer tangkai + receptacle
+      const sm = makeStemMeshData();
+      roseGL.solidBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.solidBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, sm.verts, gl.STATIC_DRAW);
+      roseGL.solidIdxBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, roseGL.solidIdxBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, sm.idx, gl.STATIC_DRAW);
+      roseGL.stemIdxCount = sm.idx.length;
+
+      // 5. Sepal hijau (6 lembar melingkar di bawah kepala mawar seperti frame 00:26)
+      roseGL.sepals = [];
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2 + 0.25;
+        const dir = norm3([Math.cos(ang) * 0.85, -0.45 - (i % 2) * 0.12, Math.sin(ang) * 0.85]);
+        const side = norm3([-Math.sin(ang), 0, Math.cos(ang)]);
+        const orig = [Math.cos(ang) * 0.10, -0.04, Math.sin(ang) * 0.10];
+        const m = makeCurvedLeafData(orig, dir, side, 0.72 + (i % 2) * 0.10, 0.13, 0.11, 0.26, 6, 10, 1.35);
+        const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, m.verts, gl.STATIC_DRAW);
+        const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+        roseGL.sepals.push({ vb, ib, count: m.idx.length, anchor: orig, coreFill: 0.18 });
+      }
+
+      // 6. Daun majemuk kiri (1 terminal + 2 side leaflets + tangkai daun) & 1 daun kanan (00:28)
+      roseGL.leafMeshes = [];
+      const addStaticGreen = (m, anchor, coreFill = 0.20) => {
+        const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, m.verts, gl.STATIC_DRAW);
+        const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+        roseGL.leafMeshes.push({ vb, ib, count: m.idx.length, anchor, coreFill });
+      };
+
+      const leftNode = stemSpine(0.46);
+      const leftElbow = [leftNode[0] - 0.56, leftNode[1] - 0.30, leftNode[2] + 0.12];
+      addStaticGreen(makeThinStalkData(leftNode, leftElbow, 0.022, 0.014), leftNode, 0.85);
+      // Terminal leaflet kiri bawah
+      addStaticGreen(makeCurvedLeafData(leftElbow, norm3([-0.78, -0.58, 0.22]), norm3([0.30, -0.15, 0.94]), 0.82, 0.28, 0.08, 0.14, 7, 11, 1.5), leftNode, 0.16);
+      // Side leaflet atas-kiri
+      const lSideA = [leftNode[0] - 0.34, leftNode[1] - 0.18, leftNode[2] + 0.08];
+      addStaticGreen(makeCurvedLeafData(lSideA, norm3([-0.42, 0.72, 0.55]), norm3([0.84, 0.32, 0.44]), 0.56, 0.21, 0.05, 0.10, 6, 9, 1.25), leftNode, 0.16);
+      // Side leaflet bawah-kiri
+      addStaticGreen(makeCurvedLeafData(lSideA, norm3([-0.24, -0.84, 0.48]), norm3([0.92, -0.16, 0.36]), 0.52, 0.18, 0.04, 0.09, 6, 9, 1.2), leftNode, 0.16);
+
+      // Daun kanan kecil
+      const rightNode = stemSpine(0.62);
+      const rightTipBase = [rightNode[0] + 0.26, rightNode[1] - 0.08, rightNode[2] - 0.08];
+      addStaticGreen(makeThinStalkData(rightNode, rightTipBase, 0.019, 0.012), rightNode, 0.82);
+      addStaticGreen(makeCurvedLeafData(rightTipBase, norm3([0.84, -0.34, -0.42]), norm3([0.36, 0.02, 0.93]), 0.64, 0.23, 0.06, 0.12, 6, 10, 1.35), rightNode, 0.16);
+
+      // 7. Partikel teks melayang & berkumpul (260 frase riil dari atlas 117 bahasa)
+      const boxes = pinkAtlas.wordBoxes;
+      const pCount = Math.min(260, boxes.length > 0 ? Math.max(180, boxes.length) : 0);
+      const pCorners = [], pBoxes = [], pStarts = [], pTargets = [], pIdx = [];
+      const corners = [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]];
+      for (let i = 0; i < pCount; i++) {
+        const bx = boxes[i % boxes.length];
+        const phase = Math.random();
+        // Sebar awal di layar lebar (frame 00:00–00:02)
+        const sx = (Math.random() - 0.5) * 6.8;
+        const sy = (Math.random() - 0.5) * 5.2 + 0.1;
+        const sz = (Math.random() - 0.5) * 2.8;
+        // Target membentuk siluet kuncup & kelopak depan
+        const ang = Math.random() * Math.PI * 2;
+        const rad = 0.05 + Math.pow(Math.random(), 0.7) * 0.52;
+        const ty = lerp(-0.22, 0.98, Math.random());
+        const env = Math.sin(clamp01((ty + 0.25) / 1.25) * Math.PI);
+        const tx = Math.cos(ang) * rad * (0.45 + 0.65 * env);
+        const tz = Math.sin(ang) * rad * (0.45 + 0.65 * env);
+
+        const baseV = i * 4;
+        for (let c = 0; c < 4; c++) {
+          pCorners.push(corners[c][0], corners[c][1], phase);
+          pBoxes.push(bx.u0, bx.v0, bx.u1, bx.v1);
+          pStarts.push(sx, sy, sz);
+          pTargets.push(tx, ty, tz);
+        }
+        pIdx.push(baseV, baseV + 1, baseV + 2, baseV + 1, baseV + 3, baseV + 2);
+      }
+
+      roseGL.partBuf = gl.createBuffer();
+      const stridePart = 13; // 3+4+3+3 floats per vertex
+      const inter = new Float32Array(pCount * 4 * stridePart);
+      for (let k = 0; k < pCount * 4; k++) {
+        inter[k * stridePart + 0] = pCorners[k * 3];
+        inter[k * stridePart + 1] = pCorners[k * 3 + 1];
+        inter[k * stridePart + 2] = pCorners[k * 3 + 2];
+        inter[k * stridePart + 3] = pBoxes[k * 4];
+        inter[k * stridePart + 4] = pBoxes[k * 4 + 1];
+        inter[k * stridePart + 5] = pBoxes[k * 4 + 2];
+        inter[k * stridePart + 6] = pBoxes[k * 4 + 3];
+        inter[k * stridePart + 7] = pStarts[k * 3];
+        inter[k * stridePart + 8] = pStarts[k * 3 + 1];
+        inter[k * stridePart + 9] = pStarts[k * 3 + 2];
+        inter[k * stridePart + 10] = pTargets[k * 3];
+        inter[k * stridePart + 11] = pTargets[k * 3 + 1];
+        inter[k * stridePart + 12] = pTargets[k * 3 + 2];
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.partBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, inter, gl.STATIC_DRAW);
+      roseGL.partIdxBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, roseGL.partIdxBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(pIdx), gl.STATIC_DRAW);
+      roseGL.partIdxCount = pIdx.length;
+
+      // 8. Quad pendar cahaya pink di belakang kepala mawar
+      roseGL.glowBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.glowBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5]), gl.STATIC_DRAW);
+
+      gl.clearColor(0.008, 0.004, 0.010, 1.0);
+      return true;
+    }
+
+    let flowerAnimId = null, flowerStartTime = 0;
+    let flowerDragging = false, flowerLastX = 0, flowerLastY = 0;
+    let userYaw = 0, userPitch = 0;
 
     function resizeFlowerCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5), w = window.innerWidth, h = window.innerHeight;
-      flowerCanvas.width = Math.floor(w * dpr); flowerCanvas.height = Math.floor(h * dpr);
-      flowerCanvas.style.width = `${w}px`; flowerCanvas.style.height = `${h}px`;
-      fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth, h = window.innerHeight;
+      flowerCanvas.width = Math.floor(w * dpr);
+      flowerCanvas.height = Math.floor(h * dpr);
+      flowerCanvas.style.width = `${w}px`;
+      flowerCanvas.style.height = `${h}px`;
+      if (roseGL.gl) roseGL.gl.viewport(0, 0, flowerCanvas.width, flowerCanvas.height);
     }
 
     function renderFlowerFrame(now) {
       if (!flowerOverlay.classList.contains("open")) { flowerAnimId = null; return; }
-      const t = (now - flowerStartTime) / 1000, w = window.innerWidth, h = window.innerHeight, cx = w / 2, cy = h * 0.48;
-      curTiltX += (targetTiltX - curTiltX) * 0.12; curTiltY += (targetTiltY - curTiltY) * 0.12;
-      const baseScale = Math.min(w / 340, h / 590);
-      const budIn = easeOutCubic(clamp01((t - 1.2) / 1.4)), bloom = easeInOutCubic(clamp01((t - 2.5) / 3.4)), stemIn = easeOutCubic(clamp01((t - 0.8) / 1.8));
-      let zoom = 1.0, camShiftY = 0, zoomTextAlpha = 0;
-      if (t > 6.4 && t < 12.8) {
-        const wave = easeInOutCubic(clamp01((t - 6.4) / 1.9)) * (1 - easeInOutCubic(clamp01((t - 10.6) / 2.2)));
-        zoom = 1.0 + wave * 2.15; camShiftY = wave * 58; zoomTextAlpha = clamp01((wave - 0.35) / 0.55);
-      }
-      if (t > 2.8) flowerCaption.classList.add("show");
-      const swayRot = Math.sin(t * 0.65) * 0.035 + curTiltX * 0.08, swayY = Math.sin(t * 0.9) * 4;
+      const gl = roseGL.gl;
+      if (!gl || roseGL.fallback) return;
 
-      fCtx.clearRect(0, 0, w, h);
-      const haloR = Math.min(w, h) * (0.28 + bloom * 0.16) * Math.min(1.5, zoom);
-      const halo = fCtx.createRadialGradient(cx + curTiltX*14, cy + (-56 + camShiftY*0.4)*baseScale, 6, cx + curTiltX*14, cy + (-56 + camShiftY*0.4)*baseScale, haloR);
-      halo.addColorStop(0, `rgba(255,68,146,${(0.34 * Math.max(budIn * 0.7, bloom)).toFixed(3)})`);
-      halo.addColorStop(0.5, `rgba(180,24,90,${(0.12 * Math.max(budIn * 0.7, bloom)).toFixed(3)})`);
-      halo.addColorStop(1, "rgba(0,0,0,0)");
-      fCtx.fillStyle = halo; fCtx.fillRect(0, 0, w, h);
+      const t = (now - flowerStartTime) / 1000;
+      const w = window.innerWidth, h = window.innerHeight;
+      const aspect = Math.max(0.45, w / Math.max(1, h));
+      const baseDist = aspect < 0.70 ? 5.9 : (aspect < 1.0 ? 5.15 : 4.35);
 
-      if (t < 3.2) {
-        const fadeOutP = 1 - easeOutCubic(clamp01((t - 2.0) / 1.1));
-        for (let i = 0; i < assemblyParticles.length; i++) {
-          const p = assemblyParticles[i], prog = easeOutCubic(clamp01((t - p.delay) / 1.8));
-          const alpha = (0.2 + 0.8 * prog) * fadeOutP; if (alpha < 0.03) continue;
-          const dw = p.sprite.w * p.scale * baseScale * 0.85, dh = p.sprite.h * p.scale * baseScale * 0.85;
-          fCtx.globalAlpha = alpha;
-          fCtx.drawImage(p.sprite.canvas, cx + (p.sx + (p.tx - p.sx)*prog)*baseScale - dw/2, cy + (p.sy + (p.ty - p.sy)*prog + swayY)*baseScale - dh/2, dw, dh);
-        }
-        fCtx.globalAlpha = 1;
+      // ==== ALUR SINEMATIK MIRIP VIDEO (00:00 – 00:31) ====
+      // 0.0 - 2.0s  : Kata putih melayang di layar hitam (00:00)
+      // 2.0 - 6.2s  : Arus kata pink berkumpul membentuk kuncup + tangkai (00:02–00:06)
+      // 6.2 - 9.8s  : Kuncup mawar berdiri tegak (00:08–00:12)
+      // 9.8 - 15.2s : Kelopak 3D spiral mekar penuh (00:13–00:18)
+      // 15.2 - 20.6s: Macro dive ke dalam kelopak (00:20–00:24)
+      // 20.6 - 23.6s: Sudut bawah melihat sepal & tangkai (00:26–00:27)
+      // 23.6s+      : Tarik mundur ke hero 3/4 mawar utuh + putar halus (00:28–00:30)
+      const gatherProg = clamp01((t - 1.2) / 4.8);
+      const pinkMix    = smoothstep(1.2, 3.0, t);
+      const partFade   = smoothstep(0.0, 0.8, t) * (1.0 - smoothstep(5.4, 7.6, t));
+      const budFade    = smoothstep(2.6, 5.2, t);
+      const stemGrow   = easeOutCubic(clamp01((t - 2.6) / 3.2));
+      const bloom      = easeInOutCubic(clamp01((t - 8.6) / 5.4));
+
+      // Bobot transisi macro & sudut bawah
+      const macroW = smoothstep(14.8, 16.4, t) * (1.0 - smoothstep(19.6, 21.0, t));
+      const underW = smoothstep(20.4, 21.8, t) * (1.0 - smoothstep(23.0, 24.4, t));
+      const heroW  = smoothstep(23.2, 25.0, t);
+
+      if (t > 6.5) flowerCaption.classList.add("show");
+
+      // Sudut kamera otomatis (yaw, pitch, dist, targetY)
+      let yaw = t * 0.24;
+      let pitch = 0.14;
+      let dist = baseDist * 0.78;
+      let target = [0.0, 0.26, 0.0];
+
+      // Naikkan sedikit saat mekar penuh (00:14–00:18)
+      const bloomElev = smoothstep(8.8, 13.8, t) * (1.0 - macroW);
+      pitch = lerp(pitch, 0.62, bloomElev);
+      dist = lerp(dist, baseDist * 0.66, bloomElev);
+      target[1] = lerp(target[1], 0.36, bloomElev);
+
+      // Macro dive tajam ke kelopak atas (00:20–00:24)
+      if (macroW > 0.001) {
+        yaw = lerp(yaw, t * 0.18 + 0.4, macroW);
+        pitch = lerp(pitch, 0.78, macroW);
+        dist = lerp(dist, 1.48, macroW);
+        target = [lerp(target[0], 0.08, macroW), lerp(target[1], 0.48, macroW), lerp(target[2], 0.12, macroW)];
       }
 
-      fCtx.save(); fCtx.translate(cx, cy + (swayY + camShiftY)*baseScale); fCtx.scale(baseScale*zoom, baseScale*zoom); fCtx.rotate(swayRot);
-      if (stemIn > 0.01) {
-        fCtx.save(); fCtx.globalAlpha = stemIn * (1 - zoomTextAlpha * 0.85);
-        fCtx.translate(curTiltX*8, 86 + curTiltY*5 + (1 - stemIn)*28); fCtx.scale(0.92 + 0.08*stemIn, 0.88 + 0.12*stemIn);
-        fCtx.drawImage(roseStemLayer, -133, -149, 266, 298); fCtx.restore();
+      // Mengintip dari bawah ke sepal hijau & tangkai (00:26)
+      if (underW > 0.001) {
+        pitch = lerp(pitch, -0.46, underW);
+        dist = lerp(dist, baseDist * 0.68, underW);
+        target = [lerp(target[0], 0.0, underW), lerp(target[1], -0.18, underW), lerp(target[2], 0.0, underW)];
       }
-      const budFade = budIn * (1 - easeInOutCubic(clamp01((t - 2.6) / 1.8)));
+
+      // Tarik mundur ke tampilan utuh mawar + tangkai + daun (00:28–00:30)
+      if (heroW > 0.001) {
+        yaw = lerp(yaw, 0.35 + (t - 23.2) * 0.22, heroW);
+        pitch = lerp(pitch, 0.34, heroW);
+        dist = lerp(dist, baseDist * 1.04, heroW);
+        target = [lerp(target[0], -0.08, heroW), lerp(target[1], -0.34, heroW), lerp(target[2], 0.0, heroW)];
+      }
+
+      yaw += userYaw;
+      pitch = Math.max(-0.85, Math.min(1.25, pitch + userPitch));
+
+      const eye = [
+        target[0] + Math.sin(yaw) * Math.cos(pitch) * dist,
+        target[1] + Math.sin(pitch) * dist,
+        target[2] + Math.cos(yaw) * Math.cos(pitch) * dist
+      ];
+
+      const view = mat4LookAt(eye, target, [0, 1, 0]);
+      const proj = mat4Perspective(0.68, aspect, 0.12, 30.0);
+      const mvp = mat4Mul(proj, view);
+
+      // Vektor right & up kamera dari baris matriks view (untuk billboard partikel & glow)
+      const camRight = [view[0], view[4], view[8]];
+      const camUp    = [view[1], view[5], view[9]];
+
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.CULL_FACE);
+
+      // ---------- PASS A: Pendar cahaya lembut di belakang kepala bunga ----------
       if (budFade > 0.01) {
-        const bS = 220 * (0.72 + 0.28*budIn + bloom*0.12);
-        fCtx.save(); fCtx.globalAlpha = budFade; fCtx.translate(curTiltX*10, -68 + curTiltY*6);
-        fCtx.drawImage(roseBudLayer, -bS/2, -bS/2, bS, bS); fCtx.restore();
+        gl.useProgram(roseGL.glowProg);
+        gl.depthMask(false);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.glowBuf);
+        gl.enableVertexAttribArray(0);
+        gl.disableVertexAttribArray(1);
+        gl.disableVertexAttribArray(2);
+        gl.disableVertexAttribArray(3);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.uniformMatrix4fv(gl.getUniformLocation(roseGL.glowProg, "uMVP"), false, mvp);
+        gl.uniform3fv(gl.getUniformLocation(roseGL.glowProg, "uCamRight"), camRight);
+        gl.uniform3fv(gl.getUniformLocation(roseGL.glowProg, "uCamUp"), camUp);
+        gl.uniform3fv(gl.getUniformLocation(roseGL.glowProg, "uCenter"), [0.0, 0.42, 0.0]);
+        gl.uniform1f(gl.getUniformLocation(roseGL.glowProg, "uSize"), 2.4 + bloom * 1.15);
+        gl.uniform1f(gl.getUniformLocation(roseGL.glowProg, "uAlpha"), budFade * (0.20 + 0.12 * bloom) * (1.0 - macroW * 0.55));
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
-      if (bloom > 0.01) {
-        const headDim = 1 - zoomTextAlpha * 0.58;
-        for (let i = 0; i < roseRingLayers.length; i++) {
-          const rl = roseRingLayers[i], localOpen = easeOutCubic(clamp01(bloom*1.32 - i*0.06)), drawS = 268 * (0.28 + 0.72*localOpen);
-          fCtx.save(); fCtx.globalAlpha = clamp01(bloom * 1.6) * headDim;
-          fCtx.translate(curTiltX*12*rl.depthScale, -60 + curTiltY*8*rl.depthScale);
-          fCtx.rotate((1 - localOpen)*(i%2===0 ? -0.35 : 0.35) + Math.sin(t*0.45 + i*0.7)*0.018);
-          fCtx.drawImage(rl.canvas, -drawS/2, -drawS/2, drawS, drawS); fCtx.restore();
-        }
-        if (bloom > 0.15) {
-          const lipProg = easeOutCubic(clamp01((bloom - 0.15) / 0.85)), lipS = 268 * (0.45 + 0.55*lipProg);
-          fCtx.save(); fCtx.globalAlpha = lipProg * headDim; fCtx.translate(curTiltX*15, -56 + curTiltY*10);
-          fCtx.drawImage(roseFrontLipLayer, -lipS/2, -lipS/2, lipS, lipS); fCtx.restore();
-        }
-      }
-      fCtx.restore();
 
-      if (zoomTextAlpha > 0.02) {
-        const zSize = Math.min(w, h) * 1.08;
-        fCtx.save(); fCtx.globalAlpha = zoomTextAlpha * 0.96; fCtx.translate(cx + curTiltX*22, cy - 16 + curTiltY*16);
-        fCtx.scale(0.92 + zoomTextAlpha*0.10, 0.92 + zoomTextAlpha*0.10);
-        fCtx.drawImage(roseZoomLayer, -zSize/2, -zSize/2, zSize, zSize); fCtx.restore();
-      }
-      if (budIn > 0.05 || bloom > 0.05) {
-        const eAlpha = Math.max(budIn, bloom) * (1 - zoomTextAlpha * 0.65);
-        for (let i = 0; i < twinkleDots.length; i++) {
-          const d = twinkleDots[i], tw = 0.25 + 0.75 * Math.abs(Math.sin(t*d.speed*1.5 + d.phase));
-          const sz = d.size * tw * baseScale;
-          fCtx.globalAlpha = tw * 0.78 * eAlpha;
-          fCtx.drawImage(glowDotImg, cx + (d.x + curTiltX*18)*baseScale - sz/2, cy + (d.y - ((t*10*d.speed + d.phase*15)%90) + 45 + curTiltY*12)*baseScale - sz/2, sz, sz);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+      // ---------- PASS B: Tangkai, Receptacle, Sepal & Daun Hijau (Depth Write ON) ----------
+      if (stemGrow > 0.01) {
+        gl.useProgram(roseGL.solidProg);
+        gl.depthMask(true);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, roseGL.greenTex);
+        gl.uniform1i(gl.getUniformLocation(roseGL.solidProg, "uTex"), 0);
+        gl.uniformMatrix4fv(gl.getUniformLocation(roseGL.solidProg, "uMVP"), false, mvp);
+        gl.uniform1f(gl.getUniformLocation(roseGL.solidProg, "uTime"), t);
+        gl.uniform1f(gl.getUniformLocation(roseGL.solidProg, "uFade"), smoothstep(2.6, 4.4, t));
+        gl.enableVertexAttribArray(0);
+        gl.enableVertexAttribArray(1);
+        gl.disableVertexAttribArray(2);
+        gl.disableVertexAttribArray(3);
+
+        const drawSolid = (vb, ib, count, anchor, grow, coreFill) => {
+          gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+          gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
+          gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+          gl.uniform3fv(gl.getUniformLocation(roseGL.solidProg, "uAnchor"), anchor);
+          gl.uniform1f(gl.getUniformLocation(roseGL.solidProg, "uGrow"), grow);
+          gl.uniform1f(gl.getUniformLocation(roseGL.solidProg, "uCoreFill"), coreFill);
+          gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
+        };
+
+        // Tangkai utama tumbuh dari pangkal ke atas
+        drawSolid(roseGL.solidBuf, roseGL.solidIdxBuf, roseGL.stemIdxCount, [0.0, -2.35, 0.0], stemGrow, 0.72);
+        // 6 Sepal di bawah bunga
+        const sepalGrow = easeOutCubic(clamp01((t - 4.0) / 2.2));
+        if (sepalGrow > 0.02) {
+          for (let i = 0; i < roseGL.sepals.length; i++) {
+            const sp = roseGL.sepals[i];
+            drawSolid(sp.vb, sp.ib, sp.count, sp.anchor, sepalGrow, sp.coreFill);
+          }
         }
-        fCtx.globalAlpha = 1;
+        // Daun majemuk kiri & daun kanan
+        const leafGrow = easeOutCubic(clamp01((t - 4.5) / 2.8));
+        if (leafGrow > 0.02) {
+          for (let i = 0; i < roseGL.leafMeshes.length; i++) {
+            const lf = roseGL.leafMeshes[i];
+            drawStaticOrLeaf: drawSolid(lf.vb, lf.ib, lf.count, lf.anchor, leafGrow, lf.coreFill);
+          }
+        }
       }
+
+      // ---------- PASS C: 64 Kelopak Mawar Renda (diurutkan back-to-front terhadap kamera) ----------
+      if (budFade > 0.01) {
+        gl.useProgram(roseGL.petalProg);
+        gl.depthMask(false);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, roseGL.pinkTex);
+
+        const uMVP = gl.getUniformLocation(roseGL.petalProg, "uMVP");
+        const uBloom = gl.getUniformLocation(roseGL.petalProg, "uBloom");
+        const uTime = gl.getUniformLocation(roseGL.petalProg, "uTime");
+        const uHeadScale = gl.getUniformLocation(roseGL.petalProg, "uHeadScale");
+        const uFade = gl.getUniformLocation(roseGL.petalProg, "uFade");
+        const uMacro = gl.getUniformLocation(roseGL.petalProg, "uMacro");
+        const uP1 = gl.getUniformLocation(roseGL.petalProg, "uP1");
+        const uP2 = gl.getUniformLocation(roseGL.petalProg, "uP2");
+        const uTexOff = gl.getUniformLocation(roseGL.petalProg, "uTexOff");
+        const uP = gl.getUniformLocation(roseGL.petalProg, "uP");
+
+        gl.uniform1i(gl.getUniformLocation(roseGL.petalProg, "uTex"), 0);
+        gl.uniformMatrix4fv(uMVP, false, mvp);
+        gl.uniform1f(uBloom, bloom);
+        gl.uniform1f(uTime, t);
+        gl.uniform1f(uHeadScale, lerp(0.55, 1.0, budFade));
+        gl.uniform1f(uFade, budFade);
+        gl.uniform1f(uMacro, macroW);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.petalBuf);
+        gl.enableVertexAttribArray(0);
+        gl.disableVertexAttribArray(1);
+        gl.disableVertexAttribArray(2);
+        gl.disableVertexAttribArray(3);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, roseGL.petalIdxBuf);
+
+        // Hitung jarak tiap kelopak terhadap kamera untuk urutan transparansi renda yang akurat
+        const cx = eye[0], cy = eye[1], cz = eye[2];
+        const sorted = roseGL.petals.slice().sort((a, b) => {
+          const ra = a.rBase + a.len * (0.35 + 0.55 * bloom);
+          const rb = b.rBase + b.len * (0.35 + 0.55 * bloom);
+          const ax = Math.cos(a.theta) * ra - cx, az = Math.sin(a.theta) * ra - cz, ay = a.yBase + 0.35 - cy;
+          const bx = Math.cos(b.theta) * rb - cx, bz = Math.sin(b.theta) * rb - cz, by = b.yBase + 0.35 - cy;
+          return (bx * bx + by * by + bz * bz) - (ax * ax + ay * ay + az * az);
+        });
+
+        for (let i = 0; i < sorted.length; i++) {
+          const pt = sorted[i];
+          gl.uniform4f(uP1, pt.p, pt.theta, pt.rBase, pt.yBase);
+          gl.uniform4f(uP2, pt.len, pt.wid, pt.seed, pt.curlBias);
+          gl.uniform4f(uTexOff, pt.ox, pt.oy, pt.sx, pt.sy);
+          gl.uniform1f(uP, pt.p);
+          gl.drawElements(gl.TRIANGLES, roseGL.petalIdxCount, gl.UNSIGNED_SHORT, 0);
+        }
+      }
+
+      // ---------- PASS D: Kata-kata Melayang & Berkumpul (00:00–00:07) ----------
+      if (partFade > 0.01) {
+        gl.useProgram(roseGL.partProg);
+        gl.depthMask(false);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, roseGL.pinkTex);
+        gl.uniform1i(gl.getUniformLocation(roseGL.partProg, "uTex"), 0);
+        gl.uniformMatrix4fv(gl.getUniformLocation(roseGL.partProg, "uMVP"), false, mvp);
+        gl.uniform3fv(gl.getUniformLocation(roseGL.partProg, "uCamRight"), camRight);
+        gl.uniform3fv(gl.getUniformLocation(roseGL.partProg, "uCamUp"), camUp);
+        gl.uniform1f(gl.getUniformLocation(roseGL.partProg, "uGather"), gatherProg);
+        gl.uniform1f(gl.getUniformLocation(roseGL.partProg, "uTime"), t);
+        gl.uniform1f(gl.getUniformLocation(roseGL.partProg, "uScaleW"), 1.0);
+        gl.uniform1f(gl.getUniformLocation(roseGL.partProg, "uFade"), partFade);
+        gl.uniform1f(gl.getUniformLocation(roseGL.partProg, "uPinkMix"), pinkMix);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, roseGL.partBuf);
+        const st = 13 * 4;
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, st, 0);
+        gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, st, 12);
+        gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, st, 28);
+        gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, st, 40);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, roseGL.partIdxBuf);
+        gl.drawElements(gl.TRIANGLES, roseGL.partIdxCount, gl.UNSIGNED_SHORT, 0);
+      }
+
+      gl.depthMask(true);
       flowerAnimId = requestAnimationFrame(renderFlowerFrame);
     }
 
     function openLoveFlower() {
-      closeAllModals(true); ensureRoseAssets(); resizeFlowerCanvas();
-      targetTiltX = 0; targetTiltY = 0; curTiltX = 0; curTiltY = 0;
-      flowerStartTime = performance.now(); flowerCaption.classList.remove("show");
-      flowerOverlay.classList.add("open"); document.body.classList.add("no-scroll");
-      if (flowerAnimId) cancelAnimationFrame(flowerAnimId);
-      flowerAnimId = requestAnimationFrame(renderFlowerFrame);
+      closeAllModals(true);
+      flowerCaption.classList.remove("show");
+      flowerOverlay.classList.add("open");
+      document.body.classList.add("no-scroll");
+      userYaw = 0;
+      userPitch = 0;
+
+      const ok = initRoseWebGL();
+      resizeFlowerCanvas();
+      flowerStartTime = performance.now();
+
+      if (ok) {
+        if (flowerAnimId) cancelAnimationFrame(flowerAnimId);
+        flowerAnimId = requestAnimationFrame(renderFlowerFrame);
+      } else {
+        flowerCaption.textContent = "Perangkat ini tidak mendukung WebGL 3D, tapi bunganya tetap untukmu, Ibell 🌹";
+        flowerCaption.classList.add("show");
+      }
     }
 
     function closeLoveFlower() {
       flowerOverlay.classList.remove("open");
       if (flowerAnimId) { cancelAnimationFrame(flowerAnimId); flowerAnimId = null; }
       document.body.classList.remove("no-scroll");
-      if (!feedbackPromptShown) { feedbackPromptShown = true; setTimeout(() => openModal("feedback"), 260); }
+      if (!feedbackPromptShown) {
+        feedbackPromptShown = true;
+        setTimeout(() => openModal("feedback"), 260);
+      }
     }
 
-    flowerCanvas.addEventListener("pointerdown", e => { flowerDragging = true; flowerLastX = e.clientX; flowerLastY = e.clientY; });
+    flowerCanvas.addEventListener("pointerdown", e => {
+      flowerDragging = true;
+      flowerLastX = e.clientX;
+      flowerLastY = e.clientY;
+    });
     window.addEventListener("pointermove", e => {
       if (!flowerDragging) return;
-      targetTiltX = Math.max(-1.6, Math.min(1.6, targetTiltX + (e.clientX - flowerLastX) * 0.012));
-      targetTiltY = Math.max(-1.2, Math.min(1.2, targetTiltY + (e.clientY - flowerLastY) * 0.010));
-      flowerLastX = e.clientX; flowerLastY = e.clientY;
+      userYaw += (e.clientX - flowerLastX) * -0.0085;
+      userPitch += (e.clientY - flowerLastY) * 0.0065;
+      flowerLastX = e.clientX;
+      flowerLastY = e.clientY;
     });
-    const endFlowerDrag = () => { flowerDragging = false; targetTiltX = 0; targetTiltY = 0; };
+    const endFlowerDrag = () => { flowerDragging = false; };
     window.addEventListener("pointerup", endFlowerDrag);
     window.addEventListener("pointercancel", endFlowerDrag);
     window.addEventListener("resize", () => { if (flowerOverlay.classList.contains("open")) resizeFlowerCanvas(); });
-    document.getElementById("replayFlowerBtn").addEventListener("click", () => { targetTiltX = 0; targetTiltY = 0; flowerStartTime = performance.now(); flowerCaption.classList.remove("show"); });
+
+    document.getElementById("replayFlowerBtn").addEventListener("click", () => {
+      userYaw = 0; userPitch = 0;
+      flowerStartTime = performance.now();
+      flowerCaption.classList.remove("show");
+    });
     document.getElementById("closeFlowerBtn").addEventListener("click", closeLoveFlower);
 
     /* ================= PENGATUR MODAL & PROGRES LANGKAH ================= */
