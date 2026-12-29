@@ -2774,7 +2774,7 @@
       <div class="rose-prompt-orb clickable" id="rosePromptOrb">🌹</div>
       <h2 class="modal-title" style="padding-right:0;">Tunggu Sebentar...</h2>
       <p class="modal-subtitle" style="margin-bottom:18px;line-height:1.5;">
-        Masih ada 1 bunga mawar spesial dari tulisan <b>"I Love You"</b> dalam 100+ bahasa khusus untukmu. Ketuk tombol di bawah ya!
+        Masih ada 1 bunga mawar spesial khusus untukmu. Ketuk tombol di bawah ya!
       </p>
       <button class="clay-pink btn-pill-action clickable" id="launchFlowerBtn" style="margin-top:0;">Buka Bunga Mawar 🌹</button>
     </div>
@@ -2791,7 +2791,7 @@
         <label class="fb-label" for="feedbackName">Tulis namanya yaah cantikkk ✨🥰</label>
         <input type="text" id="feedbackName" class="fb-input" placeholder="Misal: Ibell yang manis & bandel 😘" maxlength="60" />
 
-        <label class="fb-label" for="feedbackText">Dan tolong yaah pesan dan kesannya yaah kanjeng ratu 👑💙</label>
+        <label class="fb-label" for="feedbackText">Tolong yaah pesan dan kesannya yaah kanjeng ratu 👑💙</label>
         <textarea id="feedbackText" class="fb-textarea" placeholder="Tulis doa, pesan, kesan, atau cerita seru hari ini yaa... 🌸" maxlength="800"></textarea>
 
         <div class="fb-error" id="feedbackError"></div>
@@ -2865,10 +2865,10 @@
        ===================================================================== */
     const CONFIG = {
       recipientName: "My Dear Ibell",
-      birthdayDateLabel: "30 Desember 2026 • Selamat Ulang Tahun yaa Cantikkk",
+      birthdayDateLabel: "30 Desember • Selamat Ulang Tahun Cantikkk",
 
       photoUrl: "foto.jpeg",
-      photoCaption: "Terima kasih sudah selalu jadi rumah paling hangat untukku.",
+      photoCaption: "Terima kasih sudah selalu menjadi rumah paling hangat yang pernah kutemui.",
       photoNoteIg: "Maaf yaah cantikkk, fotonya hasil nyolong di IG 🤭",
 
       statBpmBase: 128,
@@ -2904,9 +2904,9 @@
         "Untuk kamu yang paling kusayang,",
         "Selamat ulang tahun! Terima kasih sudah lahir ke dunia dan hadir di hidupku. Sejak ada kamu, hari-hari biasa pun selalu terasa jauh lebih hangat dan berarti.",
         "Di usiamu yang baru ini, aku berdoa semoga kamu selalu diberi kesehatan, hati yang tenang, langkah yang dimudahkan, dan kebahagiaan yang nggak pernah putus.",
-        "Apa pun yang sedang kamu perjuangkan sekarang, ingat ya: kamu nggak pernah berjalan sendirian. Aku akan selalu jadi pendukung nomor satumu di setiap keputusanmu."
+        "Apa pun yang sedang kamu perjuangkan sekarang, ingat yaa cantikkk, kamu nggak pernah berjalan sendirian. Aku akan selalu jadi pendukung nomor satumu di setiap keputusanmu."
       ],
-      signature: "Dengan seluruh rasa sayang,\nOrang yang selalu bersyukur bisa mengenal kamu\u00A0💙",
+      signature: "Dengan seluruh rasa sayang,\nOrang yang selalu bersyukur bisa mengenal & mencintaimu segila ini\u00A0💙",
 
       jarNotes: [
         { emoji: "💙", theme: "blue",  title: "Selalu Ada", text: "Di hari yang berat maupun hari yang indah, tempat pulangmu selalu ada di sini." },
@@ -2920,7 +2920,7 @@
       ],
 
       finaleTitle: "Pesan Terakhir Untukmu 🌸",
-      finaleMessage: "Sekali lagi aku ucapkan Selamat Ulang Tahun yaa Cantikkk 🎂✨, Semoga sehat selalu 🤍, kurangin ngevapenya 🌬️🚫, perbanyak minum air putih 💧, serta jangan lupa konsumsi sayur 🥦 dan buahnya 🍓. Love youuu sooo mochhhh ibell bandelll 💙😘"
+      finaleMessage: "Sekali lagi aku ucapkan Selamat Ulang Tahun yaa Cantikkk 🎂✨, Semoga sehat selalu 🤍, kurangin ngevapenya 🌬️🚫, perbanyak minum air putih 💧, serta jangan lupa konsumsi sayur 🥦 dan buahnya 🍓. Love youuu sooo mochhhh ibell bandelll 💙😘 Maaf yaah gak bisa ada di sana & gak bisa kasih hadiah apa-apa 🙏"
     };
 
     /* ================= HELPER AMAN HTML ================= */
@@ -4306,7 +4306,7 @@
       feedbackListEl.innerHTML = "";
 
       if (feedbackItems.length === 0) {
-        feedbackListEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-soft);padding:8px 0;">Belum ada pesan yang masuk. Jadilah yang pertama ya cantikkk 🤭</div>`;
+        feedbackListEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-soft);padding:8px 0;
         return;
       }
 
