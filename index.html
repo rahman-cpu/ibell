@@ -1662,7 +1662,7 @@
       if (activeCount === 0 && tiles.length > 0) notePreview.innerHTML = `<h4>Semua Pesan Sudah Terbuka 💙</h4><p>Ketuk kotak abu-abu mana saja di dasar botol kalau mau baca lagi ya.</p>`;
     }
     document.getElementById("shakeJarBtn").addEventListener("click", shakeJar);
-    /* ================= FITUR "PESAN & KESAN" (WAJIB ISI + SANDI 365521) ================= */
+/* ================= FITUR "PESAN & KESAN" (WAJIB ISI + SANDI 365521) ================= */
     const STORAGE_KEY = "ibell_birthday_feedback_v1";
     const feedbackForm = document.getElementById("feedbackForm");
     const feedbackNameInput = document.getElementById("feedbackName");
@@ -1735,6 +1735,88 @@
              CONFIG.feedbackApiUrl.trim().startsWith("https://script.google.com/");
     }
 
+    function buildQueryUrl(payload) {
+      const params = new URLSearchParams();
+      Object.keys(payload).forEach(k => {
+        if (payload[k] !== undefined && payload[k] !== null) {
+          params.set(k, String(payload[k]));
+        }
+      });
+      params.set("t", String(Date.now()));
+      return `${CONFIG.feedbackApiUrl.trim()}?${params.toString()}`;
+    }
+
+    async function parseSheetResponse(res) {
+      const raw = await res.text();
+      const trimmed = raw.trim();
+      if (!trimmed) {
+        return { ok: false, error: "Respons kosong dari Apps Script." };
+      }
+      if (trimmed.charAt(0) === "<") {
+        return { ok: false, error: "Izin Deploy belum 'Siapa saja' (respons berupa halaman HTML/login).", isHtml: true };
+      }
+      try {
+        const data = JSON.parse(trimmed);
+        return data && typeof data === "object"
+          ? data
+          : { ok: false, error: "Format respons tidak valid." };
+      } catch (err) {
+        return { ok: false, error: "Gagal membaca respons JSON dari Sheet." };
+      }
+    }
+
+    async function sendToSheet(payload) {
+      if (!hasRemoteSheet()) return { ok: true, localOnly: true };
+
+      const apiUrl = CONFIG.feedbackApiUrl.trim();
+      // 1. Coba kirim via POST text/plain (tanpa preflight OPTIONS)
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const parsed = await parseSheetResponse(res);
+        if (parsed.ok || parsed.isHtml || parsed.error === "Sandi salah.") {
+          return parsed;
+        }
+      } catch (postErr) {
+        console.warn("[Pesan&Kesan] POST gagal, mencoba fallback GET:", postErr);
+      }
+
+      // 2. Fallback otomatis via GET (aman untuk WebView WhatsApp / Safari iOS)
+      //    Code.gs mencegah duplikat berdasarkan ID yang sama
+      try {
+        const res = await fetch(buildQueryUrl(payload), {
+          method: "GET",
+          redirect: "follow"
+        });
+        return await parseSheetResponse(res);
+      } catch (getErr) {
+        console.warn("[Pesan&Kesan] GET fallback gagal:", getErr);
+        return { ok: false, error: "Koneksi gagal. Pastikan sinyal aktif & URL /exec sudah benar." };
+      }
+    }
+
+    async function retryPendingFeedbacks() {
+      const pending = feedbackItems.filter(x => x && x.synced === false);
+      if (pending.length === 0) return;
+      for (const item of pending) {
+        const result = await sendToSheet({
+          action: "add",
+          id: item.id,
+          time: item.time,
+          name: item.name,
+          text: item.text
+        });
+        if (result && result.ok) {
+          item.synced = true;
+        }
+      }
+      saveLocalFeedbacks();
+    }
+
     async function syncFeedbacksFromSheet() {
       if (!hasRemoteSheet()) {
         feedbackSyncBadge.textContent = "📱 Tersimpan di HP ini";
@@ -1742,39 +1824,31 @@
         return;
       }
       feedbackSyncBadge.textContent = "🔄 Menyinkronkan...";
+      await retryPendingFeedbacks();
+
       try {
-        const res = await fetch(`${CONFIG.feedbackApiUrl.trim()}?action=list&t=${Date.now()}`);
-        const data = await res.json();
+        const res = await fetch(buildQueryUrl({ action: "list" }), {
+          method: "GET",
+          redirect: "follow"
+        });
+        const data = await parseSheetResponse(res);
         if (data && data.ok && Array.isArray(data.items)) {
-          feedbackItems = data.items;
+          const remoteIds = new Set(data.items.map(i => i.id));
+          const stillPending = feedbackItems.filter(i => i && i.synced === false && !remoteIds.has(i.id));
+          feedbackItems = stillPending.concat(
+            data.items.map(i => ({ ...i, synced: true }))
+          );
           saveLocalFeedbacks();
-          feedbackSyncBadge.textContent = "🟢 Terhubung Google Sheets";
+          feedbackSyncBadge.textContent = stillPending.length > 0
+            ? `⚠️ ${stillPending.length} pesan menunggu sinkron`
+            : "🟢 Terhubung Google Sheets";
         } else {
-          feedbackSyncBadge.textContent = "⚠️ Mode Lokal";
+          feedbackSyncBadge.textContent = `⚠️ ${data.error || "Mode Lokal"}`;
         }
       } catch (e) {
         feedbackSyncBadge.textContent = "⚠️ Offline (Lokal)";
       }
       renderFeedbackList();
-    }
-
-    async function sendToSheet(payload) {
-      if (!hasRemoteSheet()) return true;
-      try {
-        const res = await fetch(CONFIG.feedbackApiUrl.trim(), {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        try {
-          const data = await res.json();
-          return data && data.ok !== false;
-        } catch (parseErr) {
-          return res.ok;
-        }
-      } catch (e) {
-        return false;
-      }
     }
 
     function updateFeedbackMandatoryState() {
@@ -1802,12 +1876,13 @@
       feedbackItems.forEach(item => {
         const card = document.createElement("div");
         card.className = "fb-item";
+        const syncMark = item.synced === false ? " • ⏳ Belum masuk Sheet" : "";
 
         if (isAdminUnlocked && editingId === item.id) {
           card.innerHTML = `
             <div class="fb-item-head">
               <span class="fb-item-name">${escapeHtml(item.name)}</span>
-              <span class="fb-item-time">${escapeHtml(item.time || "")}</span>
+              <span class="fb-item-time">${escapeHtml((item.time || "") + syncMark)}</span>
             </div>
             <textarea class="fb-textarea" id="editArea_${escapeHtml(item.id)}" style="min-height:68px;margin-top:4px;">${escapeHtml(item.text)}</textarea>
             <div class="fb-item-actions">
@@ -1825,7 +1900,7 @@
           card.innerHTML = `
             <div class="fb-item-head">
               <span class="fb-item-name">👑 ${escapeHtml(item.name)}</span>
-              <span class="fb-item-time">${escapeHtml(item.time || "")}</span>
+              <span class="fb-item-time">${escapeHtml((item.time || "") + syncMark)}</span>
             </div>
             <div class="fb-item-text">${escapeHtml(item.text)}</div>
             ${actionsHtml}`;
@@ -1851,7 +1926,8 @@
             saveLocalFeedbacks();
             editingId = null;
             renderFeedbackList();
-            await sendToSheet({ action: "edit", pin: CONFIG.adminPin, id, text: newText });
+            const res = await sendToSheet({ action: "edit", pin: CONFIG.adminPin, id, text: newText });
+            feedbackSyncBadge.textContent = res.ok ? "🟢 Perubahan tersimpan di Sheets" : `⚠️ Edit gagal: ${res.error || "Cek koneksi"}`;
           }
         });
       });
@@ -1868,7 +1944,8 @@
           pendingDeleteId = null;
           saveLocalFeedbacks();
           renderFeedbackList();
-          await sendToSheet({ action: "delete", pin: CONFIG.adminPin, id });
+          const res = await sendToSheet({ action: "delete", pin: CONFIG.adminPin, id });
+          feedbackSyncBadge.textContent = res.ok ? "🟢 Terhapus dari Sheets" : `⚠️ Hapus gagal: ${res.error || "Cek koneksi"}`;
         });
       });
     }
@@ -1897,25 +1974,42 @@
         id: `MSG-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`,
         time: formatTimeNow(),
         name: nameVal,
-        text: autoAddEmoji(textVal)
+        text: autoAddEmoji(textVal),
+        synced: false
       };
 
       feedbackItems.unshift(newItem);
       saveLocalFeedbacks();
 
-      const synced = await sendToSheet({ action: "add", ...newItem });
-      if (hasRemoteSheet()) {
-        feedbackSyncBadge.textContent = synced ? "🟢 Tersimpan di Google Sheets" : "⚠️ Tersimpan Lokal";
-      }
+      const res = await sendToSheet({
+        action: "add",
+        id: newItem.id,
+        time: newItem.time,
+        name: newItem.name,
+        text: newItem.text
+      });
 
-      feedbackNameInput.value = "";
-      feedbackTextInput.value = "";
       feedbackSubmitBtn.disabled = false;
       feedbackSubmitBtn.textContent = "Kirim Pesan 💙✨";
 
-      renderFeedbackList();
-      launchConfetti(90);
-      openModal("afterSend");
+      if (res && res.ok) {
+        newItem.synced = true;
+        saveLocalFeedbacks();
+        if (hasRemoteSheet()) {
+          feedbackSyncBadge.textContent = "🟢 Tersimpan di Google Sheets";
+        }
+        feedbackNameInput.value = "";
+        feedbackTextInput.value = "";
+        renderFeedbackList();
+        launchConfetti(90);
+        openModal("afterSend");
+      } else {
+        feedbackNameInput.value = "";
+        feedbackTextInput.value = "";
+        feedbackSyncBadge.textContent = "⚠️ Belum masuk Sheet";
+        feedbackError.textContent = `Tersimpan di HP dulu — ${res.error || "gagal terhubung ke Google Sheets"}.`;
+        renderFeedbackList();
+      }
     });
 
     function verifyAdminPin() {
@@ -1948,7 +2042,7 @@
 
     loadLocalFeedbacks();
     renderFeedbackList();
-
+    
     /* =====================================================================
        WEBGL 3D GARDEN ROSE (117+ BAHASA "I LOVE YOU" — FIT HP & PINCH ZOOM)
        ===================================================================== */
